@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "mapping_only": true,
+  "scope_document": "docs/ADS_API_COVERAGE.md",
+  "code_sources": [
+    "seller_backend/ads_ops.py",
+    "seller_backend/app.py",
+    "seller_backend/gateway.py",
+    "seller_backend/ads_rules.py",
+    "seller_backend/ads_workflow.py",
+    "seller_backend/budget_tools.py"
+  ],
+  "scope": {
+    "sp_api_329_includes_ads": false,
+    "complete_ads_inventory_claim": false,
+    "enumerable_basis": "12 distinct implemented HTTP method/path pairs in the local adapter/coverage document and 13 explicitly documented gap categories. Proposed tools are planning names; category count is not missing endpoint count. Broader Amazon Ads API inventory remains unverified.",
+    "implemented_endpoint_count": 12,
+    "documented_gap_category_count": 13,
+    "no_live_verification": true
+  },
+  "implemented_endpoint_mappings": [
+    {
+      "method": "GET",
+      "path": "/v2/profiles",
+      "existing_tool": "advertising_profiles; bind_advertising_profile",
+      "selector": null,
+      "adapter": "Gateway.discover_ads_profiles; AdsOps.profiles",
+      "coverage": "Discovery and provider-derived seller binding; Gateway also reads SP marketplace participations. Discovery is regional, not profile-scoped.",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "POST",
+      "path": "/sp/campaigns/list",
+      "existing_tool": "advertising_data",
+      "selector": "campaigns",
+      "adapter": "AdsOps.list_campaigns",
+      "coverage": "One bounded page, IDs filter, next token; used for guarded mutation read-back.",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/sp/campaigns",
+      "existing_tool": "update_advertising",
+      "selector": "campaigns",
+      "adapter": "AdsOps.update_campaigns",
+      "coverage": "daily budget, ENABLED/PAUSED",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "POST",
+      "path": "/sp/adGroups/list",
+      "existing_tool": "advertising_data",
+      "selector": "adGroups",
+      "adapter": "AdsOps.list_ad_groups",
+      "coverage": "One bounded page, IDs filter, next token; used for guarded mutation read-back.",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/sp/adGroups",
+      "existing_tool": "update_advertising",
+      "selector": "adGroups",
+      "adapter": "AdsOps.update_ad_groups",
+      "coverage": "defaultBid, ENABLED/PAUSED",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "POST",
+      "path": "/sp/keywords/list",
+      "existing_tool": "advertising_data",
+      "selector": "keywords",
+      "adapter": "AdsOps.list_keywords",
+      "coverage": "One bounded page, IDs filter, next token; used for guarded mutation read-back.",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/sp/keywords",
+      "existing_tool": "update_advertising",
+      "selector": "keywords",
+      "adapter": "AdsOps.update_keywords",
+      "coverage": "bid, ENABLED/PAUSED",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "POST",
+      "path": "/sp/targets/list",
+      "existing_tool": "advertising_data",
+      "selector": "targets",
+      "adapter": "AdsOps.list_targets",
+      "coverage": "One bounded page, IDs filter, next token; used for guarded mutation read-back.",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/sp/targets",
+      "existing_tool": "update_advertising",
+      "selector": "targets",
+      "adapter": "AdsOps.update_targets",
+      "coverage": "bid, ENABLED/PAUSED",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "POST",
+      "path": "/sp/campaigns",
+      "existing_tool": "create_advertising_campaign",
+      "selector": null,
+      "adapter": "AdsOps.create_campaign",
+      "coverage": "One PAUSED campaign, MANUAL bidding; name, daily_budget, targeting_type, start_date only.",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "POST",
+      "path": "/reporting/reports",
+      "existing_tool": "request_advertising_report",
+      "selector": null,
+      "adapter": "AdsOps.create_report",
+      "coverage": "campaigns: spCampaigns; keywords: filtered spTargeting. DAILY GZIP_JSON only.",
+      "status": "implemented_source_only"
+    },
+    {
+      "method": "GET",
+      "path": "/reporting/reports/{reportId}",
+      "existing_tool": "advertising_data",
+      "selector": "report_status; report_download",
+      "adapter": "AdsOps.report_status; AdsOps.report_download_contract",
+      "coverage": "Status; download metadata stays backend-private. report_download additionally fetches provider-issued allowlisted storage URL.",
+      "status": "implemented_source_only"
+    }
+  ],
+  "existing_local_workflow_tools": [
+    {
+      "tools": [
+        "save_advertising_rule",
+        "list_advertising_rules"
+      ],
+      "purpose": "Standing keyword-bid policy configuration, uses the mapped reads/reports/updates."
+    },
+    {
+      "tools": [
+        "save_advertising_budget_rule",
+        "list_advertising_budget_rules"
+      ],
+      "purpose": "Existing campaign budget policy configuration in budget_tools.py; does not create a new Ads endpoint."
+    },
+    {
+      "tools": [
+        "connect_amazon",
+        "disconnect_amazon",
+        "list_connections"
+      ],
+      "purpose": "Shared regional connection lifecycle; provider=ads requires separate consent/configuration."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "sp_ad_group_creation",
+      "proposed_tools": [
+        "create_advertising_ad_groups"
+      ],
+      "status": "missing",
+      "scope": "Create Sponsored Products ad groups. Existing adGroups support reads and updates only.",
+      "endpoint_candidate": "POST /sp/adGroups",
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "sp_keyword_creation",
+      "proposed_tools": [
+        "create_advertising_keywords"
+      ],
+      "status": "missing",
+      "scope": "Create Sponsored Products keywords. Existing keywords support reads and updates only.",
+      "endpoint_candidate": "POST /sp/keywords",
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "sp_target_creation",
+      "proposed_tools": [
+        "create_advertising_targets"
+      ],
+      "status": "missing",
+      "scope": "Create Sponsored Products targeting clauses. Existing targets support reads and updates only.",
+      "endpoint_candidate": "POST /sp/targets",
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "entity_archival_deletion",
+      "proposed_tools": [
+        "archive_advertising_entities",
+        "delete_advertising_entities"
+      ],
+      "status": "missing",
+      "scope": "Archive/delete entities where an independently verified provider contract supports that operation. Do not assume physical deletion or a DELETE verb for every resource.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "placements",
+      "proposed_tools": [
+        "get_advertising_placements",
+        "update_advertising_placements"
+      ],
+      "status": "missing",
+      "scope": "Placement configuration/adjustments are not exposed; bid updates preserve existing placement multipliers.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "bidding_strategies",
+      "proposed_tools": [
+        "get_advertising_bidding_strategy",
+        "update_advertising_bidding_strategy"
+      ],
+      "status": "missing",
+      "scope": "Creation fixes MANUAL; strategy management is unavailable and bid updates preserve existing dynamic bidding.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "recommendations",
+      "proposed_tools": [
+        "list_advertising_recommendations",
+        "apply_advertising_recommendation"
+      ],
+      "status": "missing",
+      "scope": "Recommendation schemas, eligibility and action contracts unresolved.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "sponsored_brands",
+      "proposed_tools": [
+        "sponsored_brands_data",
+        "create_sponsored_brands_campaign",
+        "update_sponsored_brands_entities"
+      ],
+      "status": "missing",
+      "scope": "Sponsored Brands family absent. Names are proposed interfaces, not a verified or exhaustive resource/operation list.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "sponsored_display",
+      "proposed_tools": [
+        "sponsored_display_data",
+        "create_sponsored_display_campaign",
+        "update_sponsored_display_entities"
+      ],
+      "status": "missing",
+      "scope": "Sponsored Display family absent. Names are proposed interfaces, not a verified or exhaustive resource/operation list.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "global_sponsored_products",
+      "proposed_tools": [
+        "global_sponsored_products_data",
+        "create_global_sponsored_products_campaign",
+        "update_global_sponsored_products_entities"
+      ],
+      "status": "missing",
+      "scope": "Global Sponsored Products absent; exact resource enumeration and regional/global contract unresolved.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "global_ads_accounts",
+      "proposed_tools": [
+        "global_advertising_accounts"
+      ],
+      "status": "missing",
+      "scope": "Global Ads Account APIs absent. Exact operations, authorization and schemas unresolved.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "unified_reporting",
+      "proposed_tools": [
+        "request_unified_advertising_report",
+        "unified_advertising_report_status",
+        "download_unified_advertising_report"
+      ],
+      "status": "missing",
+      "scope": "Newer unified reporting and migration absent. Current v3 report request/status operations do not establish unified reporting coverage.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    },
+    {
+      "id": "company_ads_limits",
+      "proposed_tools": [
+        "get_advertising_limits",
+        "set_advertising_limits"
+      ],
+      "status": "missing",
+      "scope": "Local management-tool gap, not an Amazon endpoint. App uses adapter defaults; no per-company limits editing tool.",
+      "endpoint_candidate": null,
+      "schema_verification": "unresolved: no current official schema snapshot independently verified for this mapping",
+      "implementation_allowed": false
+    }
+  ],
+  "contract_notes": [
+    "The targets endpoint uses targetingClauses arrays, not targets arrays.",
+    "Read and update batches are capped at 100 locally; reads are not complete account inventories.",
+    "Report kinds are campaigns and keywords; literal spKeywords is rejected. Broader report-type coverage is not enumerated by this document.",
+    "Campaign creation is already implemented; missing Sponsored Products creation here specifically means ad groups, keywords and targets.",
+    "Archiving, deleting, placements and strategies may extend existing endpoints rather than add new method/path pairs. Proposed names do not assert dedicated endpoints."
+  ],
+  "acceptance_blockers": [
+    "Actual Ads application approval and separate Ads LWA credentials",
+    "Advertiser consent for intended regions and real merchant/profile/marketplace binding verification",
+    "Production download-host configuration",
+    "Authorized advertiser acceptance of media types, throttles, currency limits, propagation and read-back",
+    "Deployment and live acceptance of standing scheduler/cloud delivery"
+  ],
+  "official_reference_candidates": [
+    {
+      "url": "https://advertising.amazon.com/API/docs/en-us/sponsored-products/3-0/openapi/prod",
+      "verification": "Referenced by docs/ADS_API_COVERAGE.md; not independently fetched or schema-verified during this mapping"
+    },
+    {
+      "url": "https://advertising.amazon.com/API/docs/en-us/reference/2/profiles",
+      "verification": "Referenced by docs/ADS_API_COVERAGE.md; not independently fetched or schema-verified during this mapping"
+    },
+    {
+      "url": "https://advertising.amazon.com/API/docs/en-us/offline-report-prod-3p",
+      "verification": "Referenced by docs/ADS_API_COVERAGE.md; not independently fetched or schema-verified during this mapping"
+    },
+    {
+      "url": "https://advertising.amazon.com/API/docs/en-us/reference/migration-guides/reporting-v2-v3",
+      "verification": "Referenced by docs/ADS_API_COVERAGE.md; not independently fetched or schema-verified during this mapping"
+    }
+  ]
+}

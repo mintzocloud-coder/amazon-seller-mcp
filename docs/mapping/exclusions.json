@@ -1,0 +1,860 @@
+{
+  "schema_version": 1,
+  "scope": "Audit sections 11\u201313 only; documentation mapping, no implementation or tests.",
+  "source": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+  "counts": {
+    "11": 39,
+    "12": 3,
+    "13": 1,
+    "total": 43,
+    "by_status": {
+      "vendor_excluded": 39,
+      "pending": 3,
+      "legacy_excluded": 1
+    }
+  },
+  "operations": [
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Transaction Status API",
+      "operation": "getTransactionStatus",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/transactions/v1/transactions/{transactionId}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2576,
+        "heading": "getTransactionStatus (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Inventory API",
+      "operation": "submitInventoryUpdate",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/inventory/v1/warehouses/{warehouseId}/items",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2589,
+        "heading": "submitInventoryUpdate (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Orders API",
+      "operation": "getOrders",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/orders/v1/purchaseOrders",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2602,
+        "heading": "getOrders (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Orders API",
+      "operation": "getOrder",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/orders/v1/purchaseOrders/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2609,
+        "heading": "getOrder (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Orders API",
+      "operation": "submitAcknowledgement",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/orders/v1/acknowledgements",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2615,
+        "heading": "submitAcknowledgement (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Orders API",
+      "operation": "getOrders",
+      "version": "2021-12-28",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/orders/2021-12-28/purchaseOrders",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2621,
+        "heading": "getOrders (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Orders API",
+      "operation": "getOrder",
+      "version": "2021-12-28",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/orders/2021-12-28/purchaseOrders/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2627,
+        "heading": "getOrder (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Orders API",
+      "operation": "submitAcknowledgement",
+      "version": "2021-12-28",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/orders/2021-12-28/acknowledgements",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2633,
+        "heading": "submitAcknowledgement (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "submitShippingLabelRequest",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/shipping/v1/shippingLabels",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2645,
+        "heading": "submitShippingLabelRequest (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getShippingLabels",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/v1/shippingLabels",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2651,
+        "heading": "getShippingLabels (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getShippingLabel",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/v1/shippingLabels/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2657,
+        "heading": "getShippingLabel (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "submitShipmentConfirmations",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/shipping/v1/shipmentConfirmations",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2663,
+        "heading": "submitShipmentConfirmations (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "submitShipmentStatusUpdates",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/shipping/v1/shipmentStatusUpdates",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2669,
+        "heading": "submitShipmentStatusUpdates (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getPackingSlips",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/v1/packingSlips",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2675,
+        "heading": "getPackingSlips (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getPackingSlip",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/v1/packingSlips/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2681,
+        "heading": "getPackingSlip (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getCustomerInvoices",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/v1/customerInvoices",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2687,
+        "heading": "getCustomerInvoices (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getCustomerInvoice",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/v1/customerInvoices/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2693,
+        "heading": "getCustomerInvoice (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "submitShippingLabelRequest",
+      "version": "2021-12-28",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/shippingLabels",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2699,
+        "heading": "submitShippingLabelRequest (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getShippingLabels",
+      "version": "2021-12-28",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/shippingLabels",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2705,
+        "heading": "getShippingLabels (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getShippingLabel",
+      "version": "2021-12-28",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/shippingLabels/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2711,
+        "heading": "getShippingLabel (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "submitShipmentConfirmations",
+      "version": "2021-12-28",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/shipmentConfirmations",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2717,
+        "heading": "submitShipmentConfirmations (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "submitShipmentStatusUpdates",
+      "version": "2021-12-28",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/shipmentStatusUpdates",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2723,
+        "heading": "submitShipmentStatusUpdates (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getPackingSlips",
+      "version": "2021-12-28",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/packingSlips",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2729,
+        "heading": "getPackingSlips (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getPackingSlip",
+      "version": "2021-12-28",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/packingSlips/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2735,
+        "heading": "getPackingSlip (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getCustomerInvoices",
+      "version": "2021-12-28",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/customerInvoices",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2741,
+        "heading": "getCustomerInvoices (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "getCustomerInvoice",
+      "version": "2021-12-28",
+      "method": "GET",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/customerInvoices/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2747,
+        "heading": "getCustomerInvoice (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "createShippingLabels",
+      "version": "2021-12-28",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/shippingLabels/",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2753,
+        "heading": "createShippingLabels (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Shipping API",
+      "operation": "createContainerLabel",
+      "version": "2021-12-28",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/shipping/2021-12-28/containerLabel",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2759,
+        "heading": "createContainerLabel (2021-12-28)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Payments API",
+      "operation": "submitInvoice",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/directFulfillment/payments/v1/invoices",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2771,
+        "heading": "submitInvoice (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Invoices API",
+      "operation": "submitInvoices",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/payments/v1/invoices",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2783,
+        "heading": "submitInvoices (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Orders API",
+      "operation": "getPurchaseOrders",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/orders/v1/purchaseOrders",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2795,
+        "heading": "getPurchaseOrders (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Orders API",
+      "operation": "getPurchaseOrder",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/orders/v1/purchaseOrders/{purchaseOrderNumber}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2801,
+        "heading": "getPurchaseOrder (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Orders API",
+      "operation": "submitAcknowledgement",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/orders/v1/acknowledgements",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2807,
+        "heading": "submitAcknowledgement (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Orders API",
+      "operation": "getPurchaseOrdersStatus",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/orders/v1/purchaseOrdersStatus",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2813,
+        "heading": "getPurchaseOrdersStatus (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Shipments API",
+      "operation": "GetShipmentDetails",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/shipping/v1/shipments",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2825,
+        "heading": "GetShipmentDetails (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Shipments API",
+      "operation": "GetShipmentLabels",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/shipping/v1/transportLabels",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2831,
+        "heading": "GetShipmentLabels (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Shipments API",
+      "operation": "SubmitShipments",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/shipping/v1/shipments",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2837,
+        "heading": "SubmitShipments (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Shipments API",
+      "operation": "SubmitShipmentConfirmations",
+      "version": "v1",
+      "method": "POST",
+      "path": "/vendor/shipping/v1/shipmentConfirmations",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2843,
+        "heading": "SubmitShipmentConfirmations (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Retail Procurement Transaction Status API",
+      "operation": "getTransaction",
+      "version": "v1",
+      "method": "GET",
+      "path": "/vendor/transactions/v1/transactions/{transactionId}",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2855,
+        "heading": "getTransaction (v1)"
+      },
+      "status": "vendor_excluded",
+      "code_mapping": [],
+      "notes": [
+        "Vendor-only endpoint outside seller scope; exclusion takes precedence over legacy version status.",
+        "No matching vendor route or adapter found in seller_backend."
+      ]
+    },
+    {
+      "section": "12",
+      "family": "App Integrations API (v2024-04-01)",
+      "operation": "createNotification",
+      "version": "2024-04-01",
+      "method": "POST",
+      "path": "/appIntegrations/2024-04-01/notifications",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2888,
+        "heading": "createNotification"
+      },
+      "status": "pending",
+      "code_mapping": [],
+      "notes": [
+        "Seller API route documented in audit but no implementation found in seller_backend.",
+        "Audit marks response schemas unverified."
+      ]
+    },
+    {
+      "section": "12",
+      "family": "App Integrations API (v2024-04-01)",
+      "operation": "deleteNotifications",
+      "version": "2024-04-01",
+      "method": "POST",
+      "path": "/appIntegrations/2024-04-01/notifications/deletion",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2894,
+        "heading": "deleteNotifications"
+      },
+      "status": "pending",
+      "code_mapping": [],
+      "notes": [
+        "Seller API route documented in audit but no implementation found in seller_backend.",
+        "Audit marks response schemas unverified."
+      ]
+    },
+    {
+      "section": "12",
+      "family": "App Integrations API (v2024-04-01)",
+      "operation": "recordActionFeedback",
+      "version": "2024-04-01",
+      "method": "POST",
+      "path": "/appIntegrations/2024-04-01/notifications/{notificationId}/feedback",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2900,
+        "heading": "recordActionFeedback"
+      },
+      "status": "pending",
+      "code_mapping": [],
+      "notes": [
+        "Seller API route documented in audit but no implementation found in seller_backend.",
+        "Audit marks response schemas unverified.",
+        "Audit reconstructed notificationId placeholder from guide; fetched path omitted it. Preserve this provenance caveat."
+      ]
+    },
+    {
+      "section": "13",
+      "family": "Authorization API (v1)",
+      "operation": "getAuthorizationCode",
+      "version": "v1",
+      "method": "GET",
+      "path": "/authorization/v1/authorizationCode",
+      "source": {
+        "file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+        "line": 2924,
+        "heading": "getAuthorizationCode"
+      },
+      "status": "legacy_excluded",
+      "code_mapping": [],
+      "notes": [
+        "MWS migration-only API; excluded from new seller integration scope.",
+        "Audit method/path from grantless table; parameters and rate from model snippet; regions, roles and response shape unverified.",
+        "Modern OAuth consent/callback in seller_backend/app.py does not implement this legacy endpoint."
+      ]
+    }
+  ],
+  "uncounted_caveats": [
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Transaction Status API",
+      "operation": "getTransactionStatus",
+      "version": "2021-12-28",
+      "method": null,
+      "path": null,
+      "status": "unverified",
+      "counted": false,
+      "notes": [
+        "Audit explicitly omits this version from its 39 operations because official path could not be verified; do not invent a route."
+      ]
+    },
+    {
+      "section": "11",
+      "family": "Vendor Direct Fulfillment Sandbox Test Data API",
+      "counted": false,
+      "notes": [
+        "Explicitly outside the supplied audit scope; no operations invented or included in denominator."
+      ]
+    }
+  ]
+}

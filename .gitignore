@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.db
+.env
+.env.*
+!.env.example
+dist/
+test-results.txt

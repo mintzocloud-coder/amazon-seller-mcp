@@ -1,0 +1,18 @@
+# Root integration — v0.4
+
+Integrated hosted OAuth into FastMCP; preprovisioned issuer-qualified operator CLI; safe MCP error wrappers; seller/Ads/bulk tools; merchant-to-marketplace profile ownership; encrypted operation checkpoints; restricted-token transport; exact rolling feed quotas; worker sagas/readback; additive migrations1–7; private worker configuration and optional KMS builds. Updated runtime/source metadata and generated inventory for29 tools.
+
+Six parallel agents implemented and reviewed isolated adapters. Root shared-code changes were checked with integrated fixtures, including complete signed OIDC login/consent/token/MCP/revocation, report RDT and tenant credentials, bulk upload/result/readback, Ads budget update/readback, known-feed crash recovery, secret configuration and schema-index upgrade. Parent deployment configuration now derives token mode from one reviewed JSON runtime file, rejects shell mismatch, and checks private worker identity/queue/URL configuration before any gcloud call. Secrets use explicit numeric versions; optional Ads secret bindings are independent. Structured logs are included in the image and both process entry points.
+
+Final integrated suite:220 tests discovered,197 executed successfully,23 actual PostgreSQL tests skipped. Runtime and optional KMS lock audits have no known vulnerabilities. Bandit full scan has six reviewed low findings and no medium/high findings; compilation/shell/whitespace checks pass. Verification artifacts are included in verification/.
+
+No real Cloud SQL/PostgreSQL, Google OAuth/IAM/KMS, Cloud Tasks/Scheduler, Amazon SP/Ads, signed report storage, container startup/load or ChatGPT installation acceptance has been completed. There is no actual deployed endpoint to package/connect. Public company verification, automatic Ads execution and listing-content optimization plus remaining API coverage and retention maintenance are still implementation gaps. This checkpoint preserves progress; it is not a completed production product.
+
+
+## v0.5 integrated standing operations
+
+Root integrated the new AdsRules report/evidence pipeline, verified advertiser-profile timezone, pinned tzdata, report normalization and original-request freshness, >=15day daily-bucket attribution lag, pending bid reservation with mandatory worker lease, readback settlement and cooldown. An expired worker cannot reserve/release another lease's write. The backend can recreate an unused analytical report after a crash before its ID checkpoint; bid/listing mutations remain non-replayable on uncertainty.
+
+ListingRules now schedule approved deterministic content updates, require direct Amazon validation preview and worker-local short-lived proof, recheck at finalsend, and rotate company policy fencing on rule edits/stops. Added global trusted-operator company discovery, sanitized summaries/rule counts, pause and attention jobs; no uncertain retry. Operator token maintenance uses bounded CAS without logging plaintext or retiring keys. Structured logs explicitly quiet SQL engine/pool logging.
+
+Final source inventory38 tools/schema1–8. Full suite301 discovered/275 executed successfully/26 actual PostgreSQL cases skipped; checks ran with pinned tzdata selected. Both current lock audits report no known vulnerabilities; six low Bandit findings/no medium-high/no scanner errors. Clean image build/start/load, actual PostgreSQL, live Cloud IAM/OIDC/KMS/Tasks, Amazon/Ads and ChatGPT acceptance remain unperformed. Public verified-company onboarding, retention purge and broader finance/fulfillment/returns/shipping coverage remain real implementation gaps.

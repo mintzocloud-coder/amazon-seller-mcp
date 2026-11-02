@@ -1,0 +1,920 @@
+{
+  "schema_version": 1,
+  "inventory_method": "Static AST inventory of @safe_tool() registrations in app.py and imported *_tools.py; no live tool calls or runtime tests.",
+  "classification_rules": {
+    "provider_tool": "Reads provider data or requests a provider mutation, directly or through job/workflow; includes composite and hybrid tools. Does not imply one distinct SP-API operation.",
+    "local_orchestration": "Local state, configuration, policy, identity/onboarding, consent URL construction, job inspection or administration without a provider request on invocation."
+  },
+  "counts": {
+    "total": 59,
+    "by_classification": {
+      "local_orchestration": 28,
+      "provider_tool": 31
+    },
+    "by_file": {
+      "seller_backend/app.py": 39,
+      "seller_backend/budget_tools.py": 2,
+      "seller_backend/finance_tools.py": 6,
+      "seller_backend/fulfillment_tools.py": 9,
+      "seller_backend/maintenance_tools.py": 2,
+      "seller_backend/onboarding_tools.py": 1
+    }
+  },
+  "tools": [
+    {
+      "name": "account_setup_status",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 154,
+        "symbol": "account_setup_status"
+      },
+      "delegates": [
+        "store.connections",
+        "store.engine.connect",
+        "store.identity"
+      ],
+      "description": "Show this company's identifier, approved seller regions and next setup steps without tokens or identity-provider details.",
+      "notes": []
+    },
+    {
+      "name": "admin_approve_seller",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/onboarding_tools.py",
+        "line": 15,
+        "symbol": "admin_approve_seller"
+      },
+      "delegates": [
+        "onboarding.approve_seller"
+      ],
+      "description": "Trusted global operator only: approve one company/region/seller binding after independent ownership verification.\n\nSet ownership_verified=true only after independently verifying the exact\ncompany's ownership of this regional seller account. This attestation does\nnot grant identity/admin rights or connect Amazon credentials. Fresh seller\nOAuth authorization is still required and is independently checked before\ntoken storage. Existing regional bindings cannot be replaced or shared.",
+      "notes": []
+    },
+    {
+      "name": "admin_attention_jobs",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 465,
+        "symbol": "admin_attention_jobs"
+      },
+      "delegates": [],
+      "description": "Operator-admin only: bounded sanitized failed or uncertain jobs; never replays mutations.",
+      "notes": []
+    },
+    {
+      "name": "admin_companies",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 447,
+        "symbol": "admin_companies"
+      },
+      "delegates": [],
+      "description": "Operator-admin only: discover bounded company IDs and automation state without credentials or buyer data.",
+      "notes": []
+    },
+    {
+      "name": "admin_company_summary",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 453,
+        "symbol": "admin_company_summary"
+      },
+      "delegates": [],
+      "description": "Operator-admin only: sanitized runtime summary for one explicit company.",
+      "notes": []
+    },
+    {
+      "name": "admin_pause_company",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 459,
+        "symbol": "admin_pause_company"
+      },
+      "delegates": [],
+      "description": "Operator-admin only: stop new autonomous writes for one explicit company and audit it.",
+      "notes": []
+    },
+    {
+      "name": "admin_reconcile_job",
+      "classification": "provider_tool",
+      "provider": "mixed_provider",
+      "code": {
+        "file": "seller_backend/maintenance_tools.py",
+        "line": 8,
+        "symbol": "admin_reconcile_job"
+      },
+      "delegates": [],
+      "description": "Operator-admin only: reconcile one quarantined job using read-only provider evidence.",
+      "notes": [
+        "Hybrid local reconciliation using read-only provider evidence; provider-backed, not a distinct SP-API endpoint."
+      ]
+    },
+    {
+      "name": "admin_retention",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/maintenance_tools.py",
+        "line": 13,
+        "symbol": "admin_retention"
+      },
+      "delegates": [],
+      "description": "Operator-admin only: preview or scrub bounded old terminal evidence for an explicit company; defaults to preview.",
+      "notes": []
+    },
+    {
+      "name": "admin_status",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 266,
+        "symbol": "admin_status"
+      },
+      "delegates": [
+        "service.admin_status"
+      ],
+      "description": "Admin-only aggregate company and job counts; no buyer data or credentials.",
+      "notes": []
+    },
+    {
+      "name": "advertising_data",
+      "classification": "provider_tool",
+      "provider": "amazon_ads",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 353,
+        "symbol": "advertising_data"
+      },
+      "delegates": [
+        "gateway.ads.report_status",
+        "gateway.ads_report_download"
+      ],
+      "description": "Read campaigns, adGroups, keywords, targets or a report from a verified company profile.",
+      "notes": []
+    },
+    {
+      "name": "advertising_profiles",
+      "classification": "provider_tool",
+      "provider": "amazon_ads",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 232,
+        "symbol": "advertising_profiles"
+      },
+      "delegates": [
+        "gateway.discover_ads_profiles",
+        "store.allowed_ads_profiles"
+      ],
+      "description": "List authorized Amazon Ads profiles for choosing the correct marketplace.",
+      "notes": []
+    },
+    {
+      "name": "all_marketplaces",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 337,
+        "symbol": "all_marketplaces"
+      },
+      "delegates": [
+        "gateway.request",
+        "store.connections"
+      ],
+      "description": "Discover all active regional seller connections, reporting partial failures explicitly.",
+      "notes": [
+        "Composite provider-backed workflow; not a one-to-one endpoint."
+      ]
+    },
+    {
+      "name": "analyze_seller_report",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/finance_tools.py",
+        "line": 36,
+        "symbol": "analyze_seller_report"
+      },
+      "delegates": [
+        "gateway.seller.download_report",
+        "gateway.seller.get_report"
+      ],
+      "description": "Download and analyze a ready sales/traffic or FBA returns report. No pasted data; no refund inference.",
+      "notes": [
+        "Composite provider-backed workflow; not a one-to-one endpoint."
+      ]
+    },
+    {
+      "name": "automation_status",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 237,
+        "symbol": "automation_status"
+      },
+      "delegates": [
+        "store.engine.connect",
+        "store.identity"
+      ],
+      "description": "Show automation switch; execution pipeline is not live until configured.",
+      "notes": []
+    },
+    {
+      "name": "bind_advertising_profile",
+      "classification": "provider_tool",
+      "provider": "amazon_ads",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 348,
+        "symbol": "bind_advertising_profile"
+      },
+      "delegates": [
+        "gateway.bind_ads"
+      ],
+      "description": "Bind an Ads profile only after matching its Amazon merchant, country and currency to this company.",
+      "notes": [
+        "Composite provider-backed workflow; not a one-to-one endpoint."
+      ]
+    },
+    {
+      "name": "bulk_update_listings",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 400,
+        "symbol": "bulk_update_listings"
+      },
+      "delegates": [
+        "store.enqueue"
+      ],
+      "description": "Queue PATCH-only JSON listing feeds in bounded batches, with provider preview and per-SKU verification.",
+      "notes": [
+        "Queues provider feed workflow; immediate invocation only writes local jobs. Counted provider tool because its requested effect is provider mutation."
+      ]
+    },
+    {
+      "name": "connect_amazon",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 178,
+        "symbol": "connect_amazon"
+      },
+      "delegates": [
+        "store.issue_state"
+      ],
+      "description": "Create an Amazon consent link. Private seller apps use secure owner provisioning.",
+      "notes": [
+        "Builds consent URL and stores OAuth state; not an SP-API operation or legacy getAuthorizationCode implementation."
+      ]
+    },
+    {
+      "name": "create_advertising_campaign",
+      "classification": "provider_tool",
+      "provider": "amazon_ads",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 382,
+        "symbol": "create_advertising_campaign"
+      },
+      "delegates": [
+        "gateway.ads._authorized",
+        "store.enqueue",
+        "worker.run"
+      ],
+      "description": "Create one initially paused campaign once, then verify its ID and budget by read-back.",
+      "notes": []
+    },
+    {
+      "name": "disconnect_amazon",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 200,
+        "symbol": "disconnect_amazon"
+      },
+      "delegates": [
+        "store.disconnect"
+      ],
+      "description": "Disable a regional connection and erase its stored refresh token locally.",
+      "notes": []
+    },
+    {
+      "name": "get_inbound_operation_status",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 39,
+        "symbol": "get_inbound_operation_status"
+      },
+      "delegates": [
+        "operations.get_inbound_operation_status"
+      ],
+      "description": "Read an asynchronous operation using region and operation_id, scoped to the company's seller account.",
+      "notes": []
+    },
+    {
+      "name": "get_inbound_plan",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 14,
+        "symbol": "get_inbound_plan"
+      },
+      "delegates": [
+        "operations.get_inbound_plan"
+      ],
+      "description": "Read a company inbound plan using region, marketplace_id, inbound_plan_id.",
+      "notes": []
+    },
+    {
+      "name": "get_inbound_shipment",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 29,
+        "symbol": "get_inbound_shipment"
+      },
+      "delegates": [
+        "operations.get_shipment"
+      ],
+      "description": "Read a shipment using region, marketplace_id, inbound_plan_id, shipment_id after checking its parent plan.",
+      "notes": []
+    },
+    {
+      "name": "get_listing",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 211,
+        "symbol": "get_listing"
+      },
+      "delegates": [
+        "store.connections"
+      ],
+      "description": "Read a seller listing, attributes and issues.",
+      "notes": []
+    },
+    {
+      "name": "get_outbound_order",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 49,
+        "symbol": "get_outbound_order"
+      },
+      "delegates": [
+        "operations.get_outbound_order"
+      ],
+      "description": "Read one outbound order's status and tracking with buyer contact/address fields excluded.",
+      "notes": []
+    },
+    {
+      "name": "import_costs_csv",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 251,
+        "symbol": "import_costs_csv"
+      },
+      "delegates": [
+        "service.import_costs"
+      ],
+      "description": "Import validated cost rows atomically from CSV content; no formulas execute.",
+      "notes": []
+    },
+    {
+      "name": "import_costs_excel",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 282,
+        "symbol": "import_costs_excel"
+      },
+      "delegates": [
+        "service.import_costs"
+      ],
+      "description": "Import an XLSX cost file's encoded bytes; reject formulas and unbounded files before atomic import.",
+      "notes": []
+    },
+    {
+      "name": "inventory",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 219,
+        "symbol": "inventory"
+      },
+      "delegates": [],
+      "description": "Read paginated FBA inventory; empty inventory is not assumed on API failure.",
+      "notes": []
+    },
+    {
+      "name": "job_history",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 288,
+        "symbol": "job_history"
+      },
+      "delegates": [
+        "store.history"
+      ],
+      "description": "Read before-change evidence, remote acceptance and read-back events for this company's job.",
+      "notes": []
+    },
+    {
+      "name": "job_status",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 293,
+        "symbol": "job_status"
+      },
+      "delegates": [
+        "store.get_job"
+      ],
+      "description": "Read a company-scoped job. Submitted is not verified completion.",
+      "notes": []
+    },
+    {
+      "name": "list_advertising_budget_rules",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/budget_tools.py",
+        "line": 18,
+        "symbol": "list_advertising_budget_rules"
+      },
+      "delegates": [],
+      "description": "List this company's campaign budget rules, cooldown and pending reconciliation state.",
+      "notes": []
+    },
+    {
+      "name": "list_advertising_rules",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 423,
+        "symbol": "list_advertising_rules"
+      },
+      "delegates": [],
+      "description": "Show this company's standing Ads rules, cooldown and pending reconciliation state.",
+      "notes": []
+    },
+    {
+      "name": "list_connections",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 173,
+        "symbol": "list_connections"
+      },
+      "delegates": [
+        "store.connections"
+      ],
+      "description": "List this company's regional seller/Ads connections without secrets.",
+      "notes": []
+    },
+    {
+      "name": "list_costs",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 256,
+        "symbol": "list_costs"
+      },
+      "delegates": [
+        "service.costs"
+      ],
+      "description": "Read marketplace/SKU landed costs for this company.",
+      "notes": []
+    },
+    {
+      "name": "list_finance_transactions",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/finance_tools.py",
+        "line": 11,
+        "symbol": "list_finance_transactions"
+      },
+      "delegates": [
+        "finance.list_transactions"
+      ],
+      "description": "Read one page of seller transactions; original currencies remain separate.",
+      "notes": []
+    },
+    {
+      "name": "list_financial_event_groups",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/finance_tools.py",
+        "line": 16,
+        "symbol": "list_financial_event_groups"
+      },
+      "delegates": [
+        "finance.list_financial_event_groups"
+      ],
+      "description": "Read one page of legacy financial event groups for this seller.",
+      "notes": []
+    },
+    {
+      "name": "list_financial_events",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/finance_tools.py",
+        "line": 21,
+        "symbol": "list_financial_events"
+      },
+      "delegates": [
+        "finance.list_financial_events"
+      ],
+      "description": "Read one page of legacy financial events for this seller.",
+      "notes": []
+    },
+    {
+      "name": "list_financial_events_by_group",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/finance_tools.py",
+        "line": 26,
+        "symbol": "list_financial_events_by_group"
+      },
+      "delegates": [
+        "finance.list_financial_events_by_group"
+      ],
+      "description": "Read legacy financial events for one group under this seller's credentials.",
+      "notes": []
+    },
+    {
+      "name": "list_financial_events_by_order",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/finance_tools.py",
+        "line": 31,
+        "symbol": "list_financial_events_by_order"
+      },
+      "delegates": [
+        "finance.list_financial_events_by_order"
+      ],
+      "description": "Read legacy financial events for one order under this seller's credentials.",
+      "notes": []
+    },
+    {
+      "name": "list_inbound_plan_items",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 24,
+        "symbol": "list_inbound_plan_items"
+      },
+      "delegates": [
+        "operations.list_inbound_plan_items"
+      ],
+      "description": "Read one item page with region, marketplace_id, inbound_plan_id; optional page_size and pagination_token.",
+      "notes": []
+    },
+    {
+      "name": "list_inbound_plan_shipments",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 19,
+        "symbol": "list_inbound_plan_shipments"
+      },
+      "delegates": [
+        "operations.list_inbound_plan_shipments"
+      ],
+      "description": "Read the plan's selected shipment summaries using region, marketplace_id, inbound_plan_id.",
+      "notes": [
+        "Projects shipments from getInboundPlan response; does not implement a separate list-shipment endpoint."
+      ]
+    },
+    {
+      "name": "list_inbound_plans",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 9,
+        "symbol": "list_inbound_plans"
+      },
+      "delegates": [
+        "operations.list_inbound_plans"
+      ],
+      "description": "List one inbound plan page. Requires region and marketplace_id; optional page_size, pagination_token, status, sort_by, sort_order.",
+      "notes": []
+    },
+    {
+      "name": "list_inbound_shipment_items",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 34,
+        "symbol": "list_inbound_shipment_items"
+      },
+      "delegates": [
+        "operations.list_shipment_items"
+      ],
+      "description": "Read one shipment item page using region, marketplace_id, inbound_plan_id, shipment_id; optional page_size and pagination_token.",
+      "notes": []
+    },
+    {
+      "name": "list_jobs",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 261,
+        "symbol": "list_jobs"
+      },
+      "delegates": [
+        "store.jobs"
+      ],
+      "description": "Read this company's latest 100 background job statuses.",
+      "notes": []
+    },
+    {
+      "name": "list_listing_rules",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 435,
+        "symbol": "list_listing_rules"
+      },
+      "delegates": [],
+      "description": "Show this company's approved listing-content rules and their versions.",
+      "notes": []
+    },
+    {
+      "name": "list_marketplaces",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 206,
+        "symbol": "list_marketplaces"
+      },
+      "delegates": [],
+      "description": "Read actual marketplace participations for the connected regional seller.",
+      "notes": []
+    },
+    {
+      "name": "list_outbound_orders",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/fulfillment_tools.py",
+        "line": 44,
+        "symbol": "list_outbound_orders"
+      },
+      "delegates": [
+        "operations.list_outbound_orders"
+      ],
+      "description": "Read a bounded outbound order-status page; buyer contact/address fields are excluded.",
+      "notes": []
+    },
+    {
+      "name": "list_price_rules",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 276,
+        "symbol": "list_price_rules"
+      },
+      "delegates": [
+        "policies.list"
+      ],
+      "description": "List this company's saved price policies, versions and next check times.",
+      "notes": []
+    },
+    {
+      "name": "patch_listing",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 300,
+        "symbol": "patch_listing"
+      },
+      "delegates": [
+        "gateway.get_listing",
+        "store.engine.connect",
+        "store.enqueue",
+        "store.identity",
+        "worker.run"
+      ],
+      "description": "Execute an explicit top-level listing patch once, then verify asynchronously. Reuse the same key on retries.",
+      "notes": []
+    },
+    {
+      "name": "report_status",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 227,
+        "symbol": "report_status"
+      },
+      "delegates": [],
+      "description": "Read status of an Amazon report; DONE does not itself return report contents.",
+      "notes": []
+    },
+    {
+      "name": "request_advertising_report",
+      "classification": "provider_tool",
+      "provider": "amazon_ads",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 391,
+        "symbol": "request_advertising_report"
+      },
+      "delegates": [
+        "gateway.ads._authorized",
+        "store.enqueue",
+        "worker.run"
+      ],
+      "description": "Request a sponsored-products campaign report; request acceptance is separate from readiness.",
+      "notes": []
+    },
+    {
+      "name": "request_report",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 321,
+        "symbol": "request_report"
+      },
+      "delegates": [
+        "store.enqueue",
+        "worker.run"
+      ],
+      "description": "Request a report once; completion here means request accepted, not report data ready.",
+      "notes": []
+    },
+    {
+      "name": "save_advertising_budget_rule",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/budget_tools.py",
+        "line": 8,
+        "symbol": "save_advertising_budget_rule"
+      },
+      "delegates": [
+        "gateway.ads._authorized"
+      ],
+      "description": "Save a standing campaign daily-budget rule. Combined ceiling covers only selected campaigns; observed spend is not a real-time spend guarantee.",
+      "notes": []
+    },
+    {
+      "name": "save_advertising_rule",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 414,
+        "symbol": "save_advertising_rule"
+      },
+      "delegates": [
+        "gateway.ads._authorized"
+      ],
+      "description": "Save a standing keyword bid rule with mature reports, bid bounds, cooldown and observed-spend guard.",
+      "notes": []
+    },
+    {
+      "name": "save_listing_rule",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 429,
+        "symbol": "save_listing_rule"
+      },
+      "delegates": [],
+      "description": "Save an approved deterministic listing-content rule; remote preview is required before writes.",
+      "notes": []
+    },
+    {
+      "name": "save_price_rule",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 271,
+        "symbol": "save_price_rule"
+      },
+      "delegates": [
+        "policies.save"
+      ],
+      "description": "Set a standing automated price rule with explicit cost, fee, margin and change limits.",
+      "notes": []
+    },
+    {
+      "name": "seller_data",
+      "classification": "provider_tool",
+      "provider": "seller_sp_api",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 330,
+        "symbol": "seller_data"
+      },
+      "delegates": [],
+      "description": "Read scoped orders, catalog, pricing, fees or reports. Operation names are a fixed backend allowlist.",
+      "notes": []
+    },
+    {
+      "name": "set_automation",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 246,
+        "symbol": "set_automation"
+      },
+      "delegates": [
+        "service.set_automation"
+      ],
+      "description": "Enable or pause this company's automation; invalidates queued autonomous policies.",
+      "notes": []
+    },
+    {
+      "name": "set_listing_rule",
+      "classification": "local_orchestration",
+      "provider": null,
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 441,
+        "symbol": "set_listing_rule"
+      },
+      "delegates": [],
+      "description": "Enable or pause one approved listing-content rule.",
+      "notes": []
+    },
+    {
+      "name": "update_advertising",
+      "classification": "provider_tool",
+      "provider": "amazon_ads",
+      "code": {
+        "file": "seller_backend/app.py",
+        "line": 362,
+        "symbol": "update_advertising"
+      },
+      "delegates": [
+        "gateway.ads._authorized",
+        "gateway.ads._changes",
+        "gateway.ads_snapshot",
+        "store.engine.connect",
+        "store.enqueue",
+        "store.identity",
+        "worker.run"
+      ],
+      "description": "Queue a bounded budget/bid/status update once and verify each entity after submission.",
+      "notes": []
+    }
+  ],
+  "notes": [
+    "59 MCP tools is not the SP-API endpoint coverage numerator. Amazon Ads tools belong to a separate provider API. Multiplexed seller_data exposes several adapters; some tools wrap multiple calls or project existing responses.",
+    "Provider mapping reflects source-level intent, not live acceptance or production readiness."
+  ]
+}

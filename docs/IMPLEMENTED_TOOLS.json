@@ -1,0 +1,6171 @@
+{
+ "version": "0.8.0",
+ "count": 112,
+ "tools": [
+  {
+   "name": "list_finance_transactions",
+   "description": "Read one page of seller transactions; original currencies remain separate. Payload requires region ('NA', 'EU' or 'FE') and posted_after (ISO 8601, at most 180 days before posted_before); or a related_identifier_name ('FINANCIAL_EVENT_GROUP_ID' or 'ORDER_ID') with its related_identifier_value instead of dates.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_finance_transactionsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_financial_event_groups",
+   "description": "Read one page of legacy financial event groups for this seller. Payload requires region ('NA', 'EU' or 'FE') and started_after (ISO 8601); started_before is optional and the range is at most 180 days.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_financial_event_groupsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_financial_events",
+   "description": "Read one page of legacy financial events for this seller. Payload requires region ('NA', 'EU' or 'FE') and posted_after (ISO 8601); posted_before is optional and the range is at most 180 days.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_financial_eventsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_financial_events_by_group",
+   "description": "Read legacy financial events for one group under this seller's credentials.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_financial_events_by_groupArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_financial_events_by_order",
+   "description": "Read legacy financial events for one order under this seller's credentials.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_financial_events_by_orderArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "analyze_seller_report",
+   "description": "Download and analyze a ready report. For sales/traffic reports, section 'by_asin' returns per-ASIN rows (Detail Page Sales and Traffic, By Parent Item, By Child Item); section 'by_date' (default) returns daily totals. Also analyzes FBA returns, or settlement (a multi-marketplace settlement file is filtered to the requested marketplace's rows). No pasted data; no refund inference.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "report_id": {
+      "title": "Report Id",
+      "type": "string"
+     },
+     "section": {
+      "default": "by_date",
+      "description": "Sales/traffic section: 'by_date' (default) returns daily sales, units, sessions and page views; 'by_asin' returns per-ASIN sales, units, sessions and page views for Detail Page Sales and Traffic, By Parent Item and By Child Item. Pass 'by_asin' whenever per-ASIN, Detail Page, By Parent or By Child numbers are asked for. Ignored for FBA returns and settlement reports.",
+      "enum": [
+       "by_date",
+       "by_asin"
+      ],
+      "title": "Section",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "report_id"
+    ],
+    "title": "analyze_seller_reportArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_inbound_plans",
+   "description": "List one inbound plan page. Requires region and marketplace_id; optional page_size, pagination_token, status, sort_by, sort_order.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_inbound_plansArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_inbound_plan",
+   "description": "Read a company inbound plan using region, marketplace_id, inbound_plan_id.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "get_inbound_planArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_inbound_plan_shipments",
+   "description": "Read the plan's selected shipment summaries using region, marketplace_id, inbound_plan_id.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_inbound_plan_shipmentsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_inbound_plan_items",
+   "description": "Read one item page with region, marketplace_id, inbound_plan_id; optional page_size and pagination_token.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_inbound_plan_itemsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_inbound_shipment",
+   "description": "Read a shipment using region, marketplace_id, inbound_plan_id, shipment_id after checking its parent plan.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "get_inbound_shipmentArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_inbound_shipment_items",
+   "description": "Read one shipment item page using region, marketplace_id, inbound_plan_id, shipment_id; optional page_size and pagination_token.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_inbound_shipment_itemsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_inbound_operation_status",
+   "description": "Read an asynchronous operation using region and operation_id, scoped to the company's seller account.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "get_inbound_operation_statusArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_outbound_orders",
+   "description": "Read a bounded outbound order-status page; buyer contact/address fields are excluded. Payload requires region ('NA', 'EU' or 'FE'); updated_after (ISO 8601), page_token and shipments are optional.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "list_outbound_ordersArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_outbound_order",
+   "description": "Read one outbound order's status and tracking with buyer contact/address fields excluded. Payload requires region ('NA', 'EU' or 'FE') and order_id; shipments is optional.",
+   "inputSchema": {
+    "properties": {
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "get_outbound_orderArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "admin_reconcile_job",
+   "description": "Operator-admin only: reconcile one quarantined job using read-only provider evidence.",
+   "inputSchema": {
+    "properties": {
+     "company": {
+      "title": "Company",
+      "type": "string"
+     },
+     "job_id": {
+      "title": "Job Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "company",
+     "job_id"
+    ],
+    "title": "admin_reconcile_jobArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "admin_retention",
+   "description": "Operator-admin only: preview or scrub bounded old terminal evidence for an explicit company; defaults to preview.",
+   "inputSchema": {
+    "properties": {
+     "company": {
+      "title": "Company",
+      "type": "string"
+     },
+     "dry_run": {
+      "default": true,
+      "title": "Dry Run",
+      "type": "boolean"
+     },
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "company"
+    ],
+    "title": "admin_retentionArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "admin_approve_seller",
+   "description": "Trusted global operator only: approve one company/region/seller binding after independent ownership verification.\n\n        Set ownership_verified=true only after independently verifying the exact\n        company's ownership of this regional seller account. This attestation does\n        not grant identity/admin rights or connect Amazon credentials. Fresh seller\n        OAuth authorization is still required and is independently checked before\n        token storage. Existing regional bindings cannot be replaced or shared.\n        ",
+   "inputSchema": {
+    "properties": {
+     "company": {
+      "title": "Company",
+      "type": "string"
+     },
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "seller_id": {
+      "title": "Seller Id",
+      "type": "string"
+     },
+     "ownership_verified": {
+      "title": "Ownership Verified",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "company",
+     "region",
+     "seller_id",
+     "ownership_verified"
+    ],
+    "title": "admin_approve_sellerArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "save_advertising_budget_rule",
+   "description": "Save a standing campaign daily-budget rule. Combined ceiling covers only selected campaigns; observed spend is not a real-time spend guarantee. Required: region (NA|EU|FE), profile_id (numeric string), currency, campaign_ids (1-25 unique numeric ids; a scoped rule lists exactly one paused campaign), target_acos (0 < acos <= 1), min_clicks (int >= 20), min_spend (> 0), min_daily_budget and max_daily_budget (cents, min <= max), max_combined_daily_budget (>= min x campaign count), max_daily_spend (> 0). Optional: max_step (default 0.05), cooldown_seconds (default 86400), reporting_window_days (default 14), reporting_lag_days (default 15, window + lag <= 95), interval_seconds (default 3600), enabled (default true). No other keys. The worker applies rules only to provider-proven paused campaigns.",
+   "inputSchema": {
+    "properties": {
+     "rule": {
+      "additionalProperties": true,
+      "description": "Required keys: region (NA, EU or FE), profile_id (numeric string), currency (USD, GBP, INR, CAD, MXN or EUR), campaign_ids (list of 1-25 unique numeric ids; a scoped rule lists exactly one paused campaign), target_acos (number greater than 0 and at most 1), min_clicks (integer, at least 20), min_spend (number greater than 0), min_daily_budget and max_daily_budget (numbers with at most two decimals, min at most max), max_combined_daily_budget (number greater than 0, at least min_daily_budget times the number of campaigns), max_daily_spend (number greater than 0). Optional keys with defaults: max_step (default 0.05, greater than 0 and at most 0.10), cooldown_seconds (default 86400, 86400-2592000), reporting_window_days (default 14, 14-31), reporting_lag_days (default 15, 15-60, and window plus lag at most 95), interval_seconds (default 3600, 3600-86400), enabled (default true). No other keys are accepted. The worker only ever applies a rule to provider-proven paused campaigns.",
+      "title": "Rule",
+      "type": "object"
+     }
+    },
+    "required": [
+     "rule"
+    ],
+    "title": "save_advertising_budget_ruleArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_advertising_budget_rules",
+   "description": "List this company's campaign budget rules, cooldown and pending reconciliation state.",
+   "inputSchema": {
+    "properties": {},
+    "title": "list_advertising_budget_rulesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "ads_api_profiles",
+   "description": "Execute a pinned ads api profiles operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /v2/profiles",
+       "PUT /v2/profiles",
+       "GET /v2/profiles/{profileId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "ads_api_profilesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "ads_api_reporting",
+   "description": "Execute a pinned ads api reporting operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /reporting/reports",
+       "DELETE /reporting/reports/{reportId}",
+       "GET /reporting/reports/{reportId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "ads_api_reportingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "ads_api_sponsored_brands",
+   "description": "Execute a pinned ads api sponsored brands operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /sb/v4/campaigns",
+       "PUT /sb/v4/campaigns",
+       "POST /sb/v4/campaigns/list",
+       "POST /sb/v4/campaigns/delete",
+       "POST /sb/v4/adGroups",
+       "PUT /sb/v4/adGroups",
+       "POST /sb/v4/adGroups/list",
+       "POST /sb/v4/adGroups/delete",
+       "POST /sb/v4/ads/autoCollection",
+       "POST /sb/v4/ads/manualCollection",
+       "POST /sb/v4/ads/brandVideo",
+       "POST /sb/v4/ads/video",
+       "POST /sb/v4/ads/storeSpotlight",
+       "PUT /sb/v4/ads",
+       "POST /sb/ads/creatives/autoCollection",
+       "POST /sb/ads/creatives/manualCollection",
+       "POST /sb/v4/ads/list",
+       "POST /sb/v4/ads/delete",
+       "POST /sb/ads/creatives/brandVideo",
+       "POST /sb/ads/creatives/video",
+       "POST /sb/ads/creatives/storeSpotlight",
+       "POST /sb/ads/creatives/list",
+       "GET /sb/negativeTargets/brands/recommendations",
+       "POST /sb/recommendations/optimization",
+       "POST /sb/recommendations/creative/headline",
+       "POST /sb/campaigns/budgetRecommendations",
+       "GET /sb/targets/categories",
+       "POST /sb/targets/products/count",
+       "GET /sb/targets/categories/{categoryRefinementId}/refinements",
+       "POST /sb/campaigns/insights",
+       "POST /sb/budgetRules",
+       "PUT /sb/budgetRules",
+       "GET /sb/budgetRules",
+       "GET /sb/budgetRules/{budgetRuleId}",
+       "POST /sb/campaigns/{campaignId}/budgetRules",
+       "GET /sb/campaigns/{campaignId}/budgetRules",
+       "GET /sb/budgetRules/{budgetRuleId}/campaigns",
+       "DELETE /sb/campaigns/{campaignId}/budgetRules/{budgetRuleId}",
+       "POST /sb/campaigns/budget/usage",
+       "POST /sb/forecasts",
+       "POST /sb/rules/optimization",
+       "PUT /sb/rules/optimization",
+       "POST /sb/rules/optimization/associate",
+       "POST /sb/rules/optimization/list",
+       "POST /sb/rules/optimization/disassociate",
+       "POST /sb/v4/legacyCampaigns/migrationJob",
+       "POST /sb/v4/legacyCampaigns/migrationJob/results",
+       "POST /sb/v4/legacyCampaigns/migrationJob/status",
+       "POST /sb/v4/legacyCampaigns/overallMigrationResults",
+       "POST /sb/v4/migrations/list"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "ads_api_sponsored_brandsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "ads_api_sponsored_display",
+   "description": "Execute a pinned ads api sponsored display operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /sd/campaigns",
+       "PUT /sd/campaigns",
+       "POST /sd/campaigns",
+       "GET /sd/campaigns/{campaignId}",
+       "DELETE /sd/campaigns/{campaignId}",
+       "GET /sd/campaigns/extended",
+       "GET /sd/campaigns/extended/{campaignId}",
+       "GET /sd/adGroups",
+       "PUT /sd/adGroups",
+       "POST /sd/adGroups",
+       "GET /sd/adGroups/{adGroupId}",
+       "DELETE /sd/adGroups/{adGroupId}",
+       "GET /sd/adGroups/extended",
+       "GET /sd/adGroups/extended/{adGroupId}",
+       "GET /sd/productAds",
+       "PUT /sd/productAds",
+       "POST /sd/productAds",
+       "GET /sd/productAds/{adId}",
+       "DELETE /sd/productAds/{adId}",
+       "GET /sd/productAds/extended",
+       "GET /sd/productAds/extended/{adId}",
+       "GET /sd/brandSafety/deny",
+       "POST /sd/brandSafety/deny",
+       "DELETE /sd/brandSafety/deny",
+       "GET /v2/reports/{reportId}",
+       "GET /v2/reports/{reportId}/download",
+       "GET /sd/targets",
+       "PUT /sd/targets",
+       "POST /sd/targets",
+       "GET /sd/targets/{targetId}",
+       "DELETE /sd/targets/{targetId}",
+       "GET /sd/targets/extended",
+       "GET /sd/targets/extended/{targetId}",
+       "POST /sd/targets/recommendations",
+       "POST /sd/campaigns/budgetRecommendations",
+       "GET /sd/negativeTargets",
+       "PUT /sd/negativeTargets",
+       "POST /sd/negativeTargets",
+       "GET /sd/negativeTargets/{negativeTargetId}",
+       "DELETE /sd/negativeTargets/{negativeTargetId}",
+       "GET /sd/negativeTargets/extended",
+       "GET /sd/negativeTargets/extended/{negativeTargetId}",
+       "GET /sd/creatives",
+       "PUT /sd/creatives",
+       "POST /sd/creatives",
+       "POST /sd/creatives/preview",
+       "GET /sd/moderation/creatives",
+       "GET /sd/brandSafety/{requestId}/results",
+       "GET /sd/brandSafety/{requestId}/status",
+       "GET /sd/brandSafety/status",
+       "POST /sd/targets/bid/recommendations",
+       "POST /sd/recommendations/creative/headline",
+       "GET /sd/optimizationRules",
+       "PUT /sd/optimizationRules",
+       "POST /sd/optimizationRules",
+       "GET /sd/optimizationRules/{optimizationRuleId}",
+       "POST /sd/adGroups/{adGroupId}/optimizationRules",
+       "GET /sd/adGroups/{adGroupId}/optimizationRules",
+       "POST /sd/adGroups/{adGroupId}/optimizationRules/disassociate",
+       "POST /sd/forecasts",
+       "GET /sd/budgetRules/{budgetRuleId}",
+       "POST /sd/budgetRules",
+       "GET /sd/budgetRules",
+       "PUT /sd/budgetRules",
+       "GET /sd/budgetRules/{budgetRuleId}/campaigns",
+       "DELETE /sd/campaigns/{campaignId}/budgetRules/{budgetRuleId}",
+       "POST /sd/campaigns/{campaignId}/budgetRules",
+       "GET /sd/campaigns/{campaignId}/budgetRules",
+       "POST /sd/campaigns/budget/usage",
+       "GET /sd/locations",
+       "POST /sd/locations",
+       "POST /sd/locations/delete"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "ads_api_sponsored_displayArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "ads_api_sponsored_products",
+   "description": "Execute a pinned ads api sponsored products operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /sp/adGroups",
+       "PUT /sp/adGroups",
+       "POST /sp/adGroups/delete",
+       "POST /sp/adGroups/list",
+       "GET /sp/budgetRules",
+       "POST /sp/budgetRules",
+       "PUT /sp/budgetRules",
+       "GET /sp/budgetRules/{budgetRuleId}",
+       "GET /sp/budgetRules/{budgetRuleId}/campaigns",
+       "POST /sp/budgetRulesAssociation",
+       "POST /sp/budgetRulesAssociation/delete",
+       "GET /sp/campaign/recommendations",
+       "POST /sp/campaign/recommendations",
+       "POST /sp/campaignNegativeKeywords",
+       "PUT /sp/campaignNegativeKeywords",
+       "POST /sp/campaignNegativeKeywords/delete",
+       "POST /sp/campaignNegativeKeywords/list",
+       "POST /sp/campaignNegativeTargets",
+       "PUT /sp/campaignNegativeTargets",
+       "POST /sp/campaignNegativeTargets/delete",
+       "POST /sp/campaignNegativeTargets/list",
+       "POST /sp/campaigns",
+       "PUT /sp/campaigns",
+       "POST /sp/campaigns/budget/usage",
+       "POST /sp/campaigns/budgetRecommendations",
+       "POST /sp/campaigns/budgetRules/recommendations",
+       "POST /sp/campaigns/delete",
+       "POST /sp/campaigns/initialBudgetRecommendation",
+       "POST /sp/campaigns/list",
+       "GET /sp/campaigns/{campaignId}/budgetRules",
+       "POST /sp/campaigns/{campaignId}/budgetRules",
+       "DELETE /sp/campaigns/{campaignId}/budgetRules/{budgetRuleId}",
+       "POST /sp/campaigns/{campaignId}/optimizationRules",
+       "POST /sp/global/targets/bid/recommendations",
+       "POST /sp/global/targets/keywords/recommendations/list",
+       "POST /sp/keywords",
+       "PUT /sp/keywords",
+       "POST /sp/keywords/delete",
+       "POST /sp/keywords/list",
+       "POST /sp/negativeKeywords",
+       "PUT /sp/negativeKeywords",
+       "POST /sp/negativeKeywords/delete",
+       "POST /sp/negativeKeywords/list",
+       "POST /sp/negativeTargets",
+       "PUT /sp/negativeTargets",
+       "GET /sp/negativeTargets/brands/recommendations",
+       "POST /sp/negativeTargets/brands/search",
+       "POST /sp/negativeTargets/delete",
+       "POST /sp/negativeTargets/list",
+       "POST /sp/productAds",
+       "PUT /sp/productAds",
+       "POST /sp/productAds/delete",
+       "POST /sp/productAds/list",
+       "POST /sp/rules/campaignOptimization",
+       "PUT /sp/rules/campaignOptimization",
+       "POST /sp/rules/campaignOptimization/eligibility",
+       "POST /sp/rules/campaignOptimization/state",
+       "DELETE /sp/rules/campaignOptimization/{campaignOptimizationId}",
+       "GET /sp/rules/campaignOptimization/{campaignOptimizationId}",
+       "POST /sp/rules/optimization",
+       "PUT /sp/rules/optimization",
+       "POST /sp/rules/optimization/search",
+       "POST /sp/targetPromotionGroups",
+       "POST /sp/targetPromotionGroups/list",
+       "POST /sp/targetPromotionGroups/recommendations",
+       "POST /sp/targetPromotionGroups/targets",
+       "POST /sp/targetPromotionGroups/targets/list",
+       "POST /sp/targeting/recommendations/keywordGroups",
+       "POST /sp/targets",
+       "PUT /sp/targets",
+       "POST /sp/targets/bid/recommendations",
+       "GET /sp/targets/categories",
+       "POST /sp/targets/categories/recommendations",
+       "GET /sp/targets/category/{categoryId}/refinements",
+       "POST /sp/targets/delete",
+       "POST /sp/targets/keywords/recommendations",
+       "POST /sp/targets/list",
+       "POST /sp/targets/products/count",
+       "POST /sp/targets/products/recommendations",
+       "POST /sp/v1/events"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "ads_api_sponsored_productsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_amazon_warehousing_and_distribution",
+   "description": "Execute a pinned seller api amazon warehousing and distribution operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /awd/2024-05-09/inboundOrders",
+       "GET /awd/2024-05-09/inboundOrders/{orderId}",
+       "PUT /awd/2024-05-09/inboundOrders/{orderId}",
+       "POST /awd/2024-05-09/inboundOrders/{orderId}/cancellation",
+       "POST /awd/2024-05-09/inboundOrders/{orderId}/confirmation",
+       "GET /awd/2024-05-09/inboundShipments/{shipmentId}",
+       "GET /awd/2024-05-09/inboundShipments/{shipmentId}/labels",
+       "GET /awd/2024-05-09/inboundShipments/{shipmentId}/labelPageTypes",
+       "PUT /awd/2024-05-09/inboundShipments/{shipmentId}/transport",
+       "POST /awd/2024-05-09/inboundEligibility",
+       "GET /awd/2024-05-09/inboundShipments",
+       "GET /awd/2024-05-09/inventory",
+       "GET /awd/2024-05-09/outboundOrders",
+       "POST /awd/2024-05-09/outboundOrders",
+       "GET /awd/2024-05-09/outboundOrders/{orderId}",
+       "PUT /awd/2024-05-09/outboundOrders/{orderId}",
+       "POST /awd/2024-05-09/outboundOrders/{orderId}/confirmation",
+       "GET /awd/2024-05-09/replenishmentOrders",
+       "POST /awd/2024-05-09/replenishmentOrders",
+       "GET /awd/2024-05-09/replenishmentOrders/{orderId}",
+       "POST /awd/2024-05-09/replenishmentOrders/{orderId}/confirmation"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_amazon_warehousing_and_distributionArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_aplus_content",
+   "description": "Execute a pinned seller api aplus content operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /aplus/2020-11-01/contentDocuments",
+       "POST /aplus/2020-11-01/contentDocuments",
+       "GET /aplus/2020-11-01/contentDocuments/{contentReferenceKey}",
+       "POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}",
+       "GET /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins",
+       "POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins",
+       "POST /aplus/2020-11-01/contentAsinValidations",
+       "GET /aplus/2020-11-01/contentPublishRecords",
+       "POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/approvalSubmissions",
+       "POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/suspendSubmissions",
+       "POST /aplus/2020-11-01/media",
+       "GET /aplus/2020-11-01/media/{mediaId}",
+       "PATCH /aplus/2020-11-01/media/{mediaId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_aplus_contentArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_application_integrations",
+   "description": "Execute a pinned seller api application integrations operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /appIntegrations/2024-04-01/notifications",
+       "POST /appIntegrations/2024-04-01/notifications/deletion",
+       "POST /appIntegrations/2024-04-01/notifications/{notificationId}/feedback"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_application_integrationsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_application_management",
+   "description": "Execute a pinned seller api application management operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "POST /applications/2023-11-30/clientSecret",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_application_managementArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_catalog_items",
+   "description": "Execute a pinned seller api catalog items operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /catalog/v0/categories",
+       "GET /catalog/2022-04-01/items"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_catalog_itemsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_customer_feedback",
+   "description": "Execute a pinned seller api customer feedback operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /customerFeedback/2024-06-01/items/{asin}/reviews/topics",
+       "GET /customerFeedback/2024-06-01/items/{asin}/browseNode",
+       "GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/reviews/topics",
+       "GET /customerFeedback/2024-06-01/items/{asin}/reviews/trends",
+       "GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/reviews/trends",
+       "GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/returns/topics",
+       "GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/returns/trends"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_customer_feedbackArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_data_kiosk",
+   "description": "Execute a pinned seller api data kiosk operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /dataKiosk/2023-11-15/queries",
+       "POST /dataKiosk/2023-11-15/queries",
+       "DELETE /dataKiosk/2023-11-15/queries/{queryId}",
+       "GET /dataKiosk/2023-11-15/queries/{queryId}",
+       "GET /dataKiosk/2023-11-15/documents/{documentId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_data_kioskArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_delivery_by_amazon",
+   "description": "Execute a pinned seller api delivery by amazon operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /delivery/2022-07-01/invoice",
+       "GET /delivery/2022-07-01/invoice/status"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_delivery_by_amazonArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_easy_ship",
+   "description": "Execute a pinned seller api easy ship operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /easyShip/2022-03-23/timeSlot",
+       "GET /easyShip/2022-03-23/package",
+       "POST /easyShip/2022-03-23/package",
+       "PATCH /easyShip/2022-03-23/package",
+       "POST /easyShip/2022-03-23/packages/bulk"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_easy_shipArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_external_fulfillment",
+   "description": "Execute a pinned seller api external fulfillment operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /externalFulfillment/inventory/2024-09-11/inventories",
+       "GET /externalFulfillment/2024-09-11/returns",
+       "GET /externalFulfillment/2024-09-11/returns/{returnId}",
+       "GET /externalFulfillment/2024-09-11/shipments",
+       "GET /externalFulfillment/2024-09-11/shipments/{shipmentId}",
+       "POST /externalFulfillment/2024-09-11/shipments/{shipmentId}",
+       "POST /externalFulfillment/2024-09-11/shipments/{shipmentId}/packages",
+       "PUT /externalFulfillment/2024-09-11/shipments/{shipmentId}/packages/{packageId}",
+       "PATCH /externalFulfillment/2024-09-11/shipments/{shipmentId}/packages/{packageId}",
+       "GET /externalFulfillment/2024-09-11/shipments/{shipmentId}/shippingOptions",
+       "POST /externalFulfillment/2024-09-11/shipments/{shipmentId}/invoice",
+       "GET /externalFulfillment/2024-09-11/shipments/{shipmentId}/invoice",
+       "PUT /externalFulfillment/2024-09-11/shipments/{shipmentId}/shipLabels"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_external_fulfillmentArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_fba_inbound_eligibility",
+   "description": "Execute a pinned seller api fba inbound eligibility operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "GET /fba/inbound/v1/eligibility/itemPreview",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_fba_inbound_eligibilityArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_feeds",
+   "description": "Execute a pinned seller api feeds operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /feeds/2021-06-30/feeds",
+       "POST /feeds/2021-06-30/feeds",
+       "DELETE /feeds/2021-06-30/feeds/{feedId}",
+       "GET /feeds/2021-06-30/feeds/{feedId}",
+       "POST /feeds/2021-06-30/documents",
+       "GET /feeds/2021-06-30/documents/{feedDocumentId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_feedsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_finance_remittance",
+   "description": "Execute a pinned seller api finance remittance operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions. SCOPE NOTE: Finance Remittance is vendor-only by API design. For seller accounts, payout submission via this surface is OUT OF SCOPE (Amazon returns 403; no role fixes this). Seller payout needs are covered via Seller Central payout settings plus Finance reads (seller_api_finances, live-verified).",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /finances/remittances/2026-03-17/remittances",
+       "GET /finances/remittances/2026-03-17/remittances/{uniquePaymentId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_finance_remittanceArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_finances",
+   "description": "Execute a pinned seller api finances operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /finances/invoices/2026-06-25/invoices",
+       "GET /finances/invoices/2026-06-25/invoices/{invoiceIdentifier}",
+       "GET /finances/2024-06-19/balances",
+       "GET /finances/2024-06-19/summary",
+       "POST /finances/transfers/2024-06-01/payouts",
+       "GET /finances/transfers/2024-06-01/payouts",
+       "GET /finances/transfers/2024-06-01/paymentMethods",
+       "GET /finances/transfers/2024-06-01/payouts/expected"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_financesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_fulfillment_inbound",
+   "description": "Execute a pinned seller api fulfillment inbound operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /inbound/fba/2024-03-20/inboundPlans",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/boxes",
+       "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/cancellation",
+       "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/name",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingGroups/{packingGroupId}/boxes",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingGroups/{packingGroupId}/items",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingInformation",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions/{packingOptionId}/confirmation",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/pallets",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions/{placementOptionId}/confirmation",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/boxes",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews/{contentUpdatePreviewId}",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews/{contentUpdatePreviewId}/confirmation",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryChallanDocument",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions/{deliveryWindowOptionId}/confirmation",
+       "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/name",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/pallets",
+       "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentCancellation",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots/{slotId}/schedule",
+       "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/sourceAddress",
+       "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/trackingDetails",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions",
+       "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions/confirmation",
+       "GET /inbound/fba/2024-03-20/items/compliance",
+       "PUT /inbound/fba/2024-03-20/items/compliance",
+       "POST /inbound/fba/2024-03-20/items/labels",
+       "GET /inbound/fba/2024-03-20/items/prepDetails",
+       "POST /inbound/fba/2024-03-20/items/prepDetails"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_fulfillment_inboundArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_fulfillment_outbound",
+   "description": "Execute a pinned seller api fulfillment outbound operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /fulfillment/outbound/2026-07-04/previews",
+       "POST /fulfillment/outbound/2026-07-04/offers",
+       "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/cancel",
+       "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}",
+       "POST /fulfillment/outbound/2026-07-04/orders"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_fulfillment_outboundArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_invoices",
+   "description": "Execute a pinned seller api invoices operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /tax/invoices/2024-06-19/attributes",
+       "GET /tax/invoices/2024-06-19/documents/{invoicesDocumentId}",
+       "POST /tax/invoices/2024-06-19/exports",
+       "GET /tax/invoices/2024-06-19/exports",
+       "GET /tax/invoices/2024-06-19/exports/{exportId}",
+       "POST /tax/invoices/2024-06-19/governmentInvoiceRequests",
+       "GET /tax/invoices/2024-06-19/governmentInvoiceRequests",
+       "GET /tax/invoices/2024-06-19/governmentInvoiceRequests/{shipmentId}",
+       "GET /tax/invoices/2024-06-19/invoices",
+       "GET /tax/invoices/2024-06-19/invoices/{invoiceId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_invoicesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_listings_items",
+   "description": "Execute a pinned seller api listings items operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "DELETE /listings/2021-08-01/items/{sellerId}/{sku}",
+       "GET /listings/2021-08-01/items/{sellerId}/{sku}",
+       "PATCH /listings/2021-08-01/items/{sellerId}/{sku}",
+       "PUT /listings/2021-08-01/items/{sellerId}/{sku}",
+       "GET /listings/2021-08-01/items/{sellerId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_listings_itemsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_listings_restrictions",
+   "description": "Execute a pinned seller api listings restrictions operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "GET /listings/2021-08-01/restrictions",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_listings_restrictionsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_merchant_fulfillment",
+   "description": "Execute a pinned seller api merchant fulfillment operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /mfn/v0/eligibleShippingServices",
+       "GET /mfn/v0/shipments/{shipmentId}",
+       "DELETE /mfn/v0/shipments/{shipmentId}",
+       "POST /mfn/v0/shipments",
+       "POST /mfn/v0/additionalSellerInputs"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_merchant_fulfillmentArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_messaging",
+   "description": "Execute a pinned seller api messaging operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /messaging/v1/orders/{amazonOrderId}",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/confirmCustomizationDetails",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/confirmDeliveryDetails",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/legalDisclosure",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/confirmOrderDetails",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/confirmServiceDetails",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/warranty",
+       "GET /messaging/v1/orders/{amazonOrderId}/attributes",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/digitalAccessKey",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/unexpectedProblem",
+       "POST /messaging/v1/orders/{amazonOrderId}/messages/invoice"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_messagingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_notifications",
+   "description": "Execute a pinned seller api notifications operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /notifications/v1/subscriptions",
+       "GET /notifications/v1/subscriptions/{notificationType}",
+       "POST /notifications/v1/subscriptions/{notificationType}",
+       "GET /notifications/v1/subscriptions/{notificationType}/{subscriptionId}",
+       "DELETE /notifications/v1/subscriptions/{notificationType}/{subscriptionId}",
+       "GET /notifications/v1/destinations",
+       "POST /notifications/v1/destinations",
+       "GET /notifications/v1/destinations/{destinationId}",
+       "DELETE /notifications/v1/destinations/{destinationId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_notificationsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_orders",
+   "description": "Execute a pinned seller api orders operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /orders/v0/orders/{orderId}/shipment",
+       "GET /orders/v0/orders/{orderId}/regulatedInfo",
+       "PATCH /orders/v0/orders/{orderId}/regulatedInfo",
+       "POST /orders/v0/orders/{orderId}/shipmentConfirmation",
+       "GET /orders/2026-01-01/orders",
+       "GET /orders/2026-01-01/orders/{orderId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_ordersArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_product_fees",
+   "description": "Execute a pinned seller api product fees operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /products/fees/v0/listings/{SellerSKU}/feesEstimate",
+       "POST /products/fees/v0/feesEstimate"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_product_feesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_product_pricing",
+   "description": "Execute a pinned seller api product pricing operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /products/pricing/v0/price",
+       "GET /products/pricing/v0/competitivePrice",
+       "GET /products/pricing/v0/listings/{SellerSKU}/offers",
+       "POST /batches/products/pricing/v0/itemOffers",
+       "POST /batches/products/pricing/v0/listingOffers",
+       "POST /batches/products/pricing/2022-05-01/offer/featuredOfferExpectedPrice",
+       "POST /batches/products/pricing/2022-05-01/items/competitiveSummary"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_product_pricingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_product_type_definitions",
+   "description": "Execute a pinned seller api product type definitions operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /definitions/2020-09-01/productTypes",
+       "GET /definitions/2020-09-01/productTypes/{productType}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_product_type_definitionsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_promotions",
+   "description": "Execute a pinned seller api promotions operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /promotions/2025-12-01/promotions",
+       "GET /promotions/2025-12-01/promotions/{promotionId}",
+       "GET /promotions/2025-12-01/promotions/{promotionId}/selections/{selectionId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_promotionsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_replenishment",
+   "description": "Execute a pinned seller api replenishment operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /replenishment/2022-11-07/sellingPartners/metrics/search",
+       "POST /replenishment/2022-11-07/offers/metrics/search",
+       "POST /replenishment/2022-11-07/offers/search"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_replenishmentArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_reports",
+   "description": "Execute a pinned seller api reports operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /reports/2021-06-30/reports",
+       "POST /reports/2021-06-30/reports",
+       "DELETE /reports/2021-06-30/reports/{reportId}",
+       "GET /reports/2021-06-30/reports/{reportId}",
+       "GET /reports/2021-06-30/schedules",
+       "POST /reports/2021-06-30/schedules",
+       "DELETE /reports/2021-06-30/schedules/{reportScheduleId}",
+       "GET /reports/2021-06-30/schedules/{reportScheduleId}",
+       "GET /reports/2021-06-30/documents/{reportDocumentId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_reportsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_sales",
+   "description": "Execute a pinned seller api sales operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "GET /sales/v1/orderMetrics",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_salesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_seller_wallet",
+   "description": "Execute a pinned seller api seller wallet operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /finances/transfers/wallet/2024-03-01/accounts",
+       "GET /finances/transfers/wallet/2024-03-01/accounts/{accountId}",
+       "GET /finances/transfers/wallet/2024-03-01/accounts/{accountId}/balance",
+       "GET /finances/transfers/wallet/2024-03-01/transferPreview",
+       "GET /finances/transfers/wallet/2024-03-01/transactions",
+       "POST /finances/transfers/wallet/2024-03-01/transactions",
+       "GET /finances/transfers/wallet/2024-03-01/transactions/{transactionId}",
+       "GET /finances/transfers/wallet/2024-03-01/transferSchedules",
+       "POST /finances/transfers/wallet/2024-03-01/transferSchedules",
+       "PUT /finances/transfers/wallet/2024-03-01/transferSchedules",
+       "GET /finances/transfers/wallet/2024-03-01/transferSchedules/{transferScheduleId}",
+       "DELETE /finances/transfers/wallet/2024-03-01/transferSchedules/{transferScheduleId}"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_seller_walletArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_sellers",
+   "description": "Execute a pinned seller api sellers operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "GET /sellers/v1/account",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_sellersArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_services",
+   "description": "Execute a pinned seller api services operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /service/v1/serviceJobs/{serviceJobId}",
+       "PUT /service/v1/serviceJobs/{serviceJobId}/cancellations",
+       "PUT /service/v1/serviceJobs/{serviceJobId}/completions",
+       "GET /service/v1/serviceJobs",
+       "POST /service/v1/serviceJobs/{serviceJobId}/appointments",
+       "POST /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}",
+       "PUT /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}/resources",
+       "PUT /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}/fulfillment",
+       "POST /service/v1/serviceResources/{resourceId}/capacity/range",
+       "POST /service/v1/serviceResources/{resourceId}/capacity/fixed",
+       "PUT /service/v1/serviceResources/{resourceId}/schedules",
+       "POST /service/v1/reservation",
+       "PUT /service/v1/reservation/{reservationId}",
+       "DELETE /service/v1/reservation/{reservationId}",
+       "GET /service/v1/serviceJobs/{serviceJobId}/appointmentSlots",
+       "GET /service/v1/appointmentSlots",
+       "POST /service/v1/documents"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_servicesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_shipment_invoicing",
+   "description": "Execute a pinned seller api shipment invoicing operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /fba/outbound/brazil/v0/shipments/{shipmentId}",
+       "POST /fba/outbound/brazil/v0/shipments/{shipmentId}/invoice",
+       "GET /fba/outbound/brazil/v0/shipments/{shipmentId}/invoice/status"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_shipment_invoicingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_shipping",
+   "description": "Execute a pinned seller api shipping operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /shipping/v1/shipments",
+       "GET /shipping/v1/shipments/{shipmentId}",
+       "POST /shipping/v1/shipments/{shipmentId}/cancel",
+       "POST /shipping/v1/shipments/{shipmentId}/purchaseLabels",
+       "POST /shipping/v1/shipments/{shipmentId}/containers/{trackingId}/label",
+       "POST /shipping/v1/purchaseShipment",
+       "POST /shipping/v1/rates",
+       "GET /shipping/v1/account",
+       "GET /shipping/v1/tracking/{trackingId}",
+       "POST /shipping/v2/shipments/rates",
+       "POST /shipping/v2/shipments/directPurchase",
+       "POST /shipping/v2/shipments",
+       "POST /shipping/v2/oneClickShipment",
+       "GET /shipping/v2/tracking",
+       "GET /shipping/v2/shipments/{shipmentId}/documents",
+       "PUT /shipping/v2/shipments/{shipmentId}/cancel",
+       "GET /shipping/v2/shipments/additionalInputs/schema",
+       "GET /shipping/v2/carrierAccountFormInputs",
+       "PUT /shipping/v2/carrierAccounts",
+       "PUT /shipping/v2/carrierAccounts/{carrierId}",
+       "POST /shipping/v2/carrierAccounts/{carrierId}",
+       "PUT /shipping/v2/carrierAccounts/{carrierId}/unlink",
+       "POST /shipping/v2/collectionForms",
+       "PUT /shipping/v2/collectionForms/history",
+       "PUT /shipping/v2/unmanifestedShipments",
+       "GET /shipping/v2/collectionForms/{collectionFormId}",
+       "GET /shipping/v2/accessPoints",
+       "POST /shipping/v2/ndrFeedback",
+       "POST /shipping/v2/claims"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_shippingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_solicitations",
+   "description": "Execute a pinned seller api solicitations operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /solicitations/v1/orders/{amazonOrderId}",
+       "POST /solicitations/v1/orders/{amazonOrderId}/solicitations/productReviewAndSellerFeedback"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_solicitationsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_supply_sources",
+   "description": "Execute a pinned seller api supply sources operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "GET /supplySources/2020-07-01/supplySources",
+       "POST /supplySources/2020-07-01/supplySources",
+       "GET /supplySources/2020-07-01/supplySources/{supplySourceId}",
+       "PUT /supplySources/2020-07-01/supplySources/{supplySourceId}",
+       "DELETE /supplySources/2020-07-01/supplySources/{supplySourceId}",
+       "PUT /supplySources/2020-07-01/supplySources/{supplySourceId}/status"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_supply_sourcesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_support",
+   "description": "Execute a pinned seller api support operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "enum": [
+       "POST /support/2025-02-01/cases",
+       "GET /support/2025-02-01/cases/{caseId}",
+       "GET /support/2025-02-01/cases/{caseId}/contacts"
+      ],
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_supportArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_tracking",
+   "description": "Execute a pinned seller api tracking operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "GET /tracking/2026-01-30/shipments/track",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_trackingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_uploads",
+   "description": "Execute a pinned seller api uploads operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "POST /uploads/2020-11-01/uploadDestinations/{resource}",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_uploadsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_vehicles",
+   "description": "Execute a pinned seller api vehicles operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "GET /catalog/2024-11-01/automotive/vehicles",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_vehiclesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "research_product_opportunity",
+   "description": "Rank product candidates from keywords or seed ASINs, up to 20, with catalog facts, offer observations, fee/profit evidence when price/cost are supplied, optional Ads evidence, score breakdowns and warnings. Amazon-only data; one page only; no sales estimate.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "keywords": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Keywords"
+     },
+     "seed_asins": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Seed Asins"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Price"
+     },
+     "currency": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Currency"
+     },
+     "cost": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Cost"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "amazon_fulfilled": {
+      "default": true,
+      "title": "Amazon Fulfilled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id"
+    ],
+    "title": "research_product_opportunityArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "analyze_competitor",
+   "description": "Analyze one competitor ASIN: catalog summary, image counts (not image content), dimensions, relationships, classifications, sales ranks, offer landscape, competitive price facts, fee estimate on an explicit price, optional Ads evidence and evidence completeness. No sales estimate is produced.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "asin": {
+      "title": "Asin",
+      "type": "string"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Price"
+     },
+     "currency": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Currency"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "amazon_fulfilled": {
+      "default": true,
+      "title": "Amazon Fulfilled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "asin"
+    ],
+    "title": "analyze_competitorArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "compare_competitor_asins",
+   "description": "Compare 2 to 10 unique ASINs in one marketplace: normalized rows, comparable fields, missing-data matrix, factor scores and deterministic ranking. No cross-market joins.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "asins": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Asins",
+      "type": "array"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "asins"
+    ],
+    "title": "compare_competitor_asinsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "calculate_product_profitability",
+   "description": "Estimate Amazon fees and profitability for one ASIN from an explicit price and costs using Decimal arithmetic. Break-even price is labeled approximate.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "asin": {
+      "title": "Asin",
+      "type": "string"
+     },
+     "currency": {
+      "title": "Currency",
+      "type": "string"
+     },
+     "price": {
+      "title": "Price",
+      "type": "string"
+     },
+     "landed_cost": {
+      "title": "Landed Cost",
+      "type": "string"
+     },
+     "inbound_cost": {
+      "title": "Inbound Cost",
+      "type": "string"
+     },
+     "other_costs": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Other Costs"
+     },
+     "amazon_fulfilled": {
+      "default": true,
+      "title": "Amazon Fulfilled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "asin",
+     "currency",
+     "price",
+     "landed_cost",
+     "inbound_cost"
+    ],
+    "title": "calculate_product_profitabilityArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "score_product_launch_opportunity",
+   "description": "Score a launch opportunity 0-100 only when minimum evidence is met (at least three non-Ads factors, at least 50% weight coverage), with factor values, renormalized weights, evidence coverage and a low/medium/high confidence label. Scores are comparable only within the same marketplace and category context.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "asin": {
+      "title": "Asin",
+      "type": "string"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Price"
+     },
+     "currency": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Currency"
+     },
+     "cost": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Cost"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "amazon_fulfilled": {
+      "default": true,
+      "title": "Amazon Fulfilled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "asin"
+    ],
+    "title": "score_product_launch_opportunityArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "account_setup_status",
+   "description": "Show this company's identifier, approved seller regions and next setup steps without tokens or identity-provider details.",
+   "inputSchema": {
+    "properties": {},
+    "title": "account_setup_statusArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_connections",
+   "description": "List this company's regional seller/Ads connections without secrets.",
+   "inputSchema": {
+    "properties": {},
+    "title": "list_connectionsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "connect_amazon",
+   "description": "Create an Amazon consent link. Private seller apps use secure owner provisioning.",
+   "inputSchema": {
+    "properties": {
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "region": {
+      "title": "Region",
+      "type": "string"
+     }
+    },
+    "required": [
+     "provider",
+     "region"
+    ],
+    "title": "connect_amazonArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "disconnect_amazon",
+   "description": "Disable a regional connection and erase its stored refresh token locally.",
+   "inputSchema": {
+    "properties": {
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "region": {
+      "title": "Region",
+      "type": "string"
+     }
+    },
+    "required": [
+     "provider",
+     "region"
+    ],
+    "title": "disconnect_amazonArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_marketplaces",
+   "description": "Read actual marketplace participations for the connected regional seller.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region"
+    ],
+    "title": "list_marketplacesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_listing",
+   "description": "Read a seller listing, attributes and issues.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "sku": {
+      "title": "Sku",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "sku"
+    ],
+    "title": "get_listingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "inventory",
+   "description": "Read paginated FBA inventory, scoped to one marketplace (granularityType=Marketplace); empty inventory is not assumed on API failure. Note: identical summaries across EU marketplaces do not by themselves prove a tool error \u2014 Amazon's European Fulfilment Network serves several EU marketplaces from a single inventory pool, so equal per-marketplace summaries are consistent with pooled stock; do not treat them as independent stock proof.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "next_token": {
+      "default": "",
+      "title": "Next Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id"
+    ],
+    "title": "inventoryArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "report_status",
+   "description": "Read status of an Amazon report; DONE does not itself return report contents.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "report_id": {
+      "title": "Report Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "report_id"
+    ],
+    "title": "report_statusArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "advertising_profiles",
+   "description": "List authorized Amazon Ads profiles for choosing the correct marketplace.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region"
+    ],
+    "title": "advertising_profilesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "automation_status",
+   "description": "Show automation switch and real worker liveness from the scheduler heartbeat.",
+   "inputSchema": {
+    "properties": {},
+    "title": "automation_statusArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "set_automation",
+   "description": "Enable or pause this company's automation; invalidates queued autonomous policies.",
+   "inputSchema": {
+    "properties": {
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "enabled"
+    ],
+    "title": "set_automationArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "import_costs_csv",
+   "description": "Import validated cost rows atomically from CSV content. Required columns (exact, unique): marketplace (country code like US, CA, MX), sku, currency (must match the marketplace, e.g. USD for US), product, shipping, duty (non-negative amounts; landed cost = product+shipping+duty). No formulas execute.",
+   "inputSchema": {
+    "properties": {
+     "csv_text": {
+      "title": "Csv Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "csv_text"
+    ],
+    "title": "import_costs_csvArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_costs",
+   "description": "Read marketplace/SKU landed costs for this company.",
+   "inputSchema": {
+    "properties": {},
+    "title": "list_costsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_jobs",
+   "description": "Read this company's latest 100 background job statuses.",
+   "inputSchema": {
+    "properties": {},
+    "title": "list_jobsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "admin_status",
+   "description": "Admin-only aggregate company and job counts; no buyer data or credentials.",
+   "inputSchema": {
+    "properties": {},
+    "title": "admin_statusArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "save_price_rule",
+   "description": "Set a standing automated price rule with explicit cost, fee, margin and change limits.",
+   "inputSchema": {
+    "properties": {
+     "rule": {
+      "additionalProperties": true,
+      "title": "Rule",
+      "type": "object"
+     }
+    },
+    "required": [
+     "rule"
+    ],
+    "title": "save_price_ruleArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_price_rules",
+   "description": "List this company's saved price policies, versions and next check times.",
+   "inputSchema": {
+    "properties": {},
+    "title": "list_price_rulesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "import_costs_excel",
+   "description": "Import an XLSX cost file's encoded bytes; reject formulas and unbounded files before atomic import. The worksheet's first row must be the header with the same required columns as CSV import: marketplace (country code like US, CA, MX), sku, currency (must match the marketplace), product, shipping, duty.",
+   "inputSchema": {
+    "properties": {
+     "xlsx_base64": {
+      "title": "Xlsx Base64",
+      "type": "string"
+     },
+     "sheet_name": {
+      "default": "",
+      "title": "Sheet Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "xlsx_base64"
+    ],
+    "title": "import_costs_excelArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "job_history",
+   "description": "Read before-change evidence, remote acceptance and read-back events for this company's job.",
+   "inputSchema": {
+    "properties": {
+     "job_id": {
+      "title": "Job Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "job_id"
+    ],
+    "title": "job_historyArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "job_status",
+   "description": "Read a company-scoped job. Submitted is not verified completion.",
+   "inputSchema": {
+    "properties": {
+     "job_id": {
+      "title": "Job Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "job_id"
+    ],
+    "title": "job_statusArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "patch_listing",
+   "description": "Execute an explicit top-level listing patch once, then verify asynchronously. Each patch must be {op: 'add'|'replace', path: '/attributes/<name>' (top-level attribute only \u2014 deeper paths are rejected), value: the FULL attribute value array}. Copy the current attribute array from get_listing, change only the intended fields, and send the complete array; a partial array replaces the whole attribute. product_type is the listing's product type as returned by get_listing. Reuse the same key on retries.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "sku": {
+      "title": "Sku",
+      "type": "string"
+     },
+     "product_type": {
+      "title": "Product Type",
+      "type": "string"
+     },
+     "patches": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Patches",
+      "type": "array"
+     },
+     "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "sku",
+     "product_type",
+     "patches",
+     "idempotency_key"
+    ],
+    "title": "patch_listingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "request_report",
+   "description": "Request a report once; report_type must be a backend-known SP-API type for the region. Completion here means request accepted, not report data ready.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "report_type": {
+      "title": "Report Type",
+      "type": "string"
+     },
+     "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "report_type",
+     "idempotency_key"
+    ],
+    "title": "request_reportArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_data",
+   "description": "Read scoped orders, catalog, pricing, fees or reports. Payloads use snake_case and always require region ('NA', 'EU' or 'FE') and marketplace_id. Operation must be one of: search_orders (requires exactly one of created_after/updated_after), get_order (requires order_id), search_catalog (requires exactly one of keywords/identifiers), get_catalog_item (requires asin), get_item_offers (requires asin), estimate_fees (requires asin, currency, price, amazon_fulfilled, identifier), list_reports, get_report (requires report_id), get_report_document (requires report_id of a DONE report), download_report (requires report_id of a DONE report; returns content_preview \u2014 full content when small, 4000-char line-bounded preview when large \u2014 with content_truncated and byte_count for the full size).",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "title": "Operation",
+      "type": "string"
+     },
+     "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+     }
+    },
+    "required": [
+     "operation",
+     "payload"
+    ],
+    "title": "seller_dataArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "all_marketplaces",
+   "description": "Discover all active regional seller connections, reporting partial failures explicitly.",
+   "inputSchema": {
+    "properties": {},
+    "title": "all_marketplacesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "bind_advertising_profile",
+   "description": "Bind an Ads profile only after matching its Amazon merchant, country and currency to this company.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "profile_id"
+    ],
+    "title": "bind_advertising_profileArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "advertising_data",
+   "description": "Read campaigns, adGroups, keywords, targets, portfolios, portfolio budget usage or a report from a verified company profile. Sponsored Brands and Sponsored Display reads are also available (sb_*/sd_*); SB/SD mutations are adapter-level only and are not exposed as tools here. Options keys must match the target list method exactly, in snake_case (campaign_ids/ad_group_ids/keyword_ids/target_ids, max_results 1-100, next_token verbatim from the previous page); any other key fails before reaching Amazon.",
+   "inputSchema": {
+    "properties": {
+     "entity": {
+      "title": "Entity",
+      "type": "string"
+     },
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+     },
+     "options": {
+      "additionalProperties": true,
+      "description": "Options keys must match the target list method exactly, in snake_case; any other key fails before reaching Amazon. Sponsored Products: campaigns takes campaign_ids (list of 1-100 numeric ids, optional), adGroups takes ad_group_ids, keywords takes keyword_ids, targets takes target_ids, each with max_results (integer 1-100, default 100) and next_token (the exact token from the previous page, same max_results, no added filters). portfolios takes portfolio_ids (optional list); portfolio_budget_usage requires portfolio_ids. report_status takes report_id; report_download takes report_id with optional offset (default 0) and limit (default 1000, max 5000). Never pass camelCase keys such as nextToken, and never pass filter keys the method does not accept.",
+      "title": "Options",
+      "type": "object"
+     }
+    },
+    "required": [
+     "entity",
+     "region",
+     "profile_id",
+     "options"
+    ],
+    "title": "advertising_dataArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "update_advertising",
+   "description": "Queue a bounded Sponsored Products budget/bid/status update once and verify each entity after submission. Entity must be exactly 'campaigns', 'adGroups', 'keywords' or 'targets' (singular/snake_case spellings fail). Each change carries its entity id key plus at least one mutable field: campaigns {campaignId, budget min 1.00, state ENABLED|PAUSED, dynamicBidding}, adGroups {adGroupId, defaultBid min 0.02, state}, keywords {keywordId, bid min 0.02, state}, targets {targetId, bid min 0.02, state}; no other keys. Budgets start at 1.00 and bids at 0.02 (Amazon's universal marketplace floors); campaigns also accept dynamicBidding with shopperCohortBidding audience boosts and placementBidding placement boosts. Sponsored Brands/Display/DSP are not covered.",
+   "inputSchema": {
+    "properties": {
+     "entity": {
+      "description": "Entity to update, exactly one of: 'campaigns' (change key campaignId), 'adGroups' (adGroupId), 'keywords' (keywordId), 'targets' (targetId). Singular or snake_case spellings such as 'campaign', 'adGroup' or 'ad_group' are NOT valid and fail validation.",
+      "enum": [
+       "campaigns",
+       "adGroups",
+       "keywords",
+       "targets"
+      ],
+      "title": "Entity",
+      "type": "string"
+     },
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+     },
+     "changes": {
+      "description": "One or more changes (bounded batch). Each change must contain its entity id key plus at least one mutable field, and no other keys. campaigns: {campaignId, budget (daily budget number, min 1.00) and/or state (ENABLED or PAUSED) and/or dynamicBidding}. adGroups: {adGroupId, defaultBid (min 0.02) and/or state}. keywords: {keywordId, bid (min 0.02) and/or state}. targets: {targetId, bid (min 0.02) and/or state}. Amounts are currency values with at most two decimals; a change with only the id key, an unknown key, or a below-floor amount fails validation.",
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Changes",
+      "type": "array"
+     },
+     "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "entity",
+     "region",
+     "profile_id",
+     "changes",
+     "idempotency_key"
+    ],
+    "title": "update_advertisingArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "create_advertising_campaign",
+   "description": "Create one initially paused Sponsored Products campaign once, then verify its ID and budget by read-back. Campaign carries exactly: name (1-128 chars), daily_budget (min 1.00, Amazon's universal marketplace floor), targeting_type AUTO or MANUAL, start_date YYYY-MM-DD, plus optional dynamic_bidding (shopperCohortBidding audience boosts and/or placementBidding placement boosts). Do NOT include state or any other key: every campaign is created PAUSED by the backend, and any extra key fails validation.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+     },
+     "campaign": {
+      "additionalProperties": true,
+      "description": "Exact keys only: name (string, 1-128 characters, no control characters), daily_budget (number, min 1.00), targeting_type (AUTO or MANUAL), start_date (YYYY-MM-DD), plus optional dynamic_bidding (shopperCohortBidding audience boosts and/or placementBidding placement boosts). Do NOT include state or any other key: every campaign is created PAUSED by the backend, and any extra key fails validation with 'Campaign fields required'. Use snake_case keys exactly as listed; camelCase keys such as dailyBudget or targetingType are not accepted.",
+      "title": "Campaign",
+      "type": "object"
+     },
+     "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "profile_id",
+     "campaign",
+     "idempotency_key"
+    ],
+    "title": "create_advertising_campaignArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "create_advertising_portfolios",
+   "description": "Create Sponsored Products portfolios once, then verify each new portfolio by read-back. Each portfolio needs a name and may carry a budget (amount, currencyCode, policy DATE_RANGE with startDate and endDate, NO_CAP, or monthlyRecurring as spelled in Amazon's guide). A campaign belongs to one portfolio at a time; associating campaigns is not part of this tool. Portfolios created after 20 June 2025 share unspent campaign budget by default; change that only via update_advertising_portfolios.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+     },
+     "portfolios": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Portfolios",
+      "type": "array"
+     },
+     "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "profile_id",
+     "portfolios",
+     "idempotency_key"
+    ],
+    "title": "create_advertising_portfoliosArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "update_advertising_portfolios",
+   "description": "Update Sponsored Products portfolios once, then verify each portfolio by read-back. Each entry needs portfolioId plus the fields to change: name, state ENABLED or PAUSED, budget, or budgetControls campaignUnspentBudgetSharing ENABLED/DISABLED.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+     },
+     "portfolios": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Portfolios",
+      "type": "array"
+     },
+     "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "profile_id",
+     "portfolios",
+     "idempotency_key"
+    ],
+    "title": "update_advertising_portfoliosArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "request_advertising_report",
+   "description": "Request a sponsored-products campaign report; request acceptance is separate from readiness. Kinds: campaigns, keywords, audiences (bid-boost segments).",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+     },
+     "start_date": {
+      "title": "Start Date",
+      "type": "string"
+     },
+     "end_date": {
+      "title": "End Date",
+      "type": "string"
+     },
+     "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+     },
+     "report_kind": {
+      "default": "campaigns",
+      "title": "Report Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "profile_id",
+     "start_date",
+     "end_date",
+     "idempotency_key"
+    ],
+    "title": "request_advertising_reportArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "bulk_update_listings",
+   "description": "Queue PATCH-only JSON listing feeds in bounded batches, with provider preview and per-SKU verification.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "messages": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Messages",
+      "type": "array"
+     },
+     "idempotency_key": {
+      "title": "Idempotency Key",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "messages",
+     "idempotency_key"
+    ],
+    "title": "bulk_update_listingsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "save_advertising_rule",
+   "description": "Save a standing keyword bid rule with mature reports, bid bounds, cooldown and observed-spend guard. Required: region (NA|EU|FE), profile_id (numeric string), currency, keyword_ids (1-25 unique numeric ids), target_acos (0 < acos <= 1), min_clicks (int >= 20), min_spend (> 0), min_bid and max_bid (cents, min <= max, max <= backend bid ceiling), max_daily_spend (> 0). Optional: max_step (default 0.05), cooldown_seconds (default 86400), reporting_window_days (default 14), reporting_lag_days (default 15, window + lag <= 95), interval_seconds (default 3600), enabled (default true). No other keys. The worker applies rules only to provider-proven paused campaigns.",
+   "inputSchema": {
+    "properties": {
+     "rule": {
+      "additionalProperties": true,
+      "description": "Required keys: region (NA, EU or FE), profile_id (numeric string), currency (USD, GBP, INR, CAD, MXN or EUR), keyword_ids (list of 1-25 unique numeric ids), target_acos (number greater than 0 and at most 1), min_clicks (integer, at least 20), min_spend (number greater than 0), min_bid and max_bid (numbers with at most two decimals, min_bid at most max_bid, and max_bid at most the backend bid ceiling), max_daily_spend (number greater than 0). Optional keys with defaults: max_step (default 0.05, greater than 0 and at most 0.10), cooldown_seconds (default 86400, 86400-2592000), reporting_window_days (default 14, 14-31), reporting_lag_days (default 15, 15-60, and window plus lag at most 95), interval_seconds (default 3600, 3600-86400), enabled (default true). No other keys are accepted. A scoped rule targets one or a few keyword ids; the worker only ever applies a rule to provider-proven paused campaigns.",
+      "title": "Rule",
+      "type": "object"
+     }
+    },
+    "required": [
+     "rule"
+    ],
+    "title": "save_advertising_ruleArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_advertising_rules",
+   "description": "Show this company's standing Ads rules, cooldown and pending reconciliation state.",
+   "inputSchema": {
+    "properties": {},
+    "title": "list_advertising_rulesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "save_listing_rule",
+   "description": "Save an approved deterministic listing-content rule; remote preview is required before writes.",
+   "inputSchema": {
+    "properties": {
+     "rule": {
+      "additionalProperties": true,
+      "title": "Rule",
+      "type": "object"
+     }
+    },
+    "required": [
+     "rule"
+    ],
+    "title": "save_listing_ruleArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_listing_rules",
+   "description": "Show this company's approved listing-content rules and their versions.",
+   "inputSchema": {
+    "properties": {},
+    "title": "list_listing_rulesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "set_listing_rule",
+   "description": "Enable or pause one approved listing-content rule.",
+   "inputSchema": {
+    "properties": {
+     "rule_id": {
+      "title": "Rule Id",
+      "type": "string"
+     },
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "rule_id",
+     "enabled"
+    ],
+    "title": "set_listing_ruleArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "admin_companies",
+   "description": "Operator-admin only: discover bounded company IDs and automation state without credentials or buyer data.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 50,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "before": {
+      "default": "",
+      "title": "Before",
+      "type": "string"
+     }
+    },
+    "title": "admin_companiesArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "admin_company_summary",
+   "description": "Operator-admin only: sanitized runtime summary for one explicit company.",
+   "inputSchema": {
+    "properties": {
+     "company": {
+      "title": "Company",
+      "type": "string"
+     }
+    },
+    "required": [
+     "company"
+    ],
+    "title": "admin_company_summaryArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "admin_pause_company",
+   "description": "Operator-admin only: stop new autonomous writes for one explicit company and audit it.",
+   "inputSchema": {
+    "properties": {
+     "company": {
+      "title": "Company",
+      "type": "string"
+     }
+    },
+    "required": [
+     "company"
+    ],
+    "title": "admin_pause_companyArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "admin_attention_jobs",
+   "description": "Operator-admin only: bounded sanitized failed or uncertain jobs; never replays mutations.",
+   "inputSchema": {
+    "properties": {
+     "company": {
+      "title": "Company",
+      "type": "string"
+     },
+     "limit": {
+      "default": 50,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "before": {
+      "default": "",
+      "title": "Before",
+      "type": "string"
+     }
+    },
+    "required": [
+     "company"
+    ],
+    "title": "admin_attention_jobsArguments",
+    "type": "object"
+   }
+  }
+ ]
+}

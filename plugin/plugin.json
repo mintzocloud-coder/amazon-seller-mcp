@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "amazon-seller",
+  "version": "0.7.0",
+  "description": "Manage authorized Amazon marketplaces, listings, reports and separately approved advertising with durable jobs and bounded price rules.",
+  "author": {
+    "name": "BotsTeam"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Amazon Seller",
+        "shortDescription": "Manage seller marketplaces",
+        "longDescription": "Manage one company's authorized Amazon marketplaces from ChatGPT. Includes hosted login, seller and independent Ads authorization, reports, listings/bulk feeds, costs, bounded price rules, approved listing-content rules, standing keyword bid rules, campaign budget/bid commands, job readback and operator admin controls. Background workers and scheduling require deployment; Ads needs separate approval and credentials. Opt-in hosted identity signup is supported; Amazon ownership approval and live acceptance remain required. Broader Seller Central coverage remains incomplete. Live acceptance is required before connection.",
+        "developerName": "BotsTeam",
+        "defaultPrompt": "Show my connected Amazon seller marketplaces and account connection status."
+      }
+    }
+  }
+}

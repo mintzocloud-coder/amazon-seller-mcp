@@ -1,0 +1,1838 @@
+{
+  "scope": "Audit sections 05 and 06 only; mapping, no implementation or live API verification.",
+  "reference": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+  "counts": {
+    "expected": 91,
+    "actual": 91,
+    "by_section": {
+      "05": 22,
+      "06": 69
+    },
+    "by_status": {
+      "implemented": 12,
+      "pending": 57,
+      "legacy_excluded": 22
+    }
+  },
+  "notes": [
+    "Method/path copied verbatim from the supplied audit; no endpoint guessing.",
+    "Finances v0 remains implemented; legacy_excluded applies only to families explicitly retired/legacy-excluded by the FBA audit.",
+    "list_inbound_plan_shipments is an existing convenience tool backed by getInboundPlan, not a separate SP-API endpoint. analyze_seller_report uses Reports downloads and does not implement Sales getOrderMetrics."
+  ],
+  "rows": [
+    {
+      "section": "05",
+      "family": "Finances API",
+      "operation": "listFinancialEventGroups",
+      "version": "v0",
+      "method": "GET",
+      "path": "/finances/v0/financialEventGroups",
+      "source_heading": "listFinancialEventGroups",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:723",
+      "code_refs": [
+        "seller_backend/finance_ops.py:176",
+        "seller_backend/finance_tools.py:16"
+      ],
+      "existing_tools": [
+        "list_financial_event_groups"
+      ],
+      "internal_mapping": [
+        "FinanceOperations.list_financial_event_groups"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Finances API",
+      "operation": "listFinancialEvents",
+      "version": "v0",
+      "method": "GET",
+      "path": "/finances/v0/financialEvents",
+      "source_heading": "listFinancialEvents",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:729",
+      "code_refs": [
+        "seller_backend/finance_ops.py:182",
+        "seller_backend/finance_tools.py:21"
+      ],
+      "existing_tools": [
+        "list_financial_events"
+      ],
+      "internal_mapping": [
+        "FinanceOperations.list_financial_events"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Finances API",
+      "operation": "listFinancialEventsByGroupId",
+      "version": "v0",
+      "method": "GET",
+      "path": "/finances/v0/financialEventGroups//financialEvents",
+      "source_heading": "listFinancialEventsByGroupId",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:735",
+      "code_refs": [
+        "seller_backend/finance_ops.py:188",
+        "seller_backend/finance_tools.py:26"
+      ],
+      "existing_tools": [
+        "list_financial_events_by_group"
+      ],
+      "internal_mapping": [
+        "FinanceOperations.list_financial_events_by_group"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Audit preserves a blank path parameter (double slash); exact parameter name is unverified in this reference. Code supplies the validated ID; do not treat the audit rendering as a callable path.",
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Finances API",
+      "operation": "listFinancialEventsByOrderId",
+      "version": "v0",
+      "method": "GET",
+      "path": "/finances/v0/orders//financialEvents",
+      "source_heading": "listFinancialEventsByOrderId",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:741",
+      "code_refs": [
+        "seller_backend/finance_ops.py:195",
+        "seller_backend/finance_tools.py:31"
+      ],
+      "existing_tools": [
+        "list_financial_events_by_order"
+      ],
+      "internal_mapping": [
+        "FinanceOperations.list_financial_events_by_order"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Audit preserves a blank path parameter (double slash); exact parameter name is unverified in this reference. Code supplies the validated ID; do not treat the audit rendering as a callable path.",
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Finances API",
+      "operation": "listTransactions",
+      "version": "2024-06-19",
+      "method": "GET",
+      "path": "/finances/2024-06-19/transactions",
+      "source_heading": "listTransactions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:749",
+      "code_refs": [
+        "seller_backend/finance_ops.py:154",
+        "seller_backend/finance_tools.py:11"
+      ],
+      "existing_tools": [
+        "list_finance_transactions"
+      ],
+      "internal_mapping": [
+        "FinanceOperations.list_transactions"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Finances API",
+      "operation": "listBalances",
+      "version": "2024-06-19",
+      "method": "GET",
+      "path": "/finances/2024-06-19/balances",
+      "source_heading": "listBalances",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:755",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "finance_list_balances",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Finances API",
+      "operation": "listSummary",
+      "version": "2024-06-19",
+      "method": "GET",
+      "path": "/finances/2024-06-19/summary",
+      "source_heading": "listSummary",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:761",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "finance_list_summary",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Finance Remittance API",
+      "operation": "getRemittanceHeaders",
+      "version": "2026-03-17",
+      "method": "GET",
+      "path": "/finances/remittances/2026-03-17/remittances",
+      "source_heading": "getRemittanceHeaders",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:773",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "finance_remittance_get_remittance_headers",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Finance Remittance API",
+      "operation": "getRemittance",
+      "version": "2026-03-17",
+      "method": "GET",
+      "path": "/finances/remittances/2026-03-17/remittances/{uniquePaymentId}",
+      "source_heading": "getRemittance",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:779",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "finance_remittance_get_remittance",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "listAccounts",
+      "version": "2024-03-01",
+      "method": "GET",
+      "path": "/finances/transfers/wallet/2024-03-01/accounts",
+      "source_heading": "listAccounts",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:791",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_list_accounts",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "getAccount",
+      "version": "2024-03-01",
+      "method": "GET",
+      "path": "/finances/transfers/wallet/2024-03-01/accounts/{accountId}",
+      "source_heading": "getAccount",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:797",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_get_account",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "listAccountBalances",
+      "version": "2024-03-01",
+      "method": "GET",
+      "path": "/finances/transfers/wallet/2024-03-01/accounts/{accountId}/balance",
+      "source_heading": "listAccountBalances",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:803",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_list_account_balances",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "getTransferPreview",
+      "version": "2024-03-01",
+      "method": "GET",
+      "path": "/finances/transfers/wallet/2024-03-01/transferPreview",
+      "source_heading": "getTransferPreview",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:809",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_get_transfer_preview",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "listAccountTransactions",
+      "version": "2024-03-01",
+      "method": "GET",
+      "path": "/finances/transfers/wallet/2024-03-01/transactions",
+      "source_heading": "listAccountTransactions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:815",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_list_account_transactions",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "createTransaction",
+      "version": "2024-03-01",
+      "method": "POST",
+      "path": "/finances/transfers/wallet/2024-03-01/transactions",
+      "source_heading": "createTransaction",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:821",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_create_transaction",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "getTransaction",
+      "version": "2024-03-01",
+      "method": "GET",
+      "path": "/finances/transfers/wallet/2024-03-01/transactions/{transactionId}",
+      "source_heading": "getTransaction",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:827",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_get_transaction",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "listTransferSchedules",
+      "version": "2024-03-01",
+      "method": "GET",
+      "path": "/finances/transfers/wallet/2024-03-01/transferSchedules",
+      "source_heading": "listTransferSchedules",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:833",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_list_transfer_schedules",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "createTransferSchedule",
+      "version": "2024-03-01",
+      "method": "POST",
+      "path": "/finances/transfers/wallet/2024-03-01/transferSchedules",
+      "source_heading": "createTransferSchedule",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:839",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_create_transfer_schedule",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "updateTransferSchedule",
+      "version": "2024-03-01",
+      "method": "PUT",
+      "path": "/finances/transfers/wallet/2024-03-01/transferSchedules",
+      "source_heading": "updateTransferSchedule",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:845",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_update_transfer_schedule",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "getTransferSchedule",
+      "version": "2024-03-01",
+      "method": "GET",
+      "path": "/finances/transfers/wallet/2024-03-01/transferSchedules/{transferScheduleId}",
+      "source_heading": "getTransferSchedule",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:851",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_get_transfer_schedule",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Seller Wallet API",
+      "operation": "deleteScheduleTransaction",
+      "version": "2024-03-01",
+      "method": "DELETE",
+      "path": "/finances/transfers/wallet/2024-03-01/transferSchedules/{transferScheduleId}",
+      "source_heading": "deleteScheduleTransaction",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:857",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "seller_wallet_delete_schedule_transaction",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "05",
+      "family": "Sales API",
+      "operation": "getOrderMetrics",
+      "version": "v1",
+      "method": "GET",
+      "path": "/sales/v1/orderMetrics",
+      "source_heading": "getOrderMetrics",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:869",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "sales_get_order_metrics",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inventory API",
+      "operation": "getInventorySummaries",
+      "version": "v1",
+      "method": "GET",
+      "path": "/fba/inventory/v1/summaries",
+      "source_heading": "getInventorySummaries",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:915",
+      "code_refs": [
+        "seller_backend/app.py:219"
+      ],
+      "existing_tools": [
+        "inventory"
+      ],
+      "internal_mapping": [
+        "build_app.inventory"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Marketplace summary read with details=true and next_token; optional SKU/date filters are not exposed."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound Eligibility API",
+      "operation": "getItemEligibilityPreview",
+      "version": "v1",
+      "method": "GET",
+      "path": "/fba/inbound/v1/eligibility/itemPreview",
+      "source_heading": "getItemEligibilityPreview",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:925",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_eligibility_get_item_eligibility_preview",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Small and Light API",
+      "operation": "getSmallAndLightEnrollmentBySellerSKU",
+      "version": "v1",
+      "method": "GET",
+      "path": "/fba/smallAndLight/v1/enrollments/{sellerSKU}",
+      "source_heading": "getSmallAndLightEnrollmentBySellerSKU",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:937",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Small and Light API",
+      "operation": "putSmallAndLightEnrollmentBySellerSKU",
+      "version": "v1",
+      "method": "PUT",
+      "path": "/fba/smallAndLight/v1/enrollments/{sellerSKU}",
+      "source_heading": "putSmallAndLightEnrollmentBySellerSKU",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:943",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Small and Light API",
+      "operation": "deleteSmallAndLightEnrollmentBySellerSKU",
+      "version": "v1",
+      "method": "DELETE",
+      "path": "/fba/smallAndLight/v1/enrollments/{sellerSKU}",
+      "source_heading": "deleteSmallAndLightEnrollmentBySellerSKU",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:949",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Small and Light API",
+      "operation": "getSmallAndLightEligibilityBySellerSKU",
+      "version": "v1",
+      "method": "GET",
+      "path": "/fba/smallAndLight/v1/eligibilities/{sellerSKU}",
+      "source_heading": "getSmallAndLightEligibilityBySellerSKU",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:955",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Small and Light API",
+      "operation": "getSmallAndLightFeePreview",
+      "version": "v1",
+      "method": "POST",
+      "path": "/fba/smallAndLight/v1/feePreviews",
+      "source_heading": "getSmallAndLightFeePreview",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:961",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getInboundGuidance",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/itemsGuidance",
+      "source_heading": "getInboundGuidance",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:972",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "createInboundShipmentPlan",
+      "version": "v0",
+      "method": "POST",
+      "path": "/fba/inbound/v0/plans",
+      "source_heading": "createInboundShipmentPlan",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:978",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "updateInboundShipment",
+      "version": "v0",
+      "method": "PUT",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}",
+      "source_heading": "updateInboundShipment",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:984",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "createInboundShipment",
+      "version": "v0",
+      "method": "POST",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}",
+      "source_heading": "createInboundShipment",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:990",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getPreorderInfo",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/preorder",
+      "source_heading": "getPreorderInfo",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:996",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "confirmPreorder",
+      "version": "v0",
+      "method": "PUT",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/preorder/confirm",
+      "source_heading": "confirmPreorder",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1002",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getPrepInstructions",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/prepInstructions",
+      "source_heading": "getPrepInstructions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1008",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getTransportDetails",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/transport",
+      "source_heading": "getTransportDetails",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1014",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "putTransportDetails",
+      "version": "v0",
+      "method": "PUT",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/transport",
+      "source_heading": "putTransportDetails",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1020",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "voidTransport",
+      "version": "v0",
+      "method": "POST",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/transport/void",
+      "source_heading": "voidTransport",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1026",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "estimateTransport",
+      "version": "v0",
+      "method": "POST",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/transport/estimate",
+      "source_heading": "estimateTransport",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1032",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "confirmTransport",
+      "version": "v0",
+      "method": "POST",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/transport/confirm",
+      "source_heading": "confirmTransport",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1038",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getLabels",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/labels",
+      "source_heading": "getLabels",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1044",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getBillOfLading",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/billOfLading",
+      "source_heading": "getBillOfLading",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1050",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getShipments",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/shipments",
+      "source_heading": "getShipments",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1056",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getShipmentItemsByShipmentId",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/shipments/{shipmentId}/items",
+      "source_heading": "getShipmentItemsByShipmentId",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1062",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getShipmentItems",
+      "version": "v0",
+      "method": "GET",
+      "path": "/fba/inbound/v0/shipmentItems",
+      "source_heading": "getShipmentItems",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1068",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Audit explicitly treats this family/version as legacy/retired and model-sourced after reference pages failed; excluded from new implementation scope pending fresh verification."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listInboundPlans",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans",
+      "source_heading": "listInboundPlans",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1079",
+      "code_refs": [
+        "seller_backend/fulfillment_ops.py:190",
+        "seller_backend/fulfillment_tools.py:9"
+      ],
+      "existing_tools": [
+        "list_inbound_plans"
+      ],
+      "internal_mapping": [
+        "FulfillmentOperations.list_inbound_plans"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "createInboundPlan",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans",
+      "source_heading": "createInboundPlan",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1085",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_create_inbound_plan",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getInboundPlan",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}",
+      "source_heading": "getInboundPlan",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1091",
+      "code_refs": [
+        "seller_backend/fulfillment_ops.py:210",
+        "seller_backend/fulfillment_tools.py:14"
+      ],
+      "existing_tools": [
+        "get_inbound_plan"
+      ],
+      "internal_mapping": [
+        "FulfillmentOperations.get_inbound_plan"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "cancelInboundPlan",
+      "version": "2024-03-20",
+      "method": "PUT",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/cancellation",
+      "source_heading": "cancelInboundPlan",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1097",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_cancel_inbound_plan",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "updateInboundPlanName",
+      "version": "2024-03-20",
+      "method": "PUT",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/name",
+      "source_heading": "updateInboundPlanName",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1103",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_update_inbound_plan_name",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listInboundPlanItems",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/items",
+      "source_heading": "listInboundPlanItems",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1109",
+      "code_refs": [
+        "seller_backend/fulfillment_ops.py:220",
+        "seller_backend/fulfillment_tools.py:24"
+      ],
+      "existing_tools": [
+        "list_inbound_plan_items"
+      ],
+      "internal_mapping": [
+        "FulfillmentOperations.list_inbound_plan_items"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listInboundPlanBoxes",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/boxes",
+      "source_heading": "listInboundPlanBoxes",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1115",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_inbound_plan_boxes",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listInboundPlanPallets",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/pallets",
+      "source_heading": "listInboundPlanPallets",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1121",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_inbound_plan_pallets",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "generatePackingOptions",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions",
+      "source_heading": "generatePackingOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1127",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_generate_packing_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listPackingOptions",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions",
+      "source_heading": "listPackingOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1133",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_packing_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "confirmPackingOption",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions/{packingOptionId}/confirmation",
+      "source_heading": "confirmPackingOption",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1139",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_confirm_packing_option",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "setPackingInformation",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingInformation",
+      "source_heading": "setPackingInformation",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1145",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_set_packing_information",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listPackingGroupBoxes",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingGroups/{packingGroupId}/boxes",
+      "source_heading": "listPackingGroupBoxes",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1151",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_packing_group_boxes",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listPackingGroupItems",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingGroups/{packingGroupId}/items",
+      "source_heading": "listPackingGroupItems",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1157",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_packing_group_items",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "generatePlacementOptions",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions",
+      "source_heading": "generatePlacementOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1163",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_generate_placement_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listPlacementOptions",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions",
+      "source_heading": "listPlacementOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1169",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_placement_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "confirmPlacementOption",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions/{placementOptionId}/confirmation",
+      "source_heading": "confirmPlacementOption",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1175",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_confirm_placement_option",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listPrepDetails",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/items/prepDetails",
+      "source_heading": "listPrepDetails",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1181",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_prep_details",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "setPrepDetails",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/items/prepDetails",
+      "source_heading": "setPrepDetails",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1187",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_set_prep_details",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listItemComplianceDetails",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/items/compliance",
+      "source_heading": "listItemComplianceDetails",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1193",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_item_compliance_details",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "updateItemComplianceDetails",
+      "version": "2024-03-20",
+      "method": "PUT",
+      "path": "/inbound/fba/2024-03-20/items/compliance",
+      "source_heading": "updateItemComplianceDetails",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1199",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_update_item_compliance_details",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getInboundOperationStatus",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/operations/{operationId}",
+      "source_heading": "getInboundOperationStatus",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1205",
+      "code_refs": [
+        "seller_backend/fulfillment_ops.py:252",
+        "seller_backend/fulfillment_tools.py:39"
+      ],
+      "existing_tools": [
+        "get_inbound_operation_status"
+      ],
+      "internal_mapping": [
+        "FulfillmentOperations.get_inbound_operation_status"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "createMarketplaceItemLabels",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/items/labels",
+      "source_heading": "createMarketplaceItemLabels",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1211",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_create_marketplace_item_labels",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getShipment",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}",
+      "source_heading": "getShipment",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1218",
+      "code_refs": [
+        "seller_backend/fulfillment_ops.py:234",
+        "seller_backend/fulfillment_tools.py:29"
+      ],
+      "existing_tools": [
+        "get_inbound_shipment"
+      ],
+      "internal_mapping": [
+        "FulfillmentOperations.get_shipment"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listShipmentBoxes",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/boxes",
+      "source_heading": "listShipmentBoxes",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1224",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_shipment_boxes",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listShipmentItems",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/items",
+      "source_heading": "listShipmentItems",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1230",
+      "code_refs": [
+        "seller_backend/fulfillment_ops.py:243",
+        "seller_backend/fulfillment_tools.py:34"
+      ],
+      "existing_tools": [
+        "list_inbound_shipment_items"
+      ],
+      "internal_mapping": [
+        "FulfillmentOperations.list_shipment_items"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Existing registered read adapter; bounded one-page behavior and validation are deliberate API-surface limits, not full parameter parity."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listShipmentPallets",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/pallets",
+      "source_heading": "listShipmentPallets",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1236",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_shipment_pallets",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "updateShipmentName",
+      "version": "2024-03-20",
+      "method": "PUT",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/name",
+      "source_heading": "updateShipmentName",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1242",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_update_shipment_name",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "updateShipmentSourceAddress",
+      "version": "2024-03-20",
+      "method": "PUT",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/sourceAddress",
+      "source_heading": "updateShipmentSourceAddress",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1248",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_update_shipment_source_address",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "updateShipmentTrackingDetails",
+      "version": "2024-03-20",
+      "method": "PUT",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/trackingDetails",
+      "source_heading": "updateShipmentTrackingDetails",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1254",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_update_shipment_tracking_details",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "generateTransportationOptions",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions",
+      "source_heading": "generateTransportationOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1260",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_generate_transportation_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listTransportationOptions",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions",
+      "source_heading": "listTransportationOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1266",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_transportation_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "confirmTransportationOptions",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions/confirmation",
+      "source_heading": "confirmTransportationOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1272",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_confirm_transportation_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "generateDeliveryWindowOptions",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions",
+      "source_heading": "generateDeliveryWindowOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1278",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_generate_delivery_window_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listDeliveryWindowOptions",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions",
+      "source_heading": "listDeliveryWindowOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1284",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_delivery_window_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "confirmDeliveryWindowOptions",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions/{deliveryWindowOptionId}/confirmation",
+      "source_heading": "confirmDeliveryWindowOptions",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1290",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_confirm_delivery_window_options",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "generateShipmentContentUpdatePreviews",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews",
+      "source_heading": "generateShipmentContentUpdatePreviews",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1296",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_generate_shipment_content_update_previews",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "listShipmentContentUpdatePreviews",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews",
+      "source_heading": "listShipmentContentUpdatePreviews",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1302",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_list_shipment_content_update_previews",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getShipmentContentUpdatePreview",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews/{contentUpdatePreviewId}",
+      "source_heading": "getShipmentContentUpdatePreview",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1308",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_get_shipment_content_update_preview",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "confirmShipmentContentUpdatePreview",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews/{contentUpdatePreviewId}/confirmation",
+      "source_heading": "confirmShipmentContentUpdatePreview",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1314",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_confirm_shipment_content_update_preview",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "generateSelfShipAppointmentSlots",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots",
+      "source_heading": "generateSelfShipAppointmentSlots",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1320",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_generate_self_ship_appointment_slots",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getSelfShipAppointmentSlots",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots",
+      "source_heading": "getSelfShipAppointmentSlots",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1326",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_get_self_ship_appointment_slots",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "scheduleSelfShipAppointment",
+      "version": "2024-03-20",
+      "method": "POST",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots/{slotId}/schedule",
+      "source_heading": "scheduleSelfShipAppointment",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1332",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_schedule_self_ship_appointment",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "cancelSelfShipAppointment",
+      "version": "2024-03-20",
+      "method": "PUT",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentCancellation",
+      "source_heading": "cancelSelfShipAppointment",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1338",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_cancel_self_ship_appointment",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    },
+    {
+      "section": "06",
+      "family": "FBA Inbound API",
+      "operation": "getDeliveryChallanDocument",
+      "version": "2024-03-20",
+      "method": "GET",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryChallanDocument",
+      "source_heading": "getDeliveryChallanDocument",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:1344",
+      "code_refs": [],
+      "existing_tools": [],
+      "internal_mapping": [],
+      "status": "pending",
+      "proposed_tool": "fba_inbound_get_delivery_challan_document",
+      "notes": [
+        "Reference marks one or more schema, parameter, role, region, or rate details unverified; method/path presence alone does not verify the complete contract.",
+        "Proposed MCP name only; no adapter exists. Verify remaining contract gaps before implementation; no request schema is inferred here."
+      ]
+    }
+  ]
+}

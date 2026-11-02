@@ -1,0 +1,2616 @@
+{
+  "scope": "Audit sections 09 Buyer Comms and 10 Data Ops; mapping only, no implementation or API verification performed.",
+  "source": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+  "status_definition": {
+    "implemented": "Operation adapter and exposed tool both found",
+    "partial": "Some operation-specific implementation exists but exposed path or semantics incomplete",
+    "pending": "No implementation found; method/path recorded in audit",
+    "legacy_excluded": "Explicit legacy exclusion",
+    "unverified": "Audit method/path or operation support is absent or explicitly uncertain; no implementation found"
+  },
+  "code_review_scope": [
+    "seller_backend/*.py",
+    "automation.py"
+  ],
+  "negative_coverage_evidence": [
+    "seller_backend/app.py exposes MCP tools; no operations in these families found",
+    "seller_backend/seller_ops.py, finance_ops.py, bulk_ops.py, fulfillment_ops.py, admin_ops.py and gateway.py searched for operation/family paths; none mapped"
+  ],
+  "counts": {
+    "expected": {
+      "09": 45,
+      "10": 42
+    },
+    "actual": {
+      "09": 45,
+      "10": 42
+    },
+    "statuses": {
+      "09": {
+        "unverified": 12,
+        "pending": 33
+      },
+      "10": {
+        "pending": 40,
+        "unverified": 2
+      }
+    },
+    "total": 87
+  },
+  "count_notes": [
+    "Section 09 includes disputed createNegativeFeedbackRemoval to preserve audit 45; guide-only count would be 44.",
+    "Section 10 has no numbered heading in source between 09 and 11; scoped by its Endpoints audited: 42 marker and seven family headings.",
+    "No additional hypothetical AWD or Vehicles operations are included."
+  ],
+  "tool_design": "Each proposed tool accepts a closed operation enum drawn only from its rows. These are names for future work, not existing capabilities; verify method, schema, role/region and quotas before wiring. Never accept arbitrary URL/method passthrough.",
+  "authorization_policy": "All buyer message and solicitation sends, including automatic sends, require an explicit user command or applicable standing authorization. Read/action availability discovery is not authorization to send.",
+  "proposed_tool_groups": [
+    {
+      "name": "amazon_aplus_content",
+      "family": "A+ Content API",
+      "operations": [
+        "searchContentDocuments",
+        "createContentDocument",
+        "getContentDocument",
+        "updateContentDocument",
+        "listContentDocumentAsinRelations",
+        "postContentDocumentAsinRelations",
+        "validateContentDocumentAsinRelations",
+        "searchContentPublishRecords",
+        "postContentDocumentApprovalSubmission",
+        "postContentDocumentSuspendSubmission"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_awd",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "operations": [
+        "createInbound",
+        "getInbound",
+        "updateInbound",
+        "confirmInbound",
+        "cancelInbound",
+        "checkInboundEligibility",
+        "listInboundShipments",
+        "getInboundShipment",
+        "getInboundShipmentLabels",
+        "listInventory"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_buyer_messaging",
+      "family": "Messaging API",
+      "operations": [
+        "getMessagingActionsForOrder",
+        "confirmCustomizationDetails",
+        "CreateAmazonMotors",
+        "createConfirmDeliveryDetails",
+        "createConfirmOrderDetails",
+        "createConfirmServiceDetails",
+        "createDigitalAccessKey",
+        "createLegalDisclosure",
+        "createUnexpectedProblem",
+        "CreateWarranty",
+        "GetAttributes",
+        "sendInvoice",
+        "createNegativeFeedbackRemoval"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_buyer_solicitations",
+      "family": "Solicitations API",
+      "operations": [
+        "getSolicitationActionsForOrder",
+        "createProductReviewAndSellerFeedbackSolicitation"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_customer_feedback",
+      "family": "Customer Feedback API",
+      "operations": [
+        "getItemReviewTopics",
+        "getItemBrowseNode",
+        "getBrowseNodeReviewTopics",
+        "getItemReviewTrends",
+        "getBrowseNodeReviewTrends",
+        "getBrowseNodeReturnTopics",
+        "getBrowseNodeReturnTrends"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_data_kiosk",
+      "family": "Data Kiosk API",
+      "operations": [
+        "createQuery",
+        "getQueries",
+        "getQuery",
+        "cancelQuery",
+        "getDocument"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_promotions",
+      "family": "Promotions API",
+      "operations": [
+        "searchPromotions",
+        "getPromotion",
+        "getSelection"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_replenishment",
+      "family": "Replenishment API",
+      "operations": [
+        "getSellingPartnerMetrics",
+        "listOffers",
+        "listOfferMetrics"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_service_jobs",
+      "family": "Services API",
+      "operations": [
+        "getServiceJobs",
+        "getServiceJobByServiceJobId",
+        "addAppointmentForServiceJobByServiceJobId",
+        "rescheduleAppointmentForServiceJobByServiceJobId",
+        "assignAppointmentResources",
+        "setAppointmentFulfillmentData",
+        "createServiceDocumentUploadDestination",
+        "completeServiceJobByServiceJobId",
+        "cancelServiceJobByServiceJobId",
+        "updateSchedule",
+        "createReservation",
+        "updateReservation",
+        "cancelReservation",
+        "getAppointmentSlots",
+        "getAppointmmentSlotsByJobId",
+        "getFixedSlotCapacity",
+        "getRangeSlotCapacity"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_shipment_invoicing",
+      "family": "Shipment Invoicing API",
+      "operations": [
+        "getShipmentDetails",
+        "submitInvoice",
+        "getInvoiceStatus"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_supply_sources",
+      "family": "Supply Sources API",
+      "operations": [
+        "getSupplySources",
+        "createSupplySource",
+        "getSupplySource",
+        "updateSupplySource",
+        "archiveSupplySource",
+        "updateSupplySourceStatus"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_tax_invoices",
+      "family": "Invoices API",
+      "operations": [
+        "getInvoicesAttributes",
+        "getInvoices",
+        "getInvoice",
+        "createInvoicesExport",
+        "getInvoicesExports",
+        "getInvoicesExport",
+        "getInvoicesDocument"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    },
+    {
+      "name": "amazon_vehicles",
+      "family": "Vehicles API",
+      "operations": [
+        "getVehicles"
+      ],
+      "scope": "Closed named operations only; audit-unverified operations must stay disabled."
+    }
+  ],
+  "rows": [
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "getMessagingActionsForOrder",
+      "method": "GET",
+      "path": "/messaging/v1/orders/{amazonOrderId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getMessagingActionsForOrder",
+      "source_line": 1911,
+      "source_method_path": "`GET /messaging/v1/orders/{amazonOrderId}` \u2014 poora suffix docs me detail nahi mila \u2014 unverified (reference page me base ke baad suffix render nahi hua)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "getMessagingActionsForOrder",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "confirmCustomizationDetails",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### confirmCustomizationDetails",
+      "source_line": 1917,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference page ka fetch rate-limit ki wajah se fail hua, isliye dobara try nahi kiya gaya)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "confirmCustomizationDetails",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "CreateAmazonMotors",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### CreateAmazonMotors",
+      "source_line": 1923,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference slug fetch Messaging v1 overview par redirect hua, operation page nahi khula)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "CreateAmazonMotors",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "createConfirmDeliveryDetails",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createConfirmDeliveryDetails",
+      "source_line": 1929,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference page ka fetch rate-limit ki wajah se fail hua, isliye dobara try nahi kiya gaya)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "createConfirmDeliveryDetails",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "createConfirmOrderDetails",
+      "method": "POST",
+      "path": "/messaging/v1/orders/{amazonOrderId}/messages/confirmOrderDetails",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createConfirmOrderDetails",
+      "source_line": 1935,
+      "source_method_path": "`POST /messaging/v1/orders/{amazonOrderId}/messages/confirmOrderDetails`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "createConfirmOrderDetails",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "createConfirmServiceDetails",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createConfirmServiceDetails",
+      "source_line": 1941,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference page ka fetch rate-limit ki wajah se fail hua, isliye dobara try nahi kiya gaya)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "createConfirmServiceDetails",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "createDigitalAccessKey",
+      "method": "POST",
+      "path": "/messaging/v1/orders/{amazonOrderId}/messages/digitalAccessKey",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createDigitalAccessKey",
+      "source_line": 1947,
+      "source_method_path": "`POST /messaging/v1/orders/{amazonOrderId}/messages/digitalAccessKey`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "createDigitalAccessKey",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "createLegalDisclosure",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createLegalDisclosure",
+      "source_line": 1953,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference page ka fetch rate-limit ki wajah se fail hua, isliye dobara try nahi kiya gaya)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "createLegalDisclosure",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "createUnexpectedProblem",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createUnexpectedProblem",
+      "source_line": 1959,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference page ka fetch rate-limit ki wajah se fail hua, isliye dobara try nahi kiya gaya)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "createUnexpectedProblem",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "CreateWarranty",
+      "method": "POST",
+      "path": "/messaging/v1/orders/{amazonOrderId}/messages/warranty",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### CreateWarranty",
+      "source_line": 1965,
+      "source_method_path": "`POST /messaging/v1/orders/{amazonOrderId}/messages/warranty`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "CreateWarranty",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "GetAttributes",
+      "method": "GET",
+      "path": "/messaging/v1/orders/{amazonOrderId}/attributes",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### GetAttributes",
+      "source_line": 1971,
+      "source_method_path": "`GET /messaging/v1/orders/{amazonOrderId}/attributes`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "GetAttributes",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "sendInvoice",
+      "method": "POST",
+      "path": "/messaging/v1/orders/{amazonOrderId}/messages/invoice",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### sendInvoice",
+      "source_line": 1977,
+      "source_method_path": "`POST /messaging/v1/orders/{amazonOrderId}/messages/invoice`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "sendInvoice",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Messaging API",
+      "version": "v1",
+      "operation": "createNegativeFeedbackRemoval",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createNegativeFeedbackRemoval",
+      "source_line": 1983,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference slug fetch par \"Page Not Found\" mila)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_messaging",
+          "operation": "createNegativeFeedbackRemoval",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions.",
+        "Disputed support: counted only by audit rate-limit table; absent from guide operation list and reference returned Page Not Found. Proposed mapping is provisional, not a supported API claim."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Solicitations API",
+      "version": "v1",
+      "operation": "getSolicitationActionsForOrder",
+      "method": "GET",
+      "path": "/solicitations/v1/orders/{amazonOrderId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getSolicitationActionsForOrder",
+      "source_line": 1993,
+      "source_method_path": "`GET /solicitations/v1/orders/{amazonOrderId}` \u2014 poora suffix docs me detail nahi mila \u2014 unverified (reference page me base ke baad suffix render nahi hua)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_solicitations",
+          "operation": "getSolicitationActionsForOrder",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Solicitations API",
+      "version": "v1",
+      "operation": "createProductReviewAndSellerFeedbackSolicitation",
+      "method": "POST",
+      "path": "/solicitations/v1/orders/{amazonOrderId}/solicitations/productReviewAndSellerFeedback",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createProductReviewAndSellerFeedbackSolicitation",
+      "source_line": 1999,
+      "source_method_path": "`POST /solicitations/v1/orders/{amazonOrderId}/solicitations/productReviewAndSellerFeedback`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_buyer_solicitations",
+          "operation": "createProductReviewAndSellerFeedbackSolicitation",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": true,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Sending requires an explicit user command or applicable standing authorization. Automatic messaging/solicitation must never run solely from detected order events; check Amazon action availability first and honor eligibility, duplicate-send and language restrictions."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Customer Feedback API",
+      "version": "v2024-06-01",
+      "operation": "getItemReviewTopics",
+      "method": "GET",
+      "path": "/customerFeedback/2024-06-01/items/{asin}/reviews/topics",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getItemReviewTopics",
+      "source_line": 2010,
+      "source_method_path": "`GET /customerFeedback/2024-06-01/items/{asin}/reviews/topics`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_customer_feedback",
+          "operation": "getItemReviewTopics",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Customer Feedback API",
+      "version": "v2024-06-01",
+      "operation": "getItemBrowseNode",
+      "method": "GET",
+      "path": "/customerFeedback/2024-06-01/items/{asin}/browseNode",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getItemBrowseNode",
+      "source_line": 2016,
+      "source_method_path": "`GET /customerFeedback/2024-06-01/items/{asin}/browseNode`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_customer_feedback",
+          "operation": "getItemBrowseNode",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Customer Feedback API",
+      "version": "v2024-06-01",
+      "operation": "getBrowseNodeReviewTopics",
+      "method": "GET",
+      "path": "/customerFeedback/2024-06-01/browseNodes/{browseNodeId}/reviews/topics",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getBrowseNodeReviewTopics",
+      "source_line": 2022,
+      "source_method_path": "`GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/reviews/topics`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_customer_feedback",
+          "operation": "getBrowseNodeReviewTopics",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Customer Feedback API",
+      "version": "v2024-06-01",
+      "operation": "getItemReviewTrends",
+      "method": "GET",
+      "path": "/customerFeedback/2024-06-01/items/{asin}/reviews/trends",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getItemReviewTrends",
+      "source_line": 2028,
+      "source_method_path": "`GET /customerFeedback/2024-06-01/items/{asin}/reviews/trends`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_customer_feedback",
+          "operation": "getItemReviewTrends",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Customer Feedback API",
+      "version": "v2024-06-01",
+      "operation": "getBrowseNodeReviewTrends",
+      "method": "GET",
+      "path": "/customerFeedback/2024-06-01/browseNodes/{browseNodeId}/reviews/trends",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getBrowseNodeReviewTrends",
+      "source_line": 2034,
+      "source_method_path": "`GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/reviews/trends`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_customer_feedback",
+          "operation": "getBrowseNodeReviewTrends",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Customer Feedback API",
+      "version": "v2024-06-01",
+      "operation": "getBrowseNodeReturnTopics",
+      "method": "GET",
+      "path": "/customerFeedback/2024-06-01/browseNodes/{browseNodeId}/returns/topics",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getBrowseNodeReturnTopics",
+      "source_line": 2040,
+      "source_method_path": "`GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/returns/topics`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_customer_feedback",
+          "operation": "getBrowseNodeReturnTopics",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Customer Feedback API",
+      "version": "v2024-06-01",
+      "operation": "getBrowseNodeReturnTrends",
+      "method": "GET",
+      "path": "/customerFeedback/2024-06-01/browseNodes/{browseNodeId}/returns/trends",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getBrowseNodeReturnTrends",
+      "source_line": 2046,
+      "source_method_path": "`GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/returns/trends`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_customer_feedback",
+          "operation": "getBrowseNodeReturnTrends",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "getServiceJobs",
+      "method": "GET",
+      "path": "/service/v1/serviceJobs",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getServiceJobs",
+      "source_line": 2056,
+      "source_method_path": "`GET /service/v1/serviceJobs`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "getServiceJobs",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "getServiceJobByServiceJobId",
+      "method": "GET",
+      "path": "/service/v1/serviceJobs/{serviceJobId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getServiceJobByServiceJobId",
+      "source_line": 2062,
+      "source_method_path": "`GET /service/v1/serviceJobs/{serviceJobId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "getServiceJobByServiceJobId",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "addAppointmentForServiceJobByServiceJobId",
+      "method": "POST",
+      "path": "/service/v1/serviceJobs/{serviceJobId}/appointments",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### addAppointmentForServiceJobByServiceJobId",
+      "source_line": 2068,
+      "source_method_path": "`POST /service/v1/serviceJobs/{serviceJobId}/appointments`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "addAppointmentForServiceJobByServiceJobId",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "rescheduleAppointmentForServiceJobByServiceJobId",
+      "method": "POST",
+      "path": "/service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### rescheduleAppointmentForServiceJobByServiceJobId",
+      "source_line": 2074,
+      "source_method_path": "`POST /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "rescheduleAppointmentForServiceJobByServiceJobId",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "assignAppointmentResources",
+      "method": "PUT",
+      "path": "/service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}/resources",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### assignAppointmentResources",
+      "source_line": 2080,
+      "source_method_path": "`PUT /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}/resources`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "assignAppointmentResources",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "setAppointmentFulfillmentData",
+      "method": "PUT",
+      "path": "/service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}/fulfillment",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### setAppointmentFulfillmentData",
+      "source_line": 2086,
+      "source_method_path": "`PUT /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}/fulfillment`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "setAppointmentFulfillmentData",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "createServiceDocumentUploadDestination",
+      "method": "POST",
+      "path": "/service/v1/documents",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createServiceDocumentUploadDestination",
+      "source_line": 2092,
+      "source_method_path": "`POST /service/v1/documents`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "createServiceDocumentUploadDestination",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "completeServiceJobByServiceJobId",
+      "method": "PUT",
+      "path": "/service/v1/serviceJobs/{serviceJobId}/completions",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### completeServiceJobByServiceJobId",
+      "source_line": 2098,
+      "source_method_path": "`PUT /service/v1/serviceJobs/{serviceJobId}/completions`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "completeServiceJobByServiceJobId",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "cancelServiceJobByServiceJobId",
+      "method": "PUT",
+      "path": "/service/v1/serviceJobs/{serviceJobId}/cancellations",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### cancelServiceJobByServiceJobId",
+      "source_line": 2104,
+      "source_method_path": "`PUT /service/v1/serviceJobs/{serviceJobId}/cancellations`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "cancelServiceJobByServiceJobId",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "updateSchedule",
+      "method": "PUT",
+      "path": "/service/v1/serviceResources/{resourceId}/schedules",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### updateSchedule",
+      "source_line": 2110,
+      "source_method_path": "`PUT /service/v1/serviceResources/{resourceId}/schedules`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "updateSchedule",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "createReservation",
+      "method": "POST",
+      "path": "/service/v1/reservation",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createReservation",
+      "source_line": 2116,
+      "source_method_path": "`POST /service/v1/reservation`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "createReservation",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "updateReservation",
+      "method": "PUT",
+      "path": "/service/v1/reservation/{reservationId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### updateReservation",
+      "source_line": 2122,
+      "source_method_path": "`PUT /service/v1/reservation/{reservationId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "updateReservation",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "cancelReservation",
+      "method": "DELETE",
+      "path": "/service/v1/reservation/{reservationId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### cancelReservation",
+      "source_line": 2128,
+      "source_method_path": "`DELETE /service/v1/reservation/{reservationId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "cancelReservation",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "getAppointmentSlots",
+      "method": "GET",
+      "path": "/service/v1/appointmentSlots",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getAppointmentSlots",
+      "source_line": 2134,
+      "source_method_path": "`GET /service/v1/appointmentSlots`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "getAppointmentSlots",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "getAppointmmentSlotsByJobId",
+      "method": "GET",
+      "path": "/service/v1/serviceJobs/{serviceJobId}/appointmentSlots",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getAppointmmentSlotsByJobId",
+      "source_line": 2140,
+      "source_method_path": "`GET /service/v1/serviceJobs/{serviceJobId}/appointmentSlots`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "getAppointmmentSlotsByJobId",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Double-m spelling preserved exactly from audit; validate canonical operation identifier before implementation."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "getFixedSlotCapacity",
+      "method": "POST",
+      "path": "/service/v1/serviceResources/{resourceId}/capacity/fixed",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getFixedSlotCapacity",
+      "source_line": 2146,
+      "source_method_path": "`POST /service/v1/serviceResources/{resourceId}/capacity/fixed`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "getFixedSlotCapacity",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Services API",
+      "version": "v1",
+      "operation": "getRangeSlotCapacity",
+      "method": "POST",
+      "path": "/service/v1/serviceResources/{resourceId}/capacity/range",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getRangeSlotCapacity",
+      "source_line": 2152,
+      "source_method_path": "`POST /service/v1/serviceResources/{resourceId}/capacity/range`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_service_jobs",
+          "operation": "getRangeSlotCapacity",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Promotions API",
+      "version": "2025-12-01",
+      "operation": "searchPromotions",
+      "method": "GET",
+      "path": "/promotions/2025-12-01/promotions",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### searchPromotions",
+      "source_line": 2162,
+      "source_method_path": "`GET /promotions/2025-12-01/promotions`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_promotions",
+          "operation": "searchPromotions",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Audit lists read operations only. No creation, modification or automatic promotion publishing API is claimed."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Promotions API",
+      "version": "2025-12-01",
+      "operation": "getPromotion",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getPromotion",
+      "source_line": 2168,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference page ka fetch 403 access-denied se fail hua, isliye dobara try nahi kiya gaya)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_promotions",
+          "operation": "getPromotion",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Audit lists read operations only. No creation, modification or automatic promotion publishing API is claimed."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Promotions API",
+      "version": "2025-12-01",
+      "operation": "getSelection",
+      "method": "GET",
+      "path": "/promotions/2025-12-01/promotions/{promotionId}/selections/{selectionId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getSelection",
+      "source_line": 2174,
+      "source_method_path": "`GET /promotions/2025-12-01/promotions/{promotionId}/selections/{selectionId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_promotions",
+          "operation": "getSelection",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Audit lists read operations only. No creation, modification or automatic promotion publishing API is claimed."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Shipment Invoicing API",
+      "version": "v0",
+      "operation": "getShipmentDetails",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getShipmentDetails",
+      "source_line": 2184,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (official reference slug fetch par vendor shipping wala operation khula, Brazil Shipment Invoicing wala nahi \u2014 slug collision ki wajah se is operation ka Brazil path official fetch se verify nahi ho paya; vendor wala path is file me jaanboojh kar NAHI likha gaya hai taaki galat path na phail jaye)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_shipment_invoicing",
+          "operation": "getShipmentDetails",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Brazil seller Shipment Invoicing; never substitute Vendor Shipping or Direct Fulfillment routes."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Shipment Invoicing API",
+      "version": "v0",
+      "operation": "submitInvoice",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### submitInvoice",
+      "source_line": 2190,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (official reference slug fetch par vendor Direct Fulfillment wala operation khula, Brazil Shipment Invoicing wala nahi \u2014 slug collision ki wajah se is operation ka Brazil path official fetch se verify nahi ho paya; vendor wala path is file me jaanboojh kar NAHI likha gaya hai)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_shipment_invoicing",
+          "operation": "submitInvoice",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification.",
+        "Brazil seller Shipment Invoicing; never substitute Vendor Shipping or Direct Fulfillment routes."
+      ]
+    },
+    {
+      "section": "09",
+      "family": "Shipment Invoicing API",
+      "version": "v0",
+      "operation": "getInvoiceStatus",
+      "method": "GET",
+      "path": "/fba/outbound/brazil/v0/shipments/{shipmentId}/invoice/status",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInvoiceStatus",
+      "source_line": 2196,
+      "source_method_path": "`GET /fba/outbound/brazil/v0/shipments/{shipmentId}/invoice/status`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_shipment_invoicing",
+          "operation": "getInvoiceStatus",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Brazil seller Shipment Invoicing; never substitute Vendor Shipping or Direct Fulfillment routes."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "createInbound",
+      "method": "POST",
+      "path": "/awd/2024-05-09/inboundOrders",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createInbound",
+      "source_line": 2241,
+      "source_method_path": "`POST /awd/2024-05-09/inboundOrders`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "createInbound",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "getInbound",
+      "method": "GET",
+      "path": "/awd/2024-05-09/inboundOrders/{orderId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInbound",
+      "source_line": 2247,
+      "source_method_path": "`GET /awd/2024-05-09/inboundOrders/{orderId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "getInbound",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "updateInbound",
+      "method": "PUT",
+      "path": "/awd/2024-05-09/inboundOrders/{orderId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### updateInbound",
+      "source_line": 2253,
+      "source_method_path": "`PUT /awd/2024-05-09/inboundOrders/{orderId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "updateInbound",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "confirmInbound",
+      "method": "POST",
+      "path": "/awd/2024-05-09/inboundOrders/{orderId}/confirmation",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### confirmInbound",
+      "source_line": 2259,
+      "source_method_path": "`POST /awd/2024-05-09/inboundOrders/{orderId}/confirmation`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "confirmInbound",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "cancelInbound",
+      "method": "POST",
+      "path": "/awd/2024-05-09/inboundOrders/{orderId}/cancellation",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### cancelInbound",
+      "source_line": 2265,
+      "source_method_path": "`POST /awd/2024-05-09/inboundOrders/{orderId}/cancellation`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "cancelInbound",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "checkInboundEligibility",
+      "method": "POST",
+      "path": "/awd/2024-05-09/inboundEligibility",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### checkInboundEligibility",
+      "source_line": 2271,
+      "source_method_path": "`POST /awd/2024-05-09/inboundEligibility`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "checkInboundEligibility",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "listInboundShipments",
+      "method": "GET",
+      "path": "/awd/2024-05-09/inboundShipments",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### listInboundShipments",
+      "source_line": 2277,
+      "source_method_path": "`GET /awd/2024-05-09/inboundShipments`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "listInboundShipments",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "getInboundShipment",
+      "method": "GET",
+      "path": "/awd/2024-05-09/inboundShipments/{shipmentId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInboundShipment",
+      "source_line": 2283,
+      "source_method_path": "`GET /awd/2024-05-09/inboundShipments/{shipmentId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "getInboundShipment",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "getInboundShipmentLabels",
+      "method": "GET",
+      "path": "/awd/2024-05-09/inboundShipments/{shipmentId}/labels",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInboundShipmentLabels",
+      "source_line": 2289,
+      "source_method_path": "`GET /awd/2024-05-09/inboundShipments/{shipmentId}/labels`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "getInboundShipmentLabels",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Amazon Warehousing and Distribution (AWD) API",
+      "version": "v2024-05-09",
+      "operation": "listInventory",
+      "method": "GET",
+      "path": "/awd/2024-05-09/inventory",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### listInventory",
+      "source_line": 2295,
+      "source_method_path": "`GET /awd/2024-05-09/inventory`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_awd",
+          "operation": "listInventory",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Replenishment API",
+      "version": "v2022-11-07",
+      "operation": "getSellingPartnerMetrics",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getSellingPartnerMetrics",
+      "source_line": 2307,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference page ke text fetch me method aur path render nahi hue; body fields neeche verified hain)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_replenishment",
+          "operation": "getSellingPartnerMetrics",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Replenishment API",
+      "version": "v2022-11-07",
+      "operation": "listOffers",
+      "method": "POST",
+      "path": "/replenishment/2022-11-07/offers/search",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### listOffers",
+      "source_line": 2313,
+      "source_method_path": "`POST /replenishment/2022-11-07/offers/search`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_replenishment",
+          "operation": "listOffers",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Replenishment API",
+      "version": "v2022-11-07",
+      "operation": "listOfferMetrics",
+      "method": "POST",
+      "path": "/replenishment/2022-11-07/offers/metrics/search",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### listOfferMetrics",
+      "source_line": 2319,
+      "source_method_path": "`POST /replenishment/2022-11-07/offers/metrics/search`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_replenishment",
+          "operation": "listOfferMetrics",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Supply Sources API",
+      "version": "v2020-07-01",
+      "operation": "getSupplySources",
+      "method": "GET",
+      "path": "/supplySources/2020-07-01/supplySources",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getSupplySources",
+      "source_line": 2331,
+      "source_method_path": "`GET /supplySources/2020-07-01/supplySources`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_supply_sources",
+          "operation": "getSupplySources",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Supply Sources API",
+      "version": "v2020-07-01",
+      "operation": "createSupplySource",
+      "method": "POST",
+      "path": "/supplySources/2020-07-01/supplySources",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createSupplySource",
+      "source_line": 2337,
+      "source_method_path": "`POST /supplySources/2020-07-01/supplySources`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_supply_sources",
+          "operation": "createSupplySource",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Supply Sources API",
+      "version": "v2020-07-01",
+      "operation": "getSupplySource",
+      "method": "GET",
+      "path": "/supplySources/2020-07-01/supplySources/{supplySourceId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getSupplySource",
+      "source_line": 2343,
+      "source_method_path": "`GET /supplySources/2020-07-01/supplySources/{supplySourceId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_supply_sources",
+          "operation": "getSupplySource",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Supply Sources API",
+      "version": "v2020-07-01",
+      "operation": "updateSupplySource",
+      "method": "PUT",
+      "path": "/supplySources/2020-07-01/supplySources/{supplySourceId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### updateSupplySource",
+      "source_line": 2349,
+      "source_method_path": "`PUT /supplySources/2020-07-01/supplySources/{supplySourceId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_supply_sources",
+          "operation": "updateSupplySource",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Supply Sources API",
+      "version": "v2020-07-01",
+      "operation": "archiveSupplySource",
+      "method": "DELETE",
+      "path": "/supplySources/2020-07-01/supplySources/{supplySourceId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### archiveSupplySource",
+      "source_line": 2355,
+      "source_method_path": "`DELETE /supplySources/2020-07-01/supplySources/{supplySourceId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_supply_sources",
+          "operation": "archiveSupplySource",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Supply Sources API",
+      "version": "v2020-07-01",
+      "operation": "updateSupplySourceStatus",
+      "method": "PUT",
+      "path": "/supplySources/2020-07-01/supplySources/{supplySourceId}/status",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### updateSupplySourceStatus",
+      "source_line": 2361,
+      "source_method_path": "`PUT /supplySources/2020-07-01/supplySources/{supplySourceId}/status`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_supply_sources",
+          "operation": "updateSupplySourceStatus",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Data Kiosk API",
+      "version": "v2023-11-15",
+      "operation": "createQuery",
+      "method": "POST",
+      "path": "/dataKiosk/2023-11-15/queries",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createQuery",
+      "source_line": 2373,
+      "source_method_path": "`POST /dataKiosk/2023-11-15/queries`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_data_kiosk",
+          "operation": "createQuery",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Data Kiosk API",
+      "version": "v2023-11-15",
+      "operation": "getQueries",
+      "method": "GET",
+      "path": "/dataKiosk/2023-11-15/queries",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getQueries",
+      "source_line": 2379,
+      "source_method_path": "`GET /dataKiosk/2023-11-15/queries`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_data_kiosk",
+          "operation": "getQueries",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Audit reference and rate-limit guide disagree on quota; verify before implementation."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Data Kiosk API",
+      "version": "v2023-11-15",
+      "operation": "getQuery",
+      "method": "GET",
+      "path": "/dataKiosk/2023-11-15/queries/{queryId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getQuery",
+      "source_line": 2385,
+      "source_method_path": "`GET /dataKiosk/2023-11-15/queries/{queryId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_data_kiosk",
+          "operation": "getQuery",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Data Kiosk API",
+      "version": "v2023-11-15",
+      "operation": "cancelQuery",
+      "method": "DELETE",
+      "path": "/dataKiosk/2023-11-15/queries/{queryId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### cancelQuery",
+      "source_line": 2391,
+      "source_method_path": "`DELETE /dataKiosk/2023-11-15/queries/{queryId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_data_kiosk",
+          "operation": "cancelQuery",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Audit reference and rate-limit guide disagree on quota; verify before implementation."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Data Kiosk API",
+      "version": "v2023-11-15",
+      "operation": "getDocument",
+      "method": "GET",
+      "path": "/dataKiosk/2023-11-15/documents/{documentId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getDocument",
+      "source_line": 2397,
+      "source_method_path": "`GET /dataKiosk/2023-11-15/documents/{documentId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_data_kiosk",
+          "operation": "getDocument",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Invoices API",
+      "version": "v2024-06-19",
+      "operation": "getInvoicesAttributes",
+      "method": "GET",
+      "path": "/tax/invoices/2024-06-19/attributes",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInvoicesAttributes",
+      "source_line": 2409,
+      "source_method_path": "`GET /tax/invoices/2024-06-19/attributes`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_tax_invoices",
+          "operation": "getInvoicesAttributes",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Invoices API",
+      "version": "v2024-06-19",
+      "operation": "getInvoices",
+      "method": "GET",
+      "path": "/tax/invoices/2024-06-19/invoices",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInvoices",
+      "source_line": 2415,
+      "source_method_path": "`GET /tax/invoices/2024-06-19/invoices`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_tax_invoices",
+          "operation": "getInvoices",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Invoices API",
+      "version": "v2024-06-19",
+      "operation": "getInvoice",
+      "method": "GET",
+      "path": "/tax/invoices/2024-06-19/invoices/{invoiceId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInvoice",
+      "source_line": 2421,
+      "source_method_path": "`GET /tax/invoices/2024-06-19/invoices/{invoiceId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_tax_invoices",
+          "operation": "getInvoice",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Invoices API",
+      "version": "v2024-06-19",
+      "operation": "createInvoicesExport",
+      "method": null,
+      "path": null,
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createInvoicesExport",
+      "source_line": 2427,
+      "source_method_path": "docs me detail nahi mila \u2014 unverified (reference page ke text fetch me method aur path render nahi hue; body fields neeche verified hain)",
+      "status": "unverified",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_tax_invoices",
+          "operation": "createInvoicesExport",
+          "availability": "proposal_only_blocked_verification"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Method/path is absent or explicitly uncertain in audit; do not infer a callable route. Proposed tool operation is blocked until official verification."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Invoices API",
+      "version": "v2024-06-19",
+      "operation": "getInvoicesExports",
+      "method": "GET",
+      "path": "/tax/invoices/2024-06-19/exports",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInvoicesExports",
+      "source_line": 2433,
+      "source_method_path": "`GET /tax/invoices/2024-06-19/exports`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_tax_invoices",
+          "operation": "getInvoicesExports",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Invoices API",
+      "version": "v2024-06-19",
+      "operation": "getInvoicesExport",
+      "method": "GET",
+      "path": "/tax/invoices/2024-06-19/exports/{exportId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInvoicesExport",
+      "source_line": 2439,
+      "source_method_path": "`GET /tax/invoices/2024-06-19/exports/{exportId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_tax_invoices",
+          "operation": "getInvoicesExport",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Invoices API",
+      "version": "v2024-06-19",
+      "operation": "getInvoicesDocument",
+      "method": "GET",
+      "path": "/tax/invoices/2024-06-19/documents/{invoicesDocumentId}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getInvoicesDocument",
+      "source_line": 2445,
+      "source_method_path": "`GET /tax/invoices/2024-06-19/documents/{invoicesDocumentId}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_tax_invoices",
+          "operation": "getInvoicesDocument",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "searchContentDocuments",
+      "method": "GET",
+      "path": "/aplus/2020-11-01/contentDocuments",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### searchContentDocuments",
+      "source_line": 2457,
+      "source_method_path": "`GET /aplus/2020-11-01/contentDocuments`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "searchContentDocuments",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "createContentDocument",
+      "method": "POST",
+      "path": "/aplus/2020-11-01/contentDocuments",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### createContentDocument",
+      "source_line": 2463,
+      "source_method_path": "`POST /aplus/2020-11-01/contentDocuments`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "createContentDocument",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "getContentDocument",
+      "method": "GET",
+      "path": "/aplus/2020-11-01/contentDocuments/{contentReferenceKey}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getContentDocument",
+      "source_line": 2469,
+      "source_method_path": "`GET /aplus/2020-11-01/contentDocuments/{contentReferenceKey}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "getContentDocument",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "updateContentDocument",
+      "method": "POST",
+      "path": "/aplus/2020-11-01/contentDocuments/{contentReferenceKey}",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### updateContentDocument",
+      "source_line": 2475,
+      "source_method_path": "`POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "updateContentDocument",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "listContentDocumentAsinRelations",
+      "method": "GET",
+      "path": "/aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### listContentDocumentAsinRelations",
+      "source_line": 2481,
+      "source_method_path": "`GET /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "listContentDocumentAsinRelations",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "postContentDocumentAsinRelations",
+      "method": "POST",
+      "path": "/aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### postContentDocumentAsinRelations",
+      "source_line": 2487,
+      "source_method_path": "`POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "postContentDocumentAsinRelations",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Replaces the whole ASIN relation set; removals suspend content on removed ASINs."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "validateContentDocumentAsinRelations",
+      "method": "POST",
+      "path": "/aplus/2020-11-01/contentAsinValidations",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### validateContentDocumentAsinRelations",
+      "source_line": 2493,
+      "source_method_path": "`POST /aplus/2020-11-01/contentAsinValidations`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "validateContentDocumentAsinRelations",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "searchContentPublishRecords",
+      "method": "GET",
+      "path": "/aplus/2020-11-01/contentPublishRecords",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### searchContentPublishRecords",
+      "source_line": 2499,
+      "source_method_path": "`GET /aplus/2020-11-01/contentPublishRecords`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "searchContentPublishRecords",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "postContentDocumentApprovalSubmission",
+      "method": "POST",
+      "path": "/aplus/2020-11-01/contentDocuments/{contentReferenceKey}/approvalSubmissions",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### postContentDocumentApprovalSubmission",
+      "source_line": 2505,
+      "source_method_path": "`POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/approvalSubmissions`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "postContentDocumentApprovalSubmission",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "A+ Content API",
+      "version": "v2020-11-01",
+      "operation": "postContentDocumentSuspendSubmission",
+      "method": "POST",
+      "path": "/aplus/2020-11-01/contentDocuments/{contentReferenceKey}/suspendSubmissions",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### postContentDocumentSuspendSubmission",
+      "source_line": 2511,
+      "source_method_path": "`POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/suspendSubmissions`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_aplus_content",
+          "operation": "postContentDocumentSuspendSubmission",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready.",
+        "Suspends visibility, does not delete content document or ASIN relations."
+      ]
+    },
+    {
+      "section": "10",
+      "family": "Vehicles API",
+      "version": "v2024-11-01",
+      "operation": "getVehicles",
+      "method": "GET",
+      "path": "/catalog/2024-11-01/automotive/vehicles",
+      "source_file": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+      "source_heading": "### getVehicles",
+      "source_line": 2523,
+      "source_method_path": "`GET /catalog/2024-11-01/automotive/vehicles`",
+      "status": "pending",
+      "code_refs": [],
+      "existing_tools": [],
+      "proposed_tools": [
+        {
+          "name": "amazon_vehicles",
+          "operation": "getVehicles",
+          "availability": "proposal_only"
+        }
+      ],
+      "buyer_send_authorization_required": false,
+      "notes": [
+        "No operation-specific backend adapter or exposed MCP tool found. Generic gateway/transport and report-derived data are not endpoint coverage.",
+        "Audit schema, roles, regions, rate limits and pagination gaps remain unresolved; pending means mapped for future work, not implementation-ready."
+      ]
+    }
+  ]
+}

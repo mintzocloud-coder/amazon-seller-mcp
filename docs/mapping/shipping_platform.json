@@ -1,0 +1,1300 @@
+{
+  "scope": "Mapping only. No implementation or testing. Audit section 07 and 08 operation inventory; source code is authoritative for implemented adapters.",
+  "status_definitions": {
+    "implemented": "Concrete registered tool and provider call exist for this operation; deliberately scoped/sanitized output is not a missing operation.",
+    "partial": "Internal limited use exists but full operation surface is absent.",
+    "pending": "Complete route sourced from audit; no concrete tool/adapter found.",
+    "legacy_excluded": "Audit legacy version excluded from proposed current rollout.",
+    "unverified": "No implementation and audit lacks complete method/path; proposed tool is design-only pending source verification."
+  },
+  "counts": {
+    "07": 43,
+    "08": 15
+  },
+  "status_counts": {
+    "pending": 23,
+    "unverified": 17,
+    "implemented": 3,
+    "legacy_excluded": 14,
+    "partial": 1
+  },
+  "count_reconciliation": {
+    "07": "10 current outbound + 14 legacy outbound + 5 Merchant Fulfillment + 5 Easy Ship + 9 Shipping = 43. Tracking cross-reference is not counted twice. Delivery by Amazon, standalone Tracking and Shipping v1 have no enumerated operations.",
+    "08": "8 Notifications + 1 Tokens + 2 Sellers + 1 Application Management + 3 Support = 15. App Integrations has zero entries here; later section 12 has its separately audited operations."
+  },
+  "design_boundaries": [
+    "Proposed names do not imply implemented routes, schemas, grants or tools. Verify audit gaps before implementation.",
+    "Shipping purchases, scheduling and mutations need company/order scope, explicit write authorization, durable dispatch and reconciliation for uncertain outcomes; read-only previews must not be classified as writes just because HTTP method is POST.",
+    "Grantless application resources and secret rotation require app-operator authority separate from tenant seller credentials. Existing local admin controls and local key maintenance are not these Amazon APIs.",
+    "Generic Gateway transport or a similarly named inbound operation does not establish implementation of a shipping/platform endpoint."
+  ],
+  "operations": [
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "getOrderPreview",
+      "method": "POST",
+      "path": "/fulfillment/outbound/2026-07-04/previews",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / getOrderPreview",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1391"
+      ],
+      "audit_method_path": "`POST /fulfillment/outbound/2026-07-04/previews`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "outbound_get_order_preview",
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "getOffers",
+      "method": "POST",
+      "path": "/fulfillment/outbound/2026-07-04/offers",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / getOffers",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1397"
+      ],
+      "audit_method_path": "`POST /fulfillment/outbound/2026-07-04/offers`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "outbound_get_offers",
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "getInvoiceHeaders",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / getInvoiceHeaders",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1403"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "outbound_get_invoice_headers",
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "cancelOrder",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / cancelOrder",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1409"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "outbound_cancel_order",
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "updateOrderStatus",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / updateOrderStatus",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1415"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "outbound_update_order_status",
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "updatePackage",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / updatePackage",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1421"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "outbound_update_package",
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "updateOrder",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / updateOrder",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1427"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "outbound_update_order",
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "getOrder",
+      "method": "GET",
+      "path": "/fulfillment/outbound/2026-07-04/orders/{orderId}",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / getOrder",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1433",
+        "seller_backend/fulfillment_ops.py::OUTBOUND, OPERATIONS and get_outbound_order"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified",
+      "existing_code": [
+        "seller_backend/fulfillment_tools.py::get_outbound_order",
+        "seller_backend/fulfillment_ops.py::FulfillmentOperations.get_outbound_order",
+        "seller_backend/fulfillment_ops.py::OPERATIONS",
+        "seller_backend/app.py::register_fulfillment_tools"
+      ],
+      "existing_tools": [
+        "get_outbound_order"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit route gap resolved for mapping by concrete current source route; no new external verification.",
+        "Read-only account/region scope; company credentials selected by Gateway; buyer contact/address excluded using fixed response allowlist."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "listOrders",
+      "method": "GET",
+      "path": "/fulfillment/outbound/2026-07-04/orders",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / listOrders",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1439",
+        "seller_backend/fulfillment_ops.py::OUTBOUND, OPERATIONS and list_outbound_orders"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified",
+      "existing_code": [
+        "seller_backend/fulfillment_tools.py::list_outbound_orders",
+        "seller_backend/fulfillment_ops.py::FulfillmentOperations.list_outbound_orders",
+        "seller_backend/fulfillment_ops.py::OPERATIONS",
+        "seller_backend/app.py::register_fulfillment_tools"
+      ],
+      "existing_tools": [
+        "list_outbound_orders"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit route gap resolved for mapping by concrete current source route; no new external verification.",
+        "Read-only account/region scope; company credentials selected by Gateway; buyer contact/address excluded using fixed response allowlist."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2026-07-04",
+      "operation": "createOrder",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Fulfillment Outbound 2026-07-04 / createOrder",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1445"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "outbound_create_order",
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "cancelFulfillmentOrder",
+      "method": "PUT",
+      "path": "/fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}/cancel",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / cancelFulfillmentOrder",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1455"
+      ],
+      "audit_method_path": "`PUT /fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}/cancel`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "createFulfillmentOrder",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / createFulfillmentOrder",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1461"
+      ],
+      "audit_method_path": "docs ke text extraction me method/path header nahi dikha \u2014 unverified (sibling operations se base path `/fba/outbound/2020-07-01/fulfillmentOrders` confirm hai).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes.",
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "createFulfillmentReturn",
+      "method": "PUT",
+      "path": "/fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}/return",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / createFulfillmentReturn",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1467"
+      ],
+      "audit_method_path": "`PUT /fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}/return`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "deliveryOffers",
+      "method": "POST",
+      "path": "/fba/outbound/2020-07-01/deliveryOffers",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / deliveryOffers",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1473"
+      ],
+      "audit_method_path": "`POST /fba/outbound/2020-07-01/deliveryOffers`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "getFeatureInventory",
+      "method": "GET",
+      "path": "/fba/outbound/2020-07-01/features/inventory/{featureName}",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / getFeatureInventory",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1479"
+      ],
+      "audit_method_path": "`GET /fba/outbound/2020-07-01/features/inventory/{featureName}`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "getFeatures",
+      "method": "GET",
+      "path": "/fba/outbound/2020-07-01/features",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / getFeatures",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1485"
+      ],
+      "audit_method_path": "`GET /fba/outbound/2020-07-01/features`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "getFeatureSKU",
+      "method": "GET",
+      "path": "/fba/outbound/2020-07-01/features/inventory/{featureName}/{sellerSku}",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / getFeatureSKU",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1491"
+      ],
+      "audit_method_path": "`GET /fba/outbound/2020-07-01/features/inventory/{featureName}/{sellerSku}`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "getFulfillmentOrder",
+      "method": "GET",
+      "path": "/fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / getFulfillmentOrder",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1497"
+      ],
+      "audit_method_path": "`GET /fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "getFulfillmentPreview",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / getFulfillmentPreview",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1503"
+      ],
+      "audit_method_path": "docs ke text extraction me method/path header nahi dikha \u2014 unverified (sibling operations se base path `/fba/outbound/2020-07-01` confirm hai).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes.",
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "getPackageTrackingDetails",
+      "method": "GET",
+      "path": "/fba/outbound/2020-07-01/tracking",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / getPackageTrackingDetails",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1509"
+      ],
+      "audit_method_path": "`GET /fba/outbound/2020-07-01/tracking`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "listAllFulfillmentOrders",
+      "method": "GET",
+      "path": "/fba/outbound/2020-07-01/fulfillmentOrders",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / listAllFulfillmentOrders",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1515"
+      ],
+      "audit_method_path": "`GET /fba/outbound/2020-07-01/fulfillmentOrders`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "listReturnReasonCodes",
+      "method": "GET",
+      "path": "/fba/outbound/2020-07-01/returnReasonCodes",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / listReturnReasonCodes",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1521"
+      ],
+      "audit_method_path": "`GET /fba/outbound/2020-07-01/returnReasonCodes`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "submitFulfillmentOrderStatusUpdate",
+      "method": "PUT",
+      "path": "/fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}/status",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / submitFulfillmentOrderStatusUpdate",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1527"
+      ],
+      "audit_method_path": "`PUT /fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}/status`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route.",
+        "Sandbox-only operation; never enable on production endpoints."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Fulfillment Outbound",
+      "version": "2020-07-01",
+      "operation": "updateFulfillmentOrder",
+      "method": "PUT",
+      "path": "/fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}",
+      "path_complete": true,
+      "source_heading": "Fulfillment Outbound 2020-07-01 / updateFulfillmentOrder",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1533"
+      ],
+      "audit_method_path": "`PUT /fba/outbound/2020-07-01/fulfillmentOrders/{sellerFulfillmentOrderId}`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "legacy_excluded",
+      "proposed_tool": null,
+      "permission_boundary": "Amazon Fulfillment; legacy cancelFulfillmentOrder also accepts Product Listing.",
+      "notes": [
+        "Audit labels this version legacy; no current adapter found. Excluded from proposed current rollout, not a claim that Amazon has retired every route."
+      ]
+    },
+    {
+      "section": "07",
+      "family": "Merchant Fulfillment",
+      "version": "v0",
+      "operation": "getEligibleShipmentServices",
+      "method": "POST",
+      "path": "/mfn/v0/eligibleShippingServices",
+      "path_complete": true,
+      "source_heading": "Merchant Fulfillment v0 / getEligibleShipmentServices",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1545"
+      ],
+      "audit_method_path": "`POST /mfn/v0/eligibleShippingServices`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "merchant_fulfillment_get_eligible_shipment_services",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); getAdditionalSellerInputs additionally requires Buyer Communication (NA/FE per audit).",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Merchant Fulfillment",
+      "version": "v0",
+      "operation": "getShipment",
+      "method": "GET",
+      "path": "/mfn/v0/shipments/{shipmentId}",
+      "path_complete": true,
+      "source_heading": "Merchant Fulfillment v0 / getShipment",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1551"
+      ],
+      "audit_method_path": "`GET /mfn/v0/shipments/{shipmentId}`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "merchant_fulfillment_get_shipment",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); getAdditionalSellerInputs additionally requires Buyer Communication (NA/FE per audit).",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Merchant Fulfillment",
+      "version": "v0",
+      "operation": "cancelShipment",
+      "method": "DELETE",
+      "path": "/mfn/v0/shipments/{shipmentId}",
+      "path_complete": true,
+      "source_heading": "Merchant Fulfillment v0 / cancelShipment",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1557"
+      ],
+      "audit_method_path": "`DELETE /mfn/v0/shipments/{shipmentId}`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "merchant_fulfillment_cancel_shipment",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); getAdditionalSellerInputs additionally requires Buyer Communication (NA/FE per audit).",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Merchant Fulfillment",
+      "version": "v0",
+      "operation": "createShipment",
+      "method": "POST",
+      "path": "/mfn/v0/shipments",
+      "path_complete": true,
+      "source_heading": "Merchant Fulfillment v0 / createShipment",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1563"
+      ],
+      "audit_method_path": "`POST /mfn/v0/shipments`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "merchant_fulfillment_create_shipment",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); getAdditionalSellerInputs additionally requires Buyer Communication (NA/FE per audit).",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Merchant Fulfillment",
+      "version": "v0",
+      "operation": "getAdditionalSellerInputs",
+      "method": "POST",
+      "path": "/mfn/v0/additionalSellerInputs",
+      "path_complete": true,
+      "source_heading": "Merchant Fulfillment v0 / getAdditionalSellerInputs",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1569"
+      ],
+      "audit_method_path": "`POST /mfn/v0/additionalSellerInputs`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "merchant_fulfillment_get_additional_seller_inputs",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); getAdditionalSellerInputs additionally requires Buyer Communication (NA/FE per audit).",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Easy Ship",
+      "version": "2022-03-23",
+      "operation": "listHandoverSlots",
+      "method": "POST",
+      "path": "/easyShip/2022-03-23/timeSlot",
+      "path_complete": true,
+      "source_heading": "Easy Ship 2022-03-23 / listHandoverSlots",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1593"
+      ],
+      "audit_method_path": "`POST /easyShip/2022-03-23/timeSlot`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "easy_ship_list_handover_slots",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); operation support varies by marketplace.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Easy Ship",
+      "version": "2022-03-23",
+      "operation": "getScheduledPackage",
+      "method": "GET",
+      "path": "/easyShip/2022-03-23/package",
+      "path_complete": true,
+      "source_heading": "Easy Ship 2022-03-23 / getScheduledPackage",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1599"
+      ],
+      "audit_method_path": "`GET /easyShip/2022-03-23/package`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "easy_ship_get_scheduled_package",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); operation support varies by marketplace.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Easy Ship",
+      "version": "2022-03-23",
+      "operation": "createScheduledPackage",
+      "method": "POST",
+      "path": "/easyShip/2022-03-23/package",
+      "path_complete": true,
+      "source_heading": "Easy Ship 2022-03-23 / createScheduledPackage",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1605"
+      ],
+      "audit_method_path": "`POST /easyShip/2022-03-23/package`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "easy_ship_create_scheduled_package",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); operation support varies by marketplace.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Easy Ship",
+      "version": "2022-03-23",
+      "operation": "updateScheduledPackages",
+      "method": "PATCH",
+      "path": "/easyShip/2022-03-23/package",
+      "path_complete": true,
+      "source_heading": "Easy Ship 2022-03-23 / updateScheduledPackages",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1611"
+      ],
+      "audit_method_path": "`PATCH /easyShip/2022-03-23/package`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "easy_ship_update_scheduled_packages",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); operation support varies by marketplace.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Easy Ship",
+      "version": "2022-03-23",
+      "operation": "createScheduledPackageBulk",
+      "method": "POST",
+      "path": "/easyShip/2022-03-23/packages/bulk",
+      "path_complete": true,
+      "source_heading": "Easy Ship 2022-03-23 / createScheduledPackageBulk",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1617"
+      ],
+      "audit_method_path": "`POST /easyShip/2022-03-23/packages/bulk`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "easy_ship_create_scheduled_package_bulk",
+      "permission_boundary": "Direct to Consumer Shipping (Restricted); operation support varies by marketplace.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "getRates",
+      "method": "POST",
+      "path": "/shipping/v2/shipments/rates",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / getRates",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1637"
+      ],
+      "audit_method_path": "`POST /shipping/v2/shipments/rates`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_get_rates",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "purchaseShipment",
+      "method": "POST",
+      "path": "/shipping/v2/shipments",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / purchaseShipment",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1643"
+      ],
+      "audit_method_path": "`POST /shipping/v2/shipments`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_purchase_shipment",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "oneClickShipment",
+      "method": "POST",
+      "path": "/shipping/v2/oneClickShipment",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / oneClickShipment",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1649"
+      ],
+      "audit_method_path": "`POST /shipping/v2/oneClickShipment`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_one_click_shipment",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "getTracking",
+      "method": "GET",
+      "path": "/shipping/v2/tracking",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / getTracking",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1655"
+      ],
+      "audit_method_path": "`GET /shipping/v2/tracking`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_get_tracking",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "getShipmentDocuments",
+      "method": "GET",
+      "path": "/shipping/v2/shipments/{shipmentId}/documents",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / getShipmentDocuments",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1661"
+      ],
+      "audit_method_path": "`GET /shipping/v2/shipments/{shipmentId}/documents`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_get_shipment_documents",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "cancelShipment",
+      "method": "PUT",
+      "path": "/shipping/v2/shipments/{shipmentId}/cancel",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / cancelShipment",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1667"
+      ],
+      "audit_method_path": "`PUT /shipping/v2/shipments/{shipmentId}/cancel`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_cancel_shipment",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "getAccessPoints",
+      "method": "GET",
+      "path": "/shipping/v2/accessPoints",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / getAccessPoints",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1673"
+      ],
+      "audit_method_path": "`GET /shipping/v2/accessPoints`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_get_access_points",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "submitNdrFeedback",
+      "method": "POST",
+      "path": "/shipping/v2/ndrFeedback",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / submitNdrFeedback",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1679"
+      ],
+      "audit_method_path": "`POST /shipping/v2/ndrFeedback`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_submit_ndr_feedback",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "07",
+      "family": "Shipping",
+      "version": "v2",
+      "operation": "getAdditionalInputs",
+      "method": "GET",
+      "path": "/shipping/v2/shipments/additionalInputs/schema",
+      "path_complete": true,
+      "source_heading": "Shipping v2 / getAdditionalInputs",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1685"
+      ],
+      "audit_method_path": "`GET /shipping/v2/shipments/additionalInputs/schema`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "shipping_get_additional_inputs",
+      "permission_boundary": "Amazon Logistics prerequisite; Shipping business ID and onboarding required; region availability not fully verified.",
+      "notes": []
+    },
+    {
+      "section": "08",
+      "family": "Notifications",
+      "version": "v1",
+      "operation": "createDestination",
+      "method": "POST",
+      "path": "/notifications/v1/destinations",
+      "path_complete": true,
+      "source_heading": "Notifications v1 / createDestination",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1756"
+      ],
+      "audit_method_path": "`POST /notifications/v1/destinations`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "notification_create_destination",
+      "permission_boundary": "Grantless app-owned destination and subscription-by-ID operations; createSubscription/getSubscription require notification-type role. Separate app-level operator authority from company seller authority.",
+      "notes": []
+    },
+    {
+      "section": "08",
+      "family": "Notifications",
+      "version": "v1",
+      "operation": "createSubscription",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Notifications v1 / createSubscription",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1762"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified (is operation ka reference page text fetch me sirf schema ka ek tukda dikha, method/path render nahi hua \u2014 isliye method/path yahan guess karke nahi likha gaya).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "notification_create_subscription",
+      "permission_boundary": "Grantless app-owned destination and subscription-by-ID operations; createSubscription/getSubscription require notification-type role. Separate app-level operator authority from company seller authority.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Notifications",
+      "version": "v1",
+      "operation": "deleteDestination",
+      "method": "DELETE",
+      "path": "/notifications/v1/destinations/",
+      "path_complete": false,
+      "source_heading": "Notifications v1 / deleteDestination",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1768"
+      ],
+      "audit_method_path": "`DELETE /notifications/v1/destinations/` (text fetch me path ke aakhir me path-parameter placeholder render nahi hua \u2014 parameter ka exact naam docs me detail nahi mila \u2014 unverified; base path itna hi fetch me dikha).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "notification_delete_destination",
+      "permission_boundary": "Grantless app-owned destination and subscription-by-ID operations; createSubscription/getSubscription require notification-type role. Separate app-level operator authority from company seller authority.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Notifications",
+      "version": "v1",
+      "operation": "deleteSubscriptionById",
+      "method": "DELETE",
+      "path": "/notifications/v1/subscriptions/",
+      "path_complete": false,
+      "source_heading": "Notifications v1 / deleteSubscriptionById",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1774"
+      ],
+      "audit_method_path": "`DELETE /notifications/v1/subscriptions/` (text fetch me path ke aakhir me subscription identifier + notification type ke placeholders render nahi hue \u2014 exact path-parameter naam docs me detail nahi mila \u2014 unverified; base path itna hi fetch me dikha).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "notification_delete_subscription_by_id",
+      "permission_boundary": "Grantless app-owned destination and subscription-by-ID operations; createSubscription/getSubscription require notification-type role. Separate app-level operator authority from company seller authority.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Notifications",
+      "version": "v1",
+      "operation": "getDestination",
+      "method": "GET",
+      "path": "/notifications/v1/destinations/",
+      "path_complete": false,
+      "source_heading": "Notifications v1 / getDestination",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1780"
+      ],
+      "audit_method_path": "`GET /notifications/v1/destinations/` (text fetch me path-parameter placeholder render nahi hua \u2014 exact parameter naam docs me detail nahi mila \u2014 unverified; base path itna hi fetch me dikha).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "notification_get_destination",
+      "permission_boundary": "Grantless app-owned destination and subscription-by-ID operations; createSubscription/getSubscription require notification-type role. Separate app-level operator authority from company seller authority.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Notifications",
+      "version": "v1",
+      "operation": "getDestinations",
+      "method": "GET",
+      "path": "/notifications/v1/destinations",
+      "path_complete": true,
+      "source_heading": "Notifications v1 / getDestinations",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1786"
+      ],
+      "audit_method_path": "`GET /notifications/v1/destinations`",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "pending",
+      "proposed_tool": "notification_get_destinations",
+      "permission_boundary": "Grantless app-owned destination and subscription-by-ID operations; createSubscription/getSubscription require notification-type role. Separate app-level operator authority from company seller authority.",
+      "notes": []
+    },
+    {
+      "section": "08",
+      "family": "Notifications",
+      "version": "v1",
+      "operation": "getSubscription",
+      "method": "GET",
+      "path": "/notifications/v1/subscriptions/",
+      "path_complete": false,
+      "source_heading": "Notifications v1 / getSubscription",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1792"
+      ],
+      "audit_method_path": "`GET /notifications/v1/subscriptions/` (text fetch me notification-type path-parameter placeholder render nahi hua \u2014 exact parameter naam docs me detail nahi mila \u2014 unverified; base path itna hi fetch me dikha).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "notification_get_subscription",
+      "permission_boundary": "Grantless app-owned destination and subscription-by-ID operations; createSubscription/getSubscription require notification-type role. Separate app-level operator authority from company seller authority.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Notifications",
+      "version": "v1",
+      "operation": "getSubscriptionById",
+      "method": "GET",
+      "path": "/notifications/v1/subscriptions/",
+      "path_complete": false,
+      "source_heading": "Notifications v1 / getSubscriptionById",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1798"
+      ],
+      "audit_method_path": "`GET /notifications/v1/subscriptions/` (text fetch me path ke aakhir me placeholders render nahi hue \u2014 exact path-parameter naam docs me detail nahi mila \u2014 unverified; base path itna hi fetch me dikha).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "notification_get_subscription_by_id",
+      "permission_boundary": "Grantless app-owned destination and subscription-by-ID operations; createSubscription/getSubscription require notification-type role. Separate app-level operator authority from company seller authority.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Tokens",
+      "version": "2021-03-01",
+      "operation": "createRestrictedDataToken",
+      "method": "POST",
+      "path": "/tokens/2021-03-01/restrictedDataToken",
+      "path_complete": true,
+      "source_heading": "Tokens 2021-03-01 / createRestrictedDataToken",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1810"
+      ],
+      "audit_method_path": "`POST /tokens/2021-03-01/restrictedDataToken`",
+      "existing_code": [
+        "seller_backend/gateway.py::Gateway.request_restricted",
+        "seller_backend/seller_ops.py::get_report_document",
+        "seller_backend/app.py::seller_data"
+      ],
+      "existing_tools": [
+        "seller_data(operation=get_report_document)",
+        "seller_data(operation=download_report)"
+      ],
+      "status": "partial",
+      "proposed_tool": "internal_create_restricted_data_token_for_approved_resource",
+      "permission_boundary": "Restricted-data authorization and approved resource-specific roles; token must remain internal and bound to exact resource.",
+      "notes": [
+        "Implemented internally only for exact GET report-document resource; no standalone token tool, arbitrary resources, dataElements or targetApplication delegation. Preserve internal-only token handling."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Sellers",
+      "version": "v1",
+      "operation": "getAccount",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Sellers v1 / getAccount",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1822"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified (reference page text fetch nahi ho paya, reason neeche \"Uncovered / unverified\" me hai).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "seller_get_account",
+      "permission_boundary": "getAccount: EU only, AISP or Finance and Accounting. getMarketplaceParticipations: Product Listing or Selling Partner Insights; audit lists additional FE-only roles.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Sellers",
+      "version": "v1",
+      "operation": "getMarketplaceParticipations",
+      "method": "GET",
+      "path": "/sellers/v1/marketplaceParticipations",
+      "path_complete": true,
+      "source_heading": "Sellers v1 / getMarketplaceParticipations",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1828",
+        "seller_backend/app.py::list_marketplaces"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified (reference page text fetch nahi ho paya, reason neeche \"Uncovered / unverified\" me hai).",
+      "existing_code": [
+        "seller_backend/app.py::list_marketplaces",
+        "seller_backend/app.py::all_marketplaces",
+        "seller_backend/gateway.py::ensure_market",
+        "seller_backend/onboarding.py"
+      ],
+      "existing_tools": [
+        "list_marketplaces",
+        "all_marketplaces"
+      ],
+      "status": "implemented",
+      "proposed_tool": null,
+      "permission_boundary": "getAccount: EU only, AISP or Finance and Accounting. getMarketplaceParticipations: Product Listing or Selling Partner Insights; audit lists additional FE-only roles.",
+      "notes": [
+        "Audit route gap resolved by explicit source route; regional connection identity is company-bound. all_marketplaces reports regional failures separately."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Application Management",
+      "version": "2023-11-30",
+      "operation": "rotateApplicationClientSecret",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Application Management 2023-11-30 / rotateApplicationClientSecret",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1840"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified (reference page text fetch nahi ho paya, reason neeche \"Uncovered / unverified\" me hai).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "application_rotate_application_client_secret",
+      "permission_boundary": "Grantless application-owner/operator action, registered encrypted SQS credential destination and vault rollout; never tenant-facing secret return.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Support",
+      "version": "2025-02-01",
+      "operation": "getCase",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Support 2025-02-01 / getCase",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1860"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified (reference page text fetch nahi ho paya, reason neeche \"Uncovered / unverified\" me hai).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "support_get_case",
+      "permission_boundary": "Selling Partner Support (Restricted); contacts/attachments may contain sensitive data.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Support",
+      "version": "2025-02-01",
+      "operation": "listCases",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Support 2025-02-01 / listCases",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1866"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified (reference page text fetch nahi ho paya, reason neeche \"Uncovered / unverified\" me hai).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "support_list_cases",
+      "permission_boundary": "Selling Partner Support (Restricted); contacts/attachments may contain sensitive data.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    },
+    {
+      "section": "08",
+      "family": "Support",
+      "version": "2025-02-01",
+      "operation": "listContacts",
+      "method": null,
+      "path": null,
+      "path_complete": false,
+      "source_heading": "Support 2025-02-01 / listContacts",
+      "source": [
+        "docs/references/SP_API_ENDPOINT_AUDIT.md:1872"
+      ],
+      "audit_method_path": "docs me detail nahi mila \u2014 unverified (reference page text fetch nahi ho paya, reason neeche \"Uncovered / unverified\" me hai).",
+      "existing_code": [],
+      "existing_tools": [],
+      "status": "unverified",
+      "proposed_tool": "support_list_contacts",
+      "permission_boundary": "Selling Partner Support (Restricted); contacts/attachments may contain sensitive data.",
+      "notes": [
+        "Audit does not establish a complete callable method/path; do not infer missing placeholders or routes."
+      ]
+    }
+  ]
+}

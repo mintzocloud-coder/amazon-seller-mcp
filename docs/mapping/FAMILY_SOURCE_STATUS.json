@@ -1,0 +1,5245 @@
+{
+  "date": "2026-10-29",
+  "evidence": "Static source configuration only; no tools or tests executed.",
+  "existing_baseline_tools": 59,
+  "configured_family_interfaces": 46,
+  "configured_total_names": 105,
+  "selected_operation_entries": 491,
+  "operation_states": {
+    "durable_mutation_wired_untested": 125,
+    "read_path_wired_untested": 264,
+    "blocked_security_integration": 4,
+    "bounded_mutation_subset_wired_untested": 44,
+    "bounded_mutation_wired_untested": 22,
+    "provider_preflight_mutation_subset_wired_untested": 30,
+    "blocked_effective_exposure_workflow": 2
+  },
+  "independent_readback_templates": 71,
+  "groups": [
+    {
+      "name": "ads_api_profiles",
+      "operation_states": {
+        "read_path_wired_untested": 2,
+        "bounded_mutation_subset_wired_untested": 1
+      }
+    },
+    {
+      "name": "ads_api_reporting",
+      "operation_states": {
+        "durable_mutation_wired_untested": 2,
+        "read_path_wired_untested": 1
+      }
+    },
+    {
+      "name": "ads_api_sponsored_brands",
+      "operation_states": {
+        "bounded_mutation_subset_wired_untested": 13,
+        "read_path_wired_untested": 23,
+        "bounded_mutation_wired_untested": 4,
+        "provider_preflight_mutation_subset_wired_untested": 9,
+        "blocked_effective_exposure_workflow": 1
+      }
+    },
+    {
+      "name": "ads_api_sponsored_display",
+      "operation_states": {
+        "read_path_wired_untested": 43,
+        "bounded_mutation_subset_wired_untested": 12,
+        "bounded_mutation_wired_untested": 7,
+        "provider_preflight_mutation_subset_wired_untested": 9,
+        "blocked_effective_exposure_workflow": 1
+      }
+    },
+    {
+      "name": "ads_api_sponsored_products",
+      "operation_states": {
+        "bounded_mutation_subset_wired_untested": 18,
+        "bounded_mutation_wired_untested": 11,
+        "read_path_wired_untested": 39,
+        "provider_preflight_mutation_subset_wired_untested": 12
+      }
+    },
+    {
+      "name": "seller_api_amazon_warehousing_and_distribution",
+      "operation_states": {
+        "durable_mutation_wired_untested": 10,
+        "read_path_wired_untested": 11
+      }
+    },
+    {
+      "name": "seller_api_aplus_content",
+      "operation_states": {
+        "read_path_wired_untested": 6,
+        "durable_mutation_wired_untested": 7
+      }
+    },
+    {
+      "name": "seller_api_application_integrations",
+      "operation_states": {
+        "durable_mutation_wired_untested": 3
+      }
+    },
+    {
+      "name": "seller_api_application_management",
+      "operation_states": {
+        "blocked_security_integration": 1
+      }
+    },
+    {
+      "name": "seller_api_catalog_items",
+      "operation_states": {
+        "read_path_wired_untested": 2
+      }
+    },
+    {
+      "name": "seller_api_customer_feedback",
+      "operation_states": {
+        "read_path_wired_untested": 7
+      }
+    },
+    {
+      "name": "seller_api_data_kiosk",
+      "operation_states": {
+        "read_path_wired_untested": 3,
+        "durable_mutation_wired_untested": 2
+      }
+    },
+    {
+      "name": "seller_api_delivery_by_amazon",
+      "operation_states": {
+        "durable_mutation_wired_untested": 1,
+        "read_path_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_easy_ship",
+      "operation_states": {
+        "read_path_wired_untested": 2,
+        "durable_mutation_wired_untested": 3
+      }
+    },
+    {
+      "name": "seller_api_external_fulfillment",
+      "operation_states": {
+        "durable_mutation_wired_untested": 7,
+        "read_path_wired_untested": 6
+      }
+    },
+    {
+      "name": "seller_api_fba_inbound_eligibility",
+      "operation_states": {
+        "read_path_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_feeds",
+      "operation_states": {
+        "read_path_wired_untested": 3,
+        "durable_mutation_wired_untested": 3
+      }
+    },
+    {
+      "name": "seller_api_finance_remittance",
+      "operation_states": {
+        "read_path_wired_untested": 2
+      }
+    },
+    {
+      "name": "seller_api_finances",
+      "operation_states": {
+        "read_path_wired_untested": 7,
+        "durable_mutation_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_fulfillment_inbound",
+      "operation_states": {
+        "durable_mutation_wired_untested": 23,
+        "read_path_wired_untested": 16
+      }
+    },
+    {
+      "name": "seller_api_fulfillment_outbound",
+      "operation_states": {
+        "read_path_wired_untested": 2,
+        "durable_mutation_wired_untested": 3
+      }
+    },
+    {
+      "name": "seller_api_invoices",
+      "operation_states": {
+        "read_path_wired_untested": 8,
+        "durable_mutation_wired_untested": 2
+      }
+    },
+    {
+      "name": "seller_api_listings_items",
+      "operation_states": {
+        "durable_mutation_wired_untested": 3,
+        "read_path_wired_untested": 2
+      }
+    },
+    {
+      "name": "seller_api_listings_restrictions",
+      "operation_states": {
+        "read_path_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_merchant_fulfillment",
+      "operation_states": {
+        "read_path_wired_untested": 3,
+        "durable_mutation_wired_untested": 2
+      }
+    },
+    {
+      "name": "seller_api_messaging",
+      "operation_states": {
+        "read_path_wired_untested": 2,
+        "durable_mutation_wired_untested": 9
+      }
+    },
+    {
+      "name": "seller_api_notifications",
+      "operation_states": {
+        "read_path_wired_untested": 5,
+        "durable_mutation_wired_untested": 4
+      }
+    },
+    {
+      "name": "seller_api_orders",
+      "operation_states": {
+        "durable_mutation_wired_untested": 3,
+        "read_path_wired_untested": 3
+      }
+    },
+    {
+      "name": "seller_api_product_fees",
+      "operation_states": {
+        "read_path_wired_untested": 2
+      }
+    },
+    {
+      "name": "seller_api_product_pricing",
+      "operation_states": {
+        "read_path_wired_untested": 7
+      }
+    },
+    {
+      "name": "seller_api_product_type_definitions",
+      "operation_states": {
+        "read_path_wired_untested": 2
+      }
+    },
+    {
+      "name": "seller_api_promotions",
+      "operation_states": {
+        "read_path_wired_untested": 3
+      }
+    },
+    {
+      "name": "seller_api_replenishment",
+      "operation_states": {
+        "read_path_wired_untested": 3
+      }
+    },
+    {
+      "name": "seller_api_reports",
+      "operation_states": {
+        "read_path_wired_untested": 5,
+        "durable_mutation_wired_untested": 4
+      }
+    },
+    {
+      "name": "seller_api_sales",
+      "operation_states": {
+        "read_path_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_seller_wallet",
+      "operation_states": {
+        "read_path_wired_untested": 8,
+        "blocked_security_integration": 3,
+        "durable_mutation_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_sellers",
+      "operation_states": {
+        "read_path_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_services",
+      "operation_states": {
+        "read_path_wired_untested": 6,
+        "durable_mutation_wired_untested": 11
+      }
+    },
+    {
+      "name": "seller_api_shipment_invoicing",
+      "operation_states": {
+        "read_path_wired_untested": 2,
+        "durable_mutation_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_shipping",
+      "operation_states": {
+        "durable_mutation_wired_untested": 14,
+        "read_path_wired_untested": 15
+      }
+    },
+    {
+      "name": "seller_api_solicitations",
+      "operation_states": {
+        "read_path_wired_untested": 1,
+        "durable_mutation_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_supply_sources",
+      "operation_states": {
+        "read_path_wired_untested": 2,
+        "durable_mutation_wired_untested": 4
+      }
+    },
+    {
+      "name": "seller_api_support",
+      "operation_states": {
+        "read_path_wired_untested": 3
+      }
+    },
+    {
+      "name": "seller_api_tracking",
+      "operation_states": {
+        "read_path_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_uploads",
+      "operation_states": {
+        "durable_mutation_wired_untested": 1
+      }
+    },
+    {
+      "name": "seller_api_vehicles",
+      "operation_states": {
+        "read_path_wired_untested": 1
+      }
+    }
+  ],
+  "operations": [
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "POST /awd/2024-05-09/inboundOrders",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/inboundOrders/{orderId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "PUT /awd/2024-05-09/inboundOrders/{orderId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "POST /awd/2024-05-09/inboundOrders/{orderId}/cancellation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "POST /awd/2024-05-09/inboundOrders/{orderId}/confirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/inboundShipments/{shipmentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/inboundShipments/{shipmentId}/labels",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/inboundShipments/{shipmentId}/labelPageTypes",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "PUT /awd/2024-05-09/inboundShipments/{shipmentId}/transport",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "POST /awd/2024-05-09/inboundEligibility",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/inboundShipments",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/inventory",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/outboundOrders",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "POST /awd/2024-05-09/outboundOrders",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/outboundOrders/{orderId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "PUT /awd/2024-05-09/outboundOrders/{orderId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "POST /awd/2024-05-09/outboundOrders/{orderId}/confirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/replenishmentOrders",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "POST /awd/2024-05-09/replenishmentOrders",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "GET /awd/2024-05-09/replenishmentOrders/{orderId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_amazon_warehousing_and_distribution",
+      "operation": "POST /awd/2024-05-09/replenishmentOrders/{orderId}/confirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "GET /aplus/2020-11-01/contentDocuments",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "POST /aplus/2020-11-01/contentDocuments",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "GET /aplus/2020-11-01/contentDocuments/{contentReferenceKey}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "GET /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "POST /aplus/2020-11-01/contentAsinValidations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "GET /aplus/2020-11-01/contentPublishRecords",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/approvalSubmissions",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "POST /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/suspendSubmissions",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "POST /aplus/2020-11-01/media",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "GET /aplus/2020-11-01/media/{mediaId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_aplus_content",
+      "operation": "PATCH /aplus/2020-11-01/media/{mediaId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_application_integrations",
+      "operation": "POST /appIntegrations/2024-04-01/notifications",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_application_integrations",
+      "operation": "POST /appIntegrations/2024-04-01/notifications/deletion",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_application_integrations",
+      "operation": "POST /appIntegrations/2024-04-01/notifications/{notificationId}/feedback",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_application_management",
+      "operation": "POST /applications/2023-11-30/clientSecret",
+      "state": "blocked_security_integration",
+      "blocked_reason": "Requires isolated application credential lifecycle, registered secure notification queue, secret installation, and rollback verification.",
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_catalog_items",
+      "operation": "GET /catalog/v0/categories",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_catalog_items",
+      "operation": "GET /catalog/2022-04-01/items",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_customer_feedback",
+      "operation": "GET /customerFeedback/2024-06-01/items/{asin}/reviews/topics",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_customer_feedback",
+      "operation": "GET /customerFeedback/2024-06-01/items/{asin}/browseNode",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_customer_feedback",
+      "operation": "GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/reviews/topics",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_customer_feedback",
+      "operation": "GET /customerFeedback/2024-06-01/items/{asin}/reviews/trends",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_customer_feedback",
+      "operation": "GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/reviews/trends",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_customer_feedback",
+      "operation": "GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/returns/topics",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_customer_feedback",
+      "operation": "GET /customerFeedback/2024-06-01/browseNodes/{browseNodeId}/returns/trends",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_data_kiosk",
+      "operation": "GET /dataKiosk/2023-11-15/queries",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_data_kiosk",
+      "operation": "POST /dataKiosk/2023-11-15/queries",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_data_kiosk",
+      "operation": "DELETE /dataKiosk/2023-11-15/queries/{queryId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_data_kiosk",
+      "operation": "GET /dataKiosk/2023-11-15/queries/{queryId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_data_kiosk",
+      "operation": "GET /dataKiosk/2023-11-15/documents/{documentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_delivery_by_amazon",
+      "operation": "POST /delivery/2022-07-01/invoice",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_delivery_by_amazon",
+      "operation": "GET /delivery/2022-07-01/invoice/status",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_easy_ship",
+      "operation": "POST /easyShip/2022-03-23/timeSlot",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_easy_ship",
+      "operation": "GET /easyShip/2022-03-23/package",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_easy_ship",
+      "operation": "POST /easyShip/2022-03-23/package",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_easy_ship",
+      "operation": "PATCH /easyShip/2022-03-23/package",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_easy_ship",
+      "operation": "POST /easyShip/2022-03-23/packages/bulk",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "POST /externalFulfillment/inventory/2024-09-11/inventories",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "GET /externalFulfillment/2024-09-11/returns",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "GET /externalFulfillment/2024-09-11/returns/{returnId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "GET /externalFulfillment/2024-09-11/shipments",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "GET /externalFulfillment/2024-09-11/shipments/{shipmentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "POST /externalFulfillment/2024-09-11/shipments/{shipmentId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "POST /externalFulfillment/2024-09-11/shipments/{shipmentId}/packages",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "PUT /externalFulfillment/2024-09-11/shipments/{shipmentId}/packages/{packageId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "PATCH /externalFulfillment/2024-09-11/shipments/{shipmentId}/packages/{packageId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "GET /externalFulfillment/2024-09-11/shipments/{shipmentId}/shippingOptions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "POST /externalFulfillment/2024-09-11/shipments/{shipmentId}/invoice",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "GET /externalFulfillment/2024-09-11/shipments/{shipmentId}/invoice",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_external_fulfillment",
+      "operation": "PUT /externalFulfillment/2024-09-11/shipments/{shipmentId}/shipLabels",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fba_inbound_eligibility",
+      "operation": "GET /fba/inbound/v1/eligibility/itemPreview",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_feeds",
+      "operation": "GET /feeds/2021-06-30/feeds",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_feeds",
+      "operation": "POST /feeds/2021-06-30/feeds",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_feeds",
+      "operation": "DELETE /feeds/2021-06-30/feeds/{feedId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_feeds",
+      "operation": "GET /feeds/2021-06-30/feeds/{feedId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_feeds",
+      "operation": "POST /feeds/2021-06-30/documents",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_feeds",
+      "operation": "GET /feeds/2021-06-30/documents/{feedDocumentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finance_remittance",
+      "operation": "GET /finances/remittances/2026-03-17/remittances",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finance_remittance",
+      "operation": "GET /finances/remittances/2026-03-17/remittances/{uniquePaymentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finances",
+      "operation": "GET /finances/invoices/2026-06-25/invoices",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finances",
+      "operation": "GET /finances/invoices/2026-06-25/invoices/{invoiceIdentifier}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finances",
+      "operation": "GET /finances/2024-06-19/balances",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finances",
+      "operation": "GET /finances/2024-06-19/summary",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finances",
+      "operation": "POST /finances/transfers/2024-06-01/payouts",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finances",
+      "operation": "GET /finances/transfers/2024-06-01/payouts",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finances",
+      "operation": "GET /finances/transfers/2024-06-01/paymentMethods",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_finances",
+      "operation": "GET /finances/transfers/2024-06-01/payouts/expected",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/boxes",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/cancellation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/name",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingGroups/{packingGroupId}/boxes",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingGroups/{packingGroupId}/items",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingInformation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/packingOptions/{packingOptionId}/confirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/pallets",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/placementOptions/{placementOptionId}/confirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/boxes",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews/{contentUpdatePreviewId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/contentUpdatePreviews/{contentUpdatePreviewId}/confirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryChallanDocument",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/deliveryWindowOptions/{deliveryWindowOptionId}/confirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/name",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/pallets",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentCancellation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/selfShipAppointmentSlots/{slotId}/schedule",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/sourceAddress",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "PUT /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/trackingDetails",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/transportationOptions/confirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/items/compliance",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "PUT /inbound/fba/2024-03-20/items/compliance",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/items/labels",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "GET /inbound/fba/2024-03-20/items/prepDetails",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_inbound",
+      "operation": "POST /inbound/fba/2024-03-20/items/prepDetails",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_outbound",
+      "operation": "POST /fulfillment/outbound/2026-07-04/previews",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_outbound",
+      "operation": "POST /fulfillment/outbound/2026-07-04/offers",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_outbound",
+      "operation": "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/cancel",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_outbound",
+      "operation": "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_fulfillment_outbound",
+      "operation": "POST /fulfillment/outbound/2026-07-04/orders",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "GET /tax/invoices/2024-06-19/attributes",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "GET /tax/invoices/2024-06-19/documents/{invoicesDocumentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "POST /tax/invoices/2024-06-19/exports",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "GET /tax/invoices/2024-06-19/exports",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "GET /tax/invoices/2024-06-19/exports/{exportId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "POST /tax/invoices/2024-06-19/governmentInvoiceRequests",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "GET /tax/invoices/2024-06-19/governmentInvoiceRequests",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "GET /tax/invoices/2024-06-19/governmentInvoiceRequests/{shipmentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "GET /tax/invoices/2024-06-19/invoices",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_invoices",
+      "operation": "GET /tax/invoices/2024-06-19/invoices/{invoiceId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_listings_items",
+      "operation": "DELETE /listings/2021-08-01/items/{sellerId}/{sku}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_listings_items",
+      "operation": "GET /listings/2021-08-01/items/{sellerId}/{sku}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_listings_items",
+      "operation": "PATCH /listings/2021-08-01/items/{sellerId}/{sku}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_listings_items",
+      "operation": "PUT /listings/2021-08-01/items/{sellerId}/{sku}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_listings_items",
+      "operation": "GET /listings/2021-08-01/items/{sellerId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_listings_restrictions",
+      "operation": "GET /listings/2021-08-01/restrictions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_merchant_fulfillment",
+      "operation": "POST /mfn/v0/eligibleShippingServices",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_merchant_fulfillment",
+      "operation": "GET /mfn/v0/shipments/{shipmentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_merchant_fulfillment",
+      "operation": "DELETE /mfn/v0/shipments/{shipmentId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_merchant_fulfillment",
+      "operation": "POST /mfn/v0/shipments",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_merchant_fulfillment",
+      "operation": "POST /mfn/v0/additionalSellerInputs",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "GET /messaging/v1/orders/{amazonOrderId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/confirmCustomizationDetails",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/confirmDeliveryDetails",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/legalDisclosure",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/confirmOrderDetails",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/confirmServiceDetails",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/warranty",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "GET /messaging/v1/orders/{amazonOrderId}/attributes",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/digitalAccessKey",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/unexpectedProblem",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_messaging",
+      "operation": "POST /messaging/v1/orders/{amazonOrderId}/messages/invoice",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "GET /notifications/v1/subscriptions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "GET /notifications/v1/subscriptions/{notificationType}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "POST /notifications/v1/subscriptions/{notificationType}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "GET /notifications/v1/subscriptions/{notificationType}/{subscriptionId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "DELETE /notifications/v1/subscriptions/{notificationType}/{subscriptionId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "GET /notifications/v1/destinations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "POST /notifications/v1/destinations",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "GET /notifications/v1/destinations/{destinationId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_notifications",
+      "operation": "DELETE /notifications/v1/destinations/{destinationId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_orders",
+      "operation": "POST /orders/v0/orders/{orderId}/shipment",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_orders",
+      "operation": "GET /orders/v0/orders/{orderId}/regulatedInfo",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_orders",
+      "operation": "PATCH /orders/v0/orders/{orderId}/regulatedInfo",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_orders",
+      "operation": "POST /orders/v0/orders/{orderId}/shipmentConfirmation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_orders",
+      "operation": "GET /orders/2026-01-01/orders",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_orders",
+      "operation": "GET /orders/2026-01-01/orders/{orderId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_fees",
+      "operation": "POST /products/fees/v0/listings/{SellerSKU}/feesEstimate",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_fees",
+      "operation": "POST /products/fees/v0/feesEstimate",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_pricing",
+      "operation": "GET /products/pricing/v0/price",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_pricing",
+      "operation": "GET /products/pricing/v0/competitivePrice",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_pricing",
+      "operation": "GET /products/pricing/v0/listings/{SellerSKU}/offers",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_pricing",
+      "operation": "POST /batches/products/pricing/v0/itemOffers",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_pricing",
+      "operation": "POST /batches/products/pricing/v0/listingOffers",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_pricing",
+      "operation": "POST /batches/products/pricing/2022-05-01/offer/featuredOfferExpectedPrice",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_pricing",
+      "operation": "POST /batches/products/pricing/2022-05-01/items/competitiveSummary",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_type_definitions",
+      "operation": "GET /definitions/2020-09-01/productTypes",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_product_type_definitions",
+      "operation": "GET /definitions/2020-09-01/productTypes/{productType}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_promotions",
+      "operation": "GET /promotions/2025-12-01/promotions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_promotions",
+      "operation": "GET /promotions/2025-12-01/promotions/{promotionId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_promotions",
+      "operation": "GET /promotions/2025-12-01/promotions/{promotionId}/selections/{selectionId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_replenishment",
+      "operation": "POST /replenishment/2022-11-07/sellingPartners/metrics/search",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_replenishment",
+      "operation": "POST /replenishment/2022-11-07/offers/metrics/search",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_replenishment",
+      "operation": "POST /replenishment/2022-11-07/offers/search",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "GET /reports/2021-06-30/reports",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "POST /reports/2021-06-30/reports",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "DELETE /reports/2021-06-30/reports/{reportId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "GET /reports/2021-06-30/reports/{reportId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "GET /reports/2021-06-30/schedules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "POST /reports/2021-06-30/schedules",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "DELETE /reports/2021-06-30/schedules/{reportScheduleId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "GET /reports/2021-06-30/schedules/{reportScheduleId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_reports",
+      "operation": "GET /reports/2021-06-30/documents/{reportDocumentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_sales",
+      "operation": "GET /sales/v1/orderMetrics",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "GET /finances/transfers/wallet/2024-03-01/accounts",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "GET /finances/transfers/wallet/2024-03-01/accounts/{accountId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "GET /finances/transfers/wallet/2024-03-01/accounts/{accountId}/balance",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "GET /finances/transfers/wallet/2024-03-01/transferPreview",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "GET /finances/transfers/wallet/2024-03-01/transactions",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "POST /finances/transfers/wallet/2024-03-01/transactions",
+      "state": "blocked_security_integration",
+      "blocked_reason": "Wallet destination and amount signature canonicalization and bank-account encryption are unspecified in pinned models. Official TPP guidance describes separate RFC 9421 PSD2 signatures, not these two required wallet headers. An isolated verified wallet signing/encryption adapter is required.",
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "GET /finances/transfers/wallet/2024-03-01/transactions/{transactionId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "GET /finances/transfers/wallet/2024-03-01/transferSchedules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "POST /finances/transfers/wallet/2024-03-01/transferSchedules",
+      "state": "blocked_security_integration",
+      "blocked_reason": "Wallet destination and amount signature canonicalization and bank-account encryption are unspecified in pinned models. Official TPP guidance describes separate RFC 9421 PSD2 signatures, not these two required wallet headers. An isolated verified wallet signing/encryption adapter is required.",
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "PUT /finances/transfers/wallet/2024-03-01/transferSchedules",
+      "state": "blocked_security_integration",
+      "blocked_reason": "Wallet destination and amount signature canonicalization and bank-account encryption are unspecified in pinned models. Official TPP guidance describes separate RFC 9421 PSD2 signatures, not these two required wallet headers. An isolated verified wallet signing/encryption adapter is required.",
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "GET /finances/transfers/wallet/2024-03-01/transferSchedules/{transferScheduleId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_seller_wallet",
+      "operation": "DELETE /finances/transfers/wallet/2024-03-01/transferSchedules/{transferScheduleId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_sellers",
+      "operation": "GET /sellers/v1/account",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "GET /service/v1/serviceJobs/{serviceJobId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "PUT /service/v1/serviceJobs/{serviceJobId}/cancellations",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "PUT /service/v1/serviceJobs/{serviceJobId}/completions",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "GET /service/v1/serviceJobs",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "POST /service/v1/serviceJobs/{serviceJobId}/appointments",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "POST /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "PUT /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}/resources",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "PUT /service/v1/serviceJobs/{serviceJobId}/appointments/{appointmentId}/fulfillment",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "POST /service/v1/serviceResources/{resourceId}/capacity/range",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "POST /service/v1/serviceResources/{resourceId}/capacity/fixed",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "PUT /service/v1/serviceResources/{resourceId}/schedules",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "POST /service/v1/reservation",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "PUT /service/v1/reservation/{reservationId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "DELETE /service/v1/reservation/{reservationId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "GET /service/v1/serviceJobs/{serviceJobId}/appointmentSlots",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "GET /service/v1/appointmentSlots",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_services",
+      "operation": "POST /service/v1/documents",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipment_invoicing",
+      "operation": "GET /fba/outbound/brazil/v0/shipments/{shipmentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipment_invoicing",
+      "operation": "POST /fba/outbound/brazil/v0/shipments/{shipmentId}/invoice",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipment_invoicing",
+      "operation": "GET /fba/outbound/brazil/v0/shipments/{shipmentId}/invoice/status",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v1/shipments",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v1/shipments/{shipmentId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v1/shipments/{shipmentId}/cancel",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v1/shipments/{shipmentId}/purchaseLabels",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v1/shipments/{shipmentId}/containers/{trackingId}/label",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v1/purchaseShipment",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v1/rates",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v1/account",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v1/tracking/{trackingId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v2/shipments/rates",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v2/shipments/directPurchase",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v2/shipments",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v2/oneClickShipment",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v2/tracking",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v2/shipments/{shipmentId}/documents",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "PUT /shipping/v2/shipments/{shipmentId}/cancel",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v2/shipments/additionalInputs/schema",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v2/carrierAccountFormInputs",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "PUT /shipping/v2/carrierAccounts",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "PUT /shipping/v2/carrierAccounts/{carrierId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v2/carrierAccounts/{carrierId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "PUT /shipping/v2/carrierAccounts/{carrierId}/unlink",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v2/collectionForms",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "PUT /shipping/v2/collectionForms/history",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "PUT /shipping/v2/unmanifestedShipments",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v2/collectionForms/{collectionFormId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "GET /shipping/v2/accessPoints",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v2/ndrFeedback",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_shipping",
+      "operation": "POST /shipping/v2/claims",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_solicitations",
+      "operation": "GET /solicitations/v1/orders/{amazonOrderId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_solicitations",
+      "operation": "POST /solicitations/v1/orders/{amazonOrderId}/solicitations/productReviewAndSellerFeedback",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_supply_sources",
+      "operation": "GET /supplySources/2020-07-01/supplySources",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_supply_sources",
+      "operation": "POST /supplySources/2020-07-01/supplySources",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_supply_sources",
+      "operation": "GET /supplySources/2020-07-01/supplySources/{supplySourceId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_supply_sources",
+      "operation": "PUT /supplySources/2020-07-01/supplySources/{supplySourceId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_supply_sources",
+      "operation": "DELETE /supplySources/2020-07-01/supplySources/{supplySourceId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_supply_sources",
+      "operation": "PUT /supplySources/2020-07-01/supplySources/{supplySourceId}/status",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_support",
+      "operation": "POST /support/2025-02-01/cases",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_support",
+      "operation": "GET /support/2025-02-01/cases/{caseId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_support",
+      "operation": "GET /support/2025-02-01/cases/{caseId}/contacts",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_tracking",
+      "operation": "GET /tracking/2026-01-30/shipments/track",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_uploads",
+      "operation": "POST /uploads/2020-11-01/uploadDestinations/{resource}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "seller_api_vehicles",
+      "operation": "GET /catalog/2024-11-01/automotive/vehicles",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_profiles",
+      "operation": "GET /v2/profiles",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_profiles",
+      "operation": "PUT /v2/profiles",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_profiles",
+      "operation": "GET /v2/profiles/{profileId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_reporting",
+      "operation": "POST /reporting/reports",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_reporting",
+      "operation": "DELETE /reporting/reports/{reportId}",
+      "state": "durable_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_reporting",
+      "operation": "GET /reporting/reports/{reportId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/adGroups",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/adGroups",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/adGroups/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/adGroups/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/budgetRules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/budgetRules",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/budgetRules",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/budgetRules/{budgetRuleId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/budgetRules/{budgetRuleId}/campaigns",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/budgetRulesAssociation",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/budgetRulesAssociation/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/campaign/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaign/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaignNegativeKeywords",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/campaignNegativeKeywords",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaignNegativeKeywords/delete",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaignNegativeKeywords/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaignNegativeTargets",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/campaignNegativeTargets",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaignNegativeTargets/delete",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaignNegativeTargets/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/campaigns",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns/budget/usage",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns/budgetRecommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns/budgetRules/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns/initialBudgetRecommendation",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/campaigns/{campaignId}/budgetRules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns/{campaignId}/budgetRules",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "DELETE /sp/campaigns/{campaignId}/budgetRules/{budgetRuleId}",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/campaigns/{campaignId}/optimizationRules",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/global/targets/bid/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/global/targets/keywords/recommendations/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/keywords",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/keywords",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/keywords/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/keywords/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/negativeKeywords",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/negativeKeywords",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/negativeKeywords/delete",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/negativeKeywords/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/negativeTargets",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/negativeTargets",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/negativeTargets/brands/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/negativeTargets/brands/search",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/negativeTargets/delete",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/negativeTargets/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/productAds",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/productAds",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/productAds/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/productAds/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/rules/campaignOptimization",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/rules/campaignOptimization",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/rules/campaignOptimization/eligibility",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/rules/campaignOptimization/state",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "DELETE /sp/rules/campaignOptimization/{campaignOptimizationId}",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/rules/campaignOptimization/{campaignOptimizationId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/rules/optimization",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/rules/optimization",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/rules/optimization/search",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targetPromotionGroups",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targetPromotionGroups/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targetPromotionGroups/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targetPromotionGroups/targets",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targetPromotionGroups/targets/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targeting/recommendations/keywordGroups",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targets",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "PUT /sp/targets",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targets/bid/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/targets/categories",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targets/categories/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "GET /sp/targets/category/{categoryId}/refinements",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targets/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targets/keywords/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targets/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targets/products/count",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/targets/products/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_products",
+      "operation": "POST /sp/v1/events",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/campaigns",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "PUT /sb/v4/campaigns",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/campaigns/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/campaigns/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/adGroups",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "PUT /sb/v4/adGroups",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/adGroups/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/adGroups/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/ads/autoCollection",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/ads/manualCollection",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/ads/brandVideo",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/ads/video",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/ads/storeSpotlight",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "PUT /sb/v4/ads",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/ads/creatives/autoCollection",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/ads/creatives/manualCollection",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/ads/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/ads/delete",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/ads/creatives/brandVideo",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/ads/creatives/video",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/ads/creatives/storeSpotlight",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/ads/creatives/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "GET /sb/negativeTargets/brands/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/recommendations/optimization",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/recommendations/creative/headline",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/campaigns/budgetRecommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "GET /sb/targets/categories",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/targets/products/count",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "GET /sb/targets/categories/{categoryRefinementId}/refinements",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/campaigns/insights",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/budgetRules",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "PUT /sb/budgetRules",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "GET /sb/budgetRules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "GET /sb/budgetRules/{budgetRuleId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/campaigns/{campaignId}/budgetRules",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "GET /sb/campaigns/{campaignId}/budgetRules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "GET /sb/budgetRules/{budgetRuleId}/campaigns",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "DELETE /sb/campaigns/{campaignId}/budgetRules/{budgetRuleId}",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/campaigns/budget/usage",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/forecasts",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/rules/optimization",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "PUT /sb/rules/optimization",
+      "state": "blocked_effective_exposure_workflow",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/rules/optimization/associate",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/rules/optimization/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/rules/optimization/disassociate",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/legacyCampaigns/migrationJob",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/legacyCampaigns/migrationJob/results",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/legacyCampaigns/migrationJob/status",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/legacyCampaigns/overallMigrationResults",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_brands",
+      "operation": "POST /sb/v4/migrations/list",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/campaigns",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "PUT /sd/campaigns",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/campaigns",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/campaigns/{campaignId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "DELETE /sd/campaigns/{campaignId}",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/campaigns/extended",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/campaigns/extended/{campaignId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/adGroups",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "PUT /sd/adGroups",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/adGroups",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/adGroups/{adGroupId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "DELETE /sd/adGroups/{adGroupId}",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/adGroups/extended",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/adGroups/extended/{adGroupId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/productAds",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "PUT /sd/productAds",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/productAds",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/productAds/{adId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "DELETE /sd/productAds/{adId}",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/productAds/extended",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/productAds/extended/{adId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/brandSafety/deny",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/brandSafety/deny",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "DELETE /sd/brandSafety/deny",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /v2/reports/{reportId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /v2/reports/{reportId}/download",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/targets",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "PUT /sd/targets",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/targets",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/targets/{targetId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "DELETE /sd/targets/{targetId}",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/targets/extended",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/targets/extended/{targetId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/targets/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/campaigns/budgetRecommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/negativeTargets",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "PUT /sd/negativeTargets",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/negativeTargets",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/negativeTargets/{negativeTargetId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "DELETE /sd/negativeTargets/{negativeTargetId}",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": true,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/negativeTargets/extended",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/negativeTargets/extended/{negativeTargetId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/creatives",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "PUT /sd/creatives",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/creatives",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/creatives/preview",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/moderation/creatives",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/brandSafety/{requestId}/results",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/brandSafety/{requestId}/status",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/brandSafety/status",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/targets/bid/recommendations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/recommendations/creative/headline",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/optimizationRules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "PUT /sd/optimizationRules",
+      "state": "blocked_effective_exposure_workflow",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/optimizationRules",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/optimizationRules/{optimizationRuleId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/adGroups/{adGroupId}/optimizationRules",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/adGroups/{adGroupId}/optimizationRules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/adGroups/{adGroupId}/optimizationRules/disassociate",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/forecasts",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/budgetRules/{budgetRuleId}",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/budgetRules",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/budgetRules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "PUT /sd/budgetRules",
+      "state": "bounded_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/budgetRules/{budgetRuleId}/campaigns",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "DELETE /sd/campaigns/{campaignId}/budgetRules/{budgetRuleId}",
+      "state": "bounded_mutation_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/campaigns/{campaignId}/budgetRules",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/campaigns/{campaignId}/budgetRules",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/campaigns/budget/usage",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "GET /sd/locations",
+      "state": "read_path_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/locations",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    },
+    {
+      "group": "ads_api_sponsored_display",
+      "operation": "POST /sd/locations/delete",
+      "state": "provider_preflight_mutation_subset_wired_untested",
+      "blocked_reason": null,
+      "has_independent_readback_template": false,
+      "runtime_verified": false,
+      "tests_run": false,
+      "live_verified": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+.env
+.env.*
+*.db
+tests
+plugin
+test-results.txt
+*.zip
+.git

@@ -1,0 +1,1147 @@
+{
+  "scope": "Audit sections 01\u201304; mapping only; no implementation or tests performed",
+  "source": "docs/references/SP_API_ENDPOINT_AUDIT.md",
+  "status_definitions": {
+    "implemented": "Callable operation adapter found; bounded controls are not automatically incomplete. No live verification implied.",
+    "partial": "Callable but deliberately restricted workflow or material parameter gaps/schema uncertainty.",
+    "pending": "Audited route present, no callable adapter found. Includes legacy until explicit exclusion decision.",
+    "unverified": "No adapter found and audit does not supply route.",
+    "legacy_excluded": "Only for explicitly excluded legacy versions; none assumed here."
+  },
+  "section_counts": {
+    "01": {
+      "declared": 12,
+      "mapped": 12
+    },
+    "02": {
+      "declared": 11,
+      "mapped": 11
+    },
+    "03": {
+      "declared": 15,
+      "mapped": 15
+    },
+    "04": {
+      "declared": 12,
+      "mapped": 12
+    }
+  },
+  "counts": {
+    "pending": 26,
+    "unverified": 8,
+    "partial": 13,
+    "implemented": 3
+  },
+  "count_note": "50 audited version-specific operations; shared MCP tools count once as tools, not once per API operation.",
+  "out_of_count_gaps": [
+    {
+      "family": "Reports API",
+      "operations": [
+        "createReportSchedule",
+        "getReportSchedule",
+        "cancelReportSchedule",
+        "getReportSchedules"
+      ],
+      "reason": "Explicitly not audited; routes absent; not counted in 12."
+    },
+    {
+      "family": "Catalog Items API v0",
+      "reason": "No audited operation list; not included in 15."
+    }
+  ],
+  "operations": [
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "getOrders",
+      "version": "v0",
+      "method": "GET",
+      "path": "/orders/v0/orders",
+      "source_heading": "getOrders (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:82",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_orders"
+      ],
+      "notes": [
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "getOrder",
+      "version": "v0",
+      "method": "GET",
+      "path": "/orders/v0/orders/{orderId}",
+      "source_heading": "getOrder (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:88",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_order_v0"
+      ],
+      "notes": [
+        "Audit reconstructs orderId placeholder from parameter text; exact rendering unverified.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "getOrderAddress",
+      "version": "v0",
+      "method": null,
+      "path": null,
+      "source_heading": "getOrderAddress (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:94",
+      "status": "unverified",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_order_address"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "getOrderBuyerInfo",
+      "version": "v0",
+      "method": null,
+      "path": null,
+      "source_heading": "getOrderBuyerInfo (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:100",
+      "status": "unverified",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_order_buyer_info"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "getOrderItems",
+      "version": "v0",
+      "method": null,
+      "path": null,
+      "source_heading": "getOrderItems (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:106",
+      "status": "unverified",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_order_items"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "getOrderItemsBuyerInfo",
+      "version": "v0",
+      "method": "GET",
+      "path": "/orders/v0/orders/{orderId}/orderItems/buyerInfo",
+      "source_heading": "getOrderItemsBuyerInfo (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:112",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_order_items_buyer_info"
+      ],
+      "notes": [
+        "Audit reconstructs orderId placeholder from parameter text; exact rendering unverified.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "getOrderRegulatedInfo",
+      "version": "v0",
+      "method": "GET",
+      "path": "/orders/v0/orders/{orderId}/regulatedInfo",
+      "source_heading": "getOrderRegulatedInfo (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:118",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_order_regulated_info"
+      ],
+      "notes": [
+        "Audit reconstructs orderId placeholder from parameter text; exact rendering unverified.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "updateShipmentStatus",
+      "version": "v0",
+      "method": "POST",
+      "path": "/orders/v0/orders/{orderId}/shipment",
+      "source_heading": "updateShipmentStatus (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:124",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "update_shipment_status"
+      ],
+      "notes": [
+        "Audit reconstructs orderId placeholder from parameter text; exact rendering unverified.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "updateVerificationStatus",
+      "version": "v0",
+      "method": "PATCH",
+      "path": "/orders/v0/orders/{orderId}/regulatedInfo",
+      "source_heading": "updateVerificationStatus (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:130",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "update_verification_status"
+      ],
+      "notes": [
+        "Audit reconstructs orderId placeholder from parameter text; exact rendering unverified.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "confirmShipment",
+      "version": "v0",
+      "method": "POST",
+      "path": "/orders/v0/orders/{orderId}/shipmentConfirmation",
+      "source_heading": "confirmShipment",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:136",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "confirm_shipment"
+      ],
+      "notes": [
+        "Audit reconstructs orderId placeholder from parameter text; exact rendering unverified.",
+        "Reference labels Orders v0 deprecated; no exclusion assumed. Verify availability/migration before implementation."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "searchOrders",
+      "version": "v2026-01-01",
+      "method": "GET",
+      "path": "/orders/2026-01-01/orders",
+      "source_heading": "searchOrders (v2026-01-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:142",
+      "status": "partial",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.search_orders"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:191",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [
+        "search_orders"
+      ],
+      "notes": [
+        "Restricted datasets unavailable; source sends includedData while audit calls parameter datasets: schema reconciliation needed."
+      ]
+    },
+    {
+      "section": "01",
+      "family": "Orders API",
+      "operation": "getOrder",
+      "version": "v2026-01-01",
+      "method": null,
+      "path": null,
+      "source_heading": "getOrder (v2026-01-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:148",
+      "status": "partial",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.get_order"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:222",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [
+        "get_order_v2026_01_01"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation.",
+        "Audit current-version route absent; source route is /orders/2026-01-01/orders/{order_id}. Restricted datasets unavailable; verify current schema."
+      ]
+    },
+    {
+      "section": "02",
+      "family": "Listings Items API",
+      "operation": "getListingsItem",
+      "version": "v2021-08-01",
+      "method": "GET",
+      "path": "/listings/2021-08-01/items/{sellerId}/{sku}",
+      "source_heading": "getListingsItem (v2021-08-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:206",
+      "status": "partial",
+      "implemented_tools": [
+        "get_listing"
+      ],
+      "internal_mapping": [
+        "Gateway.get_listing"
+      ],
+      "code_refs": [
+        "seller_backend/gateway.py:214",
+        "seller_backend/app.py:211"
+      ],
+      "proposed_tools": [
+        "get_listings_item"
+      ],
+      "notes": [
+        "Fixed includedData; no issueLocale/procurement/relationships/productTypes selection."
+      ]
+    },
+    {
+      "section": "02",
+      "family": "Listings Items API",
+      "operation": "putListingsItem",
+      "version": "v2021-08-01",
+      "method": "PUT",
+      "path": "/listings/2021-08-01/items/{sellerId}/{sku}",
+      "source_heading": "putListingsItem (v2021-08-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:212",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "put_listings_item_v2021_08_01"
+      ],
+      "notes": []
+    },
+    {
+      "section": "02",
+      "family": "Listings Items API",
+      "operation": "patchListingsItem",
+      "version": "v2021-08-01",
+      "method": "PATCH",
+      "path": "/listings/2021-08-01/items/{sellerId}/{sku}",
+      "source_heading": "patchListingsItem (v2021-08-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:218",
+      "status": "partial",
+      "implemented_tools": [
+        "patch_listing"
+      ],
+      "internal_mapping": [
+        "Gateway.patch_listing"
+      ],
+      "code_refs": [
+        "seller_backend/gateway.py:219",
+        "seller_backend/app.py:300"
+      ],
+      "proposed_tools": [
+        "patch_listings_item_v2021_08_01"
+      ],
+      "notes": [
+        "Validated top-level patches; no provider mode/issueLocale controls."
+      ]
+    },
+    {
+      "section": "02",
+      "family": "Listings Items API",
+      "operation": "deleteListingsItem",
+      "version": "v2021-08-01",
+      "method": "DELETE",
+      "path": "/listings/2021-08-01/items/{sellerId}/{sku}",
+      "source_heading": "deleteListingsItem (v2021-08-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:224",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "delete_listings_item_v2021_08_01"
+      ],
+      "notes": []
+    },
+    {
+      "section": "02",
+      "family": "Listings Items API",
+      "operation": "searchListingsItems",
+      "version": "v2021-08-01",
+      "method": "GET",
+      "path": "/listings/2021-08-01/items/{sellerId}",
+      "source_heading": "searchListingsItems (v2021-08-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:230",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "search_listings_items"
+      ],
+      "notes": []
+    },
+    {
+      "section": "02",
+      "family": "Listings Items API",
+      "operation": "putListingsItem",
+      "version": "v2020-09-01",
+      "method": "PUT",
+      "path": "/listings/2020-09-01/items/{sellerId}/{sku}",
+      "source_heading": "putListingsItem (v2020-09-01, legacy)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:236",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "put_listings_item_v2020_09_01"
+      ],
+      "notes": [
+        "Reference labels version legacy; retained pending rather than silently excluded from user requested full coverage."
+      ]
+    },
+    {
+      "section": "02",
+      "family": "Listings Items API",
+      "operation": "patchListingsItem",
+      "version": "v2020-09-01",
+      "method": "PATCH",
+      "path": "/listings/2020-09-01/items/{sellerId}/{sku}",
+      "source_heading": "patchListingsItem (v2020-09-01, legacy)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:242",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "patch_listings_item_v2020_09_01"
+      ],
+      "notes": [
+        "Reference labels version legacy; retained pending rather than silently excluded from user requested full coverage."
+      ]
+    },
+    {
+      "section": "02",
+      "family": "Listings Items API",
+      "operation": "deleteListingsItem",
+      "version": "v2020-09-01",
+      "method": "DELETE",
+      "path": "/listings/2020-09-01/items/{sellerId}/{sku}",
+      "source_heading": "deleteListingsItem (v2020-09-01, legacy)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:248",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "delete_listings_item_v2020_09_01"
+      ],
+      "notes": [
+        "Reference labels version legacy; retained pending rather than silently excluded from user requested full coverage."
+      ]
+    },
+    {
+      "section": "02",
+      "family": "Listings Restrictions API",
+      "operation": "getListingsRestrictions",
+      "version": "v2021-08-01",
+      "method": "GET",
+      "path": "/listings/2021-08-01/restrictions",
+      "source_heading": "getListingsRestrictions (v2021-08-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:262",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_listings_restrictions"
+      ],
+      "notes": []
+    },
+    {
+      "section": "02",
+      "family": "Product Type Definitions API",
+      "operation": "getDefinitionsProductType",
+      "version": "v2020-09-01",
+      "method": "GET",
+      "path": "/definitions/2020-09-01/productTypes/{productType}",
+      "source_heading": "getDefinitionsProductType (v2020-09-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:274",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_definitions_product_type"
+      ],
+      "notes": []
+    },
+    {
+      "section": "02",
+      "family": "Product Type Definitions API",
+      "operation": "searchDefinitionsProductTypes",
+      "version": "v2020-09-01",
+      "method": "GET",
+      "path": "/definitions/2020-09-01/productTypes",
+      "source_heading": "searchDefinitionsProductTypes (v2020-09-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:280",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "search_definitions_product_types"
+      ],
+      "notes": []
+    },
+    {
+      "section": "03",
+      "family": "Catalog Items API",
+      "operation": "searchCatalogItems",
+      "version": "v2022-04-01",
+      "method": "GET",
+      "path": "/catalog/2022-04-01/items",
+      "source_heading": "searchCatalogItems (v2022-04-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:338",
+      "status": "partial",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.search_catalog"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:243",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [
+        "search_catalog_items_v2022_04_01"
+      ],
+      "notes": [
+        "No SKU identifiers, brand/classification filters; exposed through seller_data, not a named MCP tool."
+      ]
+    },
+    {
+      "section": "03",
+      "family": "Catalog Items API",
+      "operation": "getCatalogItem",
+      "version": "v2022-04-01",
+      "method": "GET",
+      "path": "/catalog/2022-04-01/items/{asin}",
+      "source_heading": "getCatalogItem (v2022-04-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:354",
+      "status": "implemented",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.get_catalog_item"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:265",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [],
+      "notes": []
+    },
+    {
+      "section": "03",
+      "family": "Catalog Items API",
+      "operation": "searchCatalogItems",
+      "version": "v2020-12-01",
+      "method": "GET",
+      "path": "/catalog/2020-12-01/items",
+      "source_heading": "searchCatalogItems (v2020-12-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:366",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "search_catalog_items_v2020_12_01"
+      ],
+      "notes": [
+        "Reference labels version legacy; retained pending rather than silently excluded from user requested full coverage."
+      ]
+    },
+    {
+      "section": "03",
+      "family": "Catalog Items API",
+      "operation": "getCatalogItem",
+      "version": "v2020-12-01",
+      "method": "GET",
+      "path": "/catalog/2020-12-01/items/{asin}",
+      "source_heading": "getCatalogItem (v2020-12-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:376",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_catalog_item_v2020_12_01"
+      ],
+      "notes": [
+        "Reference labels version legacy; retained pending rather than silently excluded from user requested full coverage."
+      ]
+    },
+    {
+      "section": "03",
+      "family": "Product Pricing API",
+      "operation": "getPricing",
+      "version": "v0",
+      "method": "GET",
+      "path": "/products/pricing/v0/price",
+      "source_heading": "getPricing (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:400",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_pricing"
+      ],
+      "notes": []
+    },
+    {
+      "section": "03",
+      "family": "Product Pricing API",
+      "operation": "getCompetitivePricing",
+      "version": "v0",
+      "method": "GET",
+      "path": "/products/pricing/v0/competitivePrice",
+      "source_heading": "getCompetitivePricing (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:414",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_competitive_pricing"
+      ],
+      "notes": []
+    },
+    {
+      "section": "03",
+      "family": "Product Pricing API",
+      "operation": "getListingOffers",
+      "version": "v0",
+      "method": "GET",
+      "path": "/products/pricing/v0/listings/{SellerSKU}/offers",
+      "source_heading": "getListingOffers (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:424",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_listing_offers"
+      ],
+      "notes": []
+    },
+    {
+      "section": "03",
+      "family": "Product Pricing API",
+      "operation": "getItemOffers",
+      "version": "v0",
+      "method": "GET",
+      "path": "/products/pricing/v0/items/{Asin}/offers",
+      "source_heading": "getItemOffers (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:435",
+      "status": "implemented",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.get_item_offers"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:272",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [],
+      "notes": []
+    },
+    {
+      "section": "03",
+      "family": "Product Pricing API",
+      "operation": "getItemOffersBatch",
+      "version": "v0",
+      "method": null,
+      "path": null,
+      "source_heading": "getItemOffersBatch (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:445",
+      "status": "unverified",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_item_offers_batch"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation."
+      ]
+    },
+    {
+      "section": "03",
+      "family": "Product Pricing API",
+      "operation": "getListingOffersBatch",
+      "version": "v0",
+      "method": null,
+      "path": null,
+      "source_heading": "getListingOffersBatch (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:458",
+      "status": "unverified",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_listing_offers_batch"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation."
+      ]
+    },
+    {
+      "section": "03",
+      "family": "Product Pricing API",
+      "operation": "getCompetitiveSummary",
+      "version": "v2022-05-01",
+      "method": null,
+      "path": null,
+      "source_heading": "getCompetitiveSummary (v2022-05-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:469",
+      "status": "unverified",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_competitive_summary"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation."
+      ]
+    },
+    {
+      "section": "03",
+      "family": "Product Pricing API",
+      "operation": "getFeaturedOfferExpectedPriceBatch",
+      "version": "v2022-05-01",
+      "method": null,
+      "path": null,
+      "source_heading": "getFeaturedOfferExpectedPriceBatch (v2022-05-01)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:482",
+      "status": "unverified",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_featured_offer_expected_price_batch"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation."
+      ]
+    },
+    {
+      "section": "03",
+      "family": "Product Fees API",
+      "operation": "getMyFeesEstimateForASIN",
+      "version": "v0",
+      "method": "POST",
+      "path": "/products/fees/v0/items/{Asin}/feesEstimate",
+      "source_heading": "getMyFeesEstimateForASIN (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:508",
+      "status": "implemented",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.estimate_fees"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:283",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [],
+      "notes": []
+    },
+    {
+      "section": "03",
+      "family": "Product Fees API",
+      "operation": "getMyFeesEstimateForSKU",
+      "version": "v0",
+      "method": "POST",
+      "path": "/products/fees/v0/listings/{SellerSKU}/feesEstimate",
+      "source_heading": "getMyFeesEstimateForSKU (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:522",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_my_fees_estimate_for_sku"
+      ],
+      "notes": []
+    },
+    {
+      "section": "03",
+      "family": "Product Fees API",
+      "operation": "getMyFeesEstimates",
+      "version": "v0",
+      "method": "POST",
+      "path": "/products/fees/v0/feesEstimate",
+      "source_heading": "getMyFeesEstimates (v0)",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:535",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_my_fees_estimates"
+      ],
+      "notes": []
+    },
+    {
+      "section": "04",
+      "family": "Feeds API",
+      "operation": "createFeedDocument",
+      "version": "v2021-06-30",
+      "method": "POST",
+      "path": "/feeds/2021-06-30/documents",
+      "source_heading": "createFeedDocument",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:605",
+      "status": "partial",
+      "implemented_tools": [
+        "bulk_update_listings"
+      ],
+      "internal_mapping": [
+        "BulkFeeds.create_document"
+      ],
+      "code_refs": [
+        "seller_backend/bulk_ops.py:420",
+        "seller_backend/feed_workflow.py:105",
+        "seller_backend/app.py:400"
+      ],
+      "proposed_tools": [
+        "create_feed_document"
+      ],
+      "notes": [
+        "Internal JSON_LISTINGS_FEED PATCH workflow only; not a standalone general-purpose endpoint tool."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Feeds API",
+      "operation": "createFeed",
+      "version": "v2021-06-30",
+      "method": "POST",
+      "path": "/feeds/2021-06-30/feeds",
+      "source_heading": "createFeed",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:611",
+      "status": "partial",
+      "implemented_tools": [
+        "bulk_update_listings"
+      ],
+      "internal_mapping": [
+        "BulkFeeds.submit"
+      ],
+      "code_refs": [
+        "seller_backend/bulk_ops.py:440",
+        "seller_backend/feed_workflow.py:105",
+        "seller_backend/app.py:400"
+      ],
+      "proposed_tools": [
+        "create_feed"
+      ],
+      "notes": [
+        "Internal JSON_LISTINGS_FEED PATCH workflow only; not a standalone general-purpose endpoint tool."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Feeds API",
+      "operation": "getFeed",
+      "version": "v2021-06-30",
+      "method": "GET",
+      "path": "/feeds/2021-06-30/feeds/{feedId}",
+      "source_heading": "getFeed",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:617",
+      "status": "partial",
+      "implemented_tools": [
+        "bulk_update_listings"
+      ],
+      "internal_mapping": [
+        "BulkFeeds.get_status"
+      ],
+      "code_refs": [
+        "seller_backend/bulk_ops.py:459",
+        "seller_backend/feed_workflow.py:105",
+        "seller_backend/app.py:400"
+      ],
+      "proposed_tools": [
+        "get_feed"
+      ],
+      "notes": [
+        "Audit placeholder names inferred from URL pattern, not officially verified in fetched text.",
+        "Internal JSON_LISTINGS_FEED PATCH workflow only; not a standalone general-purpose endpoint tool."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Feeds API",
+      "operation": "cancelFeed",
+      "version": "v2021-06-30",
+      "method": "DELETE",
+      "path": "/feeds/2021-06-30/feeds/{feedId}",
+      "source_heading": "cancelFeed",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:623",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "cancel_feed"
+      ],
+      "notes": [
+        "Audit placeholder names inferred from URL pattern, not officially verified in fetched text."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Feeds API",
+      "operation": "getFeeds",
+      "version": "v2021-06-30",
+      "method": "GET",
+      "path": "/feeds/2021-06-30/feeds",
+      "source_heading": "getFeeds",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:629",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "get_feeds"
+      ],
+      "notes": []
+    },
+    {
+      "section": "04",
+      "family": "Feeds API",
+      "operation": "getFeedDocument",
+      "version": "v2021-06-30",
+      "method": "GET",
+      "path": "/feeds/2021-06-30/documents/{feedDocumentId}",
+      "source_heading": "getFeedDocument",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:635",
+      "status": "partial",
+      "implemented_tools": [
+        "bulk_update_listings"
+      ],
+      "internal_mapping": [
+        "BulkFeeds.get_result"
+      ],
+      "code_refs": [
+        "seller_backend/bulk_ops.py:473",
+        "seller_backend/feed_workflow.py:105",
+        "seller_backend/app.py:400"
+      ],
+      "proposed_tools": [
+        "get_feed_document"
+      ],
+      "notes": [
+        "Internal JSON_LISTINGS_FEED PATCH workflow only; not a standalone general-purpose endpoint tool."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Reports API",
+      "operation": "createReport",
+      "version": "v2021-06-30",
+      "method": "POST",
+      "path": "/reports/2021-06-30/reports",
+      "source_heading": "createReport",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:651",
+      "status": "partial",
+      "implemented_tools": [
+        "request_report"
+      ],
+      "internal_mapping": [
+        "Gateway.create_report"
+      ],
+      "code_refs": [
+        "seller_backend/gateway.py:225",
+        "seller_backend/app.py:321"
+      ],
+      "proposed_tools": [
+        "create_report"
+      ],
+      "notes": [
+        "Audit prints method/path but explicitly calls them unverified; existing source independently uses this route.",
+        "Only reportType and marketplaceIds; no date range or reportOptions."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Reports API",
+      "operation": "getReport",
+      "version": "v2021-06-30",
+      "method": "GET",
+      "path": "/reports/2021-06-30/reports/{reportId}",
+      "source_heading": "getReport",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:657",
+      "status": "partial",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.get_report"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:332",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [
+        "get_report"
+      ],
+      "notes": [
+        "Audit placeholder names inferred from URL pattern, not officially verified in fetched text.",
+        "Report types restricted to explicit allowlist."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Reports API",
+      "operation": "cancelReport",
+      "version": "v2021-06-30",
+      "method": "DELETE",
+      "path": "/reports/2021-06-30/reports/{reportId}",
+      "source_heading": "cancelReport",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:663",
+      "status": "pending",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "cancel_report"
+      ],
+      "notes": [
+        "Audit placeholder names inferred from URL pattern, not officially verified in fetched text."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Reports API",
+      "operation": "getReports",
+      "version": "v2021-06-30",
+      "method": "GET",
+      "path": "/reports/2021-06-30/reports",
+      "source_heading": "getReports",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:669",
+      "status": "partial",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.list_reports"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:297",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [
+        "get_reports"
+      ],
+      "notes": [
+        "Report types restricted to explicit allowlist."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Reports API",
+      "operation": "getReportDocument",
+      "version": "v2021-06-30",
+      "method": "GET",
+      "path": "/reports/2021-06-30/documents/{reportDocumentId}",
+      "source_heading": "getReportDocument",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:675",
+      "status": "partial",
+      "implemented_tools": [
+        "seller_data"
+      ],
+      "internal_mapping": [
+        "SellerOperations.get_report_document"
+      ],
+      "code_refs": [
+        "seller_backend/seller_ops.py:370",
+        "seller_backend/app.py:330"
+      ],
+      "proposed_tools": [
+        "get_report_document"
+      ],
+      "notes": [
+        "Requires report_id and readiness/ownership check; metadata only, signed URL deliberately hidden. download_report also invokes this operation."
+      ]
+    },
+    {
+      "section": "04",
+      "family": "Uploads API",
+      "operation": "createUploadDestinationForResource",
+      "version": "v2020-11-01",
+      "method": null,
+      "path": null,
+      "source_heading": "createUploadDestinationForResource",
+      "source_ref": "docs/references/SP_API_ENDPOINT_AUDIT.md:683",
+      "status": "unverified",
+      "implemented_tools": [],
+      "internal_mapping": [],
+      "code_refs": [],
+      "proposed_tools": [
+        "create_upload_destination_for_resource"
+      ],
+      "notes": [
+        "Audit does not supply method/path; null preserved, official schema verification required before implementation."
+      ]
+    }
+  ]
+}

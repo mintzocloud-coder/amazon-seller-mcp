@@ -1,0 +1,2413 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "definitions": {
+    "AggregationFilter": {
+      "description": "A filter you can use to select the aggregation time period at which to send notifications (for example, limit to one notification every five minutes for high frequency notifications).",
+      "properties": {
+        "aggregationSettings": {
+          "$ref": "#/definitions/AggregationSettings"
+        }
+      },
+      "type": "object"
+    },
+    "AggregationSettings": {
+      "description": "A container that holds all of the necessary properties to configure the aggregation of notifications.",
+      "properties": {
+        "aggregationTimePeriod": {
+          "$ref": "#/definitions/AggregationTimePeriod",
+          "description": "The supported time period to use to perform marketplace-ASIN level aggregation."
+        }
+      },
+      "required": [
+        "aggregationTimePeriod"
+      ],
+      "type": "object"
+    },
+    "AggregationTimePeriod": {
+      "description": "The supported aggregation time periods. For example, if FiveMinutes is the value chosen, and 50 price updates occur for an ASIN within 5 minutes, Amazon will send only two notifications; one for the first event, and then a subsequent notification 5 minutes later with the final end state of the data. The 48 interim events will be dropped.",
+      "enum": [
+        "FiveMinutes",
+        "TenMinutes"
+      ],
+      "type": "string",
+      "x-docgen-enum-table-extension": [
+        {
+          "description": "An aggregated notification will be sent every five minutes.",
+          "value": "FiveMinutes"
+        },
+        {
+          "description": "An aggregated notification will be sent every ten minutes.",
+          "value": "TenMinutes"
+        }
+      ]
+    },
+    "CreateDestinationRequest": {
+      "description": "The request schema for the `createDestination` operation.",
+      "properties": {
+        "name": {
+          "description": "A developer-defined name to help identify this destination.",
+          "type": "string"
+        },
+        "resourceSpecification": {
+          "$ref": "#/definitions/DestinationResourceSpecification",
+          "description": "The information required to create a destination resource. Applications should use one resource type (sqs or eventBridge) per destination."
+        }
+      },
+      "required": [
+        "name",
+        "resourceSpecification"
+      ],
+      "type": "object"
+    },
+    "CreateDestinationResponse": {
+      "description": "The response schema for the createDestination operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "One or more unexpected errors occurred during the `createDestination` operation."
+        },
+        "payload": {
+          "$ref": "#/definitions/Destination",
+          "description": "The payload for the `createDestination` operation."
+        }
+      },
+      "type": "object"
+    },
+    "CreateSubscriptionRequest": {
+      "description": "The request schema for the `createSubscription` operation.",
+      "properties": {
+        "destinationId": {
+          "description": "The identifier for the destination where notifications will be delivered.",
+          "type": "string"
+        },
+        "payloadVersion": {
+          "description": "The version of the payload object to be used in the notification.",
+          "type": "string"
+        },
+        "processingDirective": {
+          "$ref": "#/definitions/ProcessingDirective"
+        }
+      },
+      "required": [
+        "destinationId",
+        "payloadVersion"
+      ],
+      "type": "object"
+    },
+    "CreateSubscriptionResponse": {
+      "description": "The response schema for the `createSubscription` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "One or more unexpected errors occurred during the `createSubscription` operation."
+        },
+        "payload": {
+          "$ref": "#/definitions/Subscription",
+          "description": "The payload for the `createSubscription` operation."
+        }
+      },
+      "type": "object"
+    },
+    "DeleteDestinationResponse": {
+      "description": "The response schema for the `deleteDestination` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "One or more unexpected errors occurred during the `deleteDestination` operation."
+        }
+      },
+      "type": "object"
+    },
+    "DeleteSubscriptionByIdResponse": {
+      "description": "The response schema for the `deleteSubscriptionById` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "An unexpected condition occurred during the `deleteSubscriptionById` operation."
+        }
+      },
+      "type": "object"
+    },
+    "Destination": {
+      "description": "Information about the destination you create when you call the `createDestination` operation.",
+      "properties": {
+        "destinationId": {
+          "description": "The destination identifier generated when you created the destination.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The developer-defined name for this destination.",
+          "maxLength": 256,
+          "type": "string"
+        },
+        "resource": {
+          "$ref": "#/definitions/DestinationResource",
+          "description": "The resource that will receive notifications associated with this destination."
+        }
+      },
+      "required": [
+        "destinationId",
+        "name",
+        "resource"
+      ],
+      "type": "object"
+    },
+    "DestinationList": {
+      "description": "A list of destinations.",
+      "items": {
+        "$ref": "#/definitions/Destination"
+      },
+      "type": "array"
+    },
+    "DestinationResource": {
+      "description": "The destination resource types.",
+      "properties": {
+        "eventBridge": {
+          "$ref": "#/definitions/EventBridgeResource",
+          "description": "An Amazon EventBridge destination."
+        },
+        "sqs": {
+          "$ref": "#/definitions/SqsResource",
+          "description": "An Amazon Simple Queue Service (SQS) queue destination."
+        }
+      },
+      "type": "object"
+    },
+    "DestinationResourceSpecification": {
+      "description": "The information required to create a destination resource. Applications should use one resource type (sqs or eventBridge) per destination.",
+      "properties": {
+        "eventBridge": {
+          "$ref": "#/definitions/EventBridgeResourceSpecification",
+          "description": "The information required to create an Amazon EventBridge destination."
+        },
+        "sqs": {
+          "$ref": "#/definitions/SqsResource",
+          "description": "The information required to create an Amazon Simple Queue Service (SQS) queue destination."
+        }
+      },
+      "type": "object"
+    },
+    "Error": {
+      "description": "An error response returned when the request is unsuccessful.",
+      "properties": {
+        "code": {
+          "description": "An error code that identifies the type of error that occurred.",
+          "type": "string"
+        },
+        "details": {
+          "description": "Additional details that can help the caller understand or fix the issue.",
+          "type": "string"
+        },
+        "message": {
+          "description": "A message that describes the error condition.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "ErrorList": {
+      "description": "A list of error responses returned when a request is unsuccessful.",
+      "items": {
+        "$ref": "#/definitions/Error"
+      },
+      "type": "array"
+    },
+    "EventBridgeResource": {
+      "description": "The Amazon EventBridge destination.",
+      "properties": {
+        "accountId": {
+          "description": "The identifier for the AWS account that is responsible for charges related to receiving notifications.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the partner event source associated with the destination.",
+          "maxLength": 256,
+          "type": "string"
+        },
+        "region": {
+          "description": "The AWS region in which you receive the notifications. For AWS regions that Amazon EventBridge supports, refer to [Amazon EventBridge endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/ev.html).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "accountId",
+        "name",
+        "region"
+      ],
+      "type": "object"
+    },
+    "EventBridgeResourceSpecification": {
+      "description": "The information required to create an Amazon EventBridge destination.",
+      "properties": {
+        "accountId": {
+          "description": "The identifier for the AWS account that is responsible for charges related to receiving notifications.",
+          "type": "string"
+        },
+        "region": {
+          "description": "The AWS region in which you will be receiving the notifications.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "accountId",
+        "region"
+      ],
+      "type": "object"
+    },
+    "EventFilter": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/AggregationFilter"
+        },
+        {
+          "$ref": "#/definitions/MarketplaceFilter"
+        },
+        {
+          "$ref": "#/definitions/OrderChangeTypeFilter"
+        },
+        {
+          "$ref": "#/definitions/TrackingFilter"
+        },
+        {
+          "properties": {
+            "eventFilterType": {
+              "description": "An `eventFilterType` value that the `notificationType` supports. The subscription service uses the `eventFilterType` to determine the type of event filter. To determine if a specific `notificationType` supports an `eventFilterType`, refer to [Notification Type Values]( https://developer-docs.amazon.com/sp-api/docs/notification-type-values).",
+              "enum": [
+                "ANY_OFFER_CHANGED",
+                "ORDER_CHANGE",
+                "SHIPMENT_TRACKING_MILESTONE_CHANGED"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "eventFilterType"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A `notificationType` filter. This object contains all of the available filters and properties that you can use to define a `notificationType` specific filter."
+    },
+    "GetDestinationResponse": {
+      "description": "The response schema for the `getDestination` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "One or more unexpected errors occurred during the `getDestination` operation."
+        },
+        "payload": {
+          "$ref": "#/definitions/Destination",
+          "description": "The payload for the `getDestination` operation."
+        }
+      },
+      "type": "object"
+    },
+    "GetDestinationsResponse": {
+      "description": "The response schema for the `getDestinations` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "One or more unexpected errors occurred during the `getDestinations` operation."
+        },
+        "payload": {
+          "$ref": "#/definitions/DestinationList",
+          "description": "The payload for the `getDestinations` operation."
+        }
+      },
+      "type": "object"
+    },
+    "GetSubscriptionByIdResponse": {
+      "description": "The response schema for the `getSubscriptionById` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "An unexpected condition occurred during the `getSubscriptionById` operation."
+        },
+        "payload": {
+          "$ref": "#/definitions/Subscription",
+          "description": "The payload for the `getSubscriptionById` operation."
+        }
+      },
+      "type": "object"
+    },
+    "GetSubscriptionResponse": {
+      "description": "The response schema for the `getSubscription` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "One or more unexpected errors occurred during the `getSubscription` operation."
+        },
+        "payload": {
+          "$ref": "#/definitions/Subscription",
+          "description": "The payload for the `getSubscription` operation."
+        }
+      },
+      "type": "object"
+    },
+    "GetSubscriptionsPayload": {
+      "description": "The payload for the `getSubscriptions` operation.",
+      "properties": {
+        "nextToken": {
+          "description": "A token that you can use to retrieve the next page of results. When this field is not empty, pass its value in the `nextToken` query parameter of the next request.",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "subscriptions": {
+          "$ref": "#/definitions/Subscriptions",
+          "description": "A list of subscriptions."
+        }
+      },
+      "type": "object"
+    },
+    "GetSubscriptionsResponse": {
+      "description": "The response schema for the `getSubscriptions` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "One or more unexpected errors occurred during the `getSubscriptions` operation."
+        },
+        "payload": {
+          "$ref": "#/definitions/GetSubscriptionsPayload",
+          "description": "The payload for the `getSubscriptions` operation."
+        }
+      },
+      "type": "object"
+    },
+    "MarketplaceFilter": {
+      "description": "An event filter you can use to customize your subscription to send notifications for specific `marketplaceId`s.",
+      "properties": {
+        "marketplaceIds": {
+          "$ref": "#/definitions/MarketplaceIds"
+        }
+      },
+      "type": "object"
+    },
+    "MarketplaceIds": {
+      "description": "A list of marketplace identifiers you can subscribe to (for example, `ATVPDKIKX0DER`). To receive notifications in every marketplace, do not provide this list.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "OrderChangeTypeEnum": {
+      "description": "The supported order change type of ORDER_CHANGE notification.",
+      "enum": [
+        "BuyerRequestedChange",
+        "DeliveryTipChange",
+        "OrderStatusChange"
+      ],
+      "type": "string"
+    },
+    "OrderChangeTypeFilter": {
+      "description": "An event filter you can use to customize your subscription to send notifications for a specific `orderChangeType`.",
+      "properties": {
+        "orderChangeTypes": {
+          "$ref": "#/definitions/OrderChangeTypes"
+        }
+      },
+      "type": "object"
+    },
+    "OrderChangeTypes": {
+      "description": "A list of order change types you can subscribe to (for example, `BuyerRequestedChange`). To receive notifications of all change types, do not provide this list.",
+      "items": {
+        "$ref": "#/definitions/OrderChangeTypeEnum"
+      },
+      "type": "array"
+    },
+    "ProcessingDirective": {
+      "description": "Additional information passed to the subscription to control the processing of notifications. For example, you can use an `eventFilter` to customize your subscription to send notifications for only the `marketplaceId`s that you specify, or select the aggregation time period at which to send notifications (for example, you can set a limit of one notification every five minutes for high frequency notifications). You can also use `filterExpression` to filter events based on notification payload. The specific features available can vary by the `notificationType`.",
+      "properties": {
+        "eventFilter": {
+          "$ref": "#/definitions/EventFilter",
+          "description": "A `notificationType` filter. Note: eventFilter and filterExpression are mutually exclusive, meaning if eventFilter is provided, filterExpression field cannot be used."
+        },
+        "filterExpression": {
+          "description": "An expression for filtering events before delivery to destination based on the notification payload (example: FulfillmentOrderStatusNotification.FulfillmentOrderStatus == `SHIPPED` ). The `filterExpression` is a string that follows the CEL expression syntax (https://github.com/google/cel-spec) excluding arithmetic operators (+, -, *, /, %) and list/map indexing ([]). Refer to Notification Type Values to determine if filter Expression is supported for a Notification Type. Refer to CEL Operators (https://developer-docs.amazon.com/sp-api/docs/filter-notification-subscriptions) to see if a CEL operator is supported. \n Note: eventFilter and filterExpression are mutually exclusive. You can use filterExpression to replace existing eventFilter configurations.",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SendTestNotificationRequest": {
+      "description": "The request schema for the `sendTestNotification` operation.",
+      "properties": {
+        "destinationId": {
+          "description": "The identifier for the destination where notifications will be delivered.",
+          "type": "string"
+        },
+        "testNotification": {
+          "$ref": "#/definitions/TestNotification"
+        }
+      },
+      "type": "object"
+    },
+    "SendTestNotificationResponse": {
+      "description": "The response schema for the `sendTestNotification` operation.",
+      "properties": {
+        "errors": {
+          "$ref": "#/definitions/ErrorList",
+          "description": "One or more unexpected errors occurred during the `sendTestNotification` operation."
+        },
+        "payload": {
+          "description": "The payload for the `sendTestNotification` operation."
+        }
+      },
+      "type": "object"
+    },
+    "SqsResource": {
+      "description": "The information required to create an Amazon Simple Queue Service (Amazon SQS) queue destination.",
+      "properties": {
+        "arn": {
+          "description": "The Amazon Resource Name (ARN) associated with the SQS queue.",
+          "maxLength": 1000,
+          "pattern": "^arn:aws:sqs:\\S+:\\S+:\\S+",
+          "type": "string"
+        }
+      },
+      "required": [
+        "arn"
+      ],
+      "type": "object"
+    },
+    "Subscription": {
+      "description": "Information about the subscription.",
+      "properties": {
+        "destinationId": {
+          "description": "The identifier for the destination where notifications will be delivered.",
+          "type": "string"
+        },
+        "payloadVersion": {
+          "description": "The version of the payload object to be used in the notification.",
+          "type": "string"
+        },
+        "processingDirective": {
+          "$ref": "#/definitions/ProcessingDirective"
+        },
+        "subscriptionId": {
+          "description": "The subscription identifier generated when the subscription is created.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "destinationId",
+        "payloadVersion",
+        "subscriptionId"
+      ],
+      "type": "object"
+    },
+    "Subscriptions": {
+      "description": "A list of subscriptions.",
+      "items": {
+        "$ref": "#/definitions/Subscription"
+      },
+      "type": "array"
+    },
+    "TestNotification": {
+      "description": "The describer for the test notification that will be delivered.",
+      "properties": {
+        "payloadVersion": {
+          "description": "The version of the payload object to be used in the notification.",
+          "type": "string"
+        },
+        "testScenario": {
+          "description": "The scenario of the specified notification to be used in the notification payload. If testScenario is empty, a 400 response will be returned back to the developer. The scenarios supported for each notification type can be found in the Selling Partner API Developer Guide.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payloadVersion"
+      ],
+      "type": "object"
+    },
+    "TrackingFilter": {
+      "description": "An event filter you can use to customize your subscription to receive shipment tracking milestone notifications for a specific tracking identifier.",
+      "properties": {
+        "trackingIdentifier": {
+          "$ref": "#/definitions/TrackingIdentifier"
+        }
+      },
+      "type": "object"
+    },
+    "TrackingIdentifier": {
+      "description": "Specifies the tracking identifier used to filter your subscription notifications. Provide exactly one identifier field. Providing multiple identifier fields in a single request is not supported.",
+      "properties": {
+        "acsin": {
+          "description": "Air Cargo Shipment Identification Number.",
+          "type": "string"
+        },
+        "aftn": {
+          "description": "Amazon Fulfillment Tracking Number.",
+          "type": "string"
+        },
+        "carrierTracking": {
+          "description": "Carrier-provided tracking identifier.",
+          "properties": {
+            "carrierCode": {
+              "description": "Carrier code",
+              "type": "string"
+            },
+            "trackingNumber": {
+              "description": "Carrier tracking number",
+              "type": "string"
+            }
+          },
+          "required": [
+            "trackingNumber"
+          ],
+          "type": "object"
+        },
+        "containerNumber": {
+          "description": "Container number provided by the Logistics Service Provider.",
+          "type": "string"
+        },
+        "houseBillOfLadingNumber": {
+          "description": "House Bill of Lading number.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Amazon unique tracking identifier.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "sellingpartnerapi-na.amazon.com",
+  "info": {
+    "contact": {
+      "name": "Selling Partner API Developer Support",
+      "url": "https://sellercentral.amazon.com/gp/mws/contactus.html"
+    },
+    "description": "The Selling Partner API for Notifications lets you subscribe to notifications that are relevant to a selling partner's business. Using this API you can create a destination to receive notifications, subscribe to notifications, delete notification subscriptions, and more.\n\nFor more information, refer to the [Notifications Use Case Guide](https://developer-docs.amazon.com/sp-api/docs/notifications-api-v1-use-case-guide).",
+    "license": {
+      "name": "Apache License 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "title": "Selling Partner API for Notifications",
+    "version": "v1"
+  },
+  "paths": {
+    "/notifications/v1/destinations": {
+      "get": {
+        "description": "Returns information about all destinations. The `getDestinations` operation is grantless. For more information, refer to [Grantless Operations](https://developer-docs.amazon.com/sp-api/docs/grantless-operations) in the Selling Partner API Developer Guide.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "getDestinations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Response": {
+                "payload": [
+                  {
+                    "destinationId": "9e7a83ee-7730-11e9-8f9e-2a86e4085a59",
+                    "name": "SQSDestination",
+                    "resource": {
+                      "sqs": {
+                        "arn": "arn:aws:sqs:us-east-2:444455556666:queue1"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {}
+                  },
+                  "response": {
+                    "payload": [
+                      {
+                        "destinationId": "TEST_CASE_200",
+                        "name": "SQSDestination",
+                        "resource": {
+                          "sqs": {
+                            "arn": "arn:aws:sqs:us-east-2:444455556666:queue1"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          },
+          "409": {
+            "description": "The resource specified conflicts with the current state.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationsResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ],
+        "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+      },
+      "post": {
+        "description": "Creates a destination resource to receive notifications. The `createDestination` operation is grantless. For more information, refer to [Grantless Operations](https://developer-docs.amazon.com/sp-api/docs/grantless-operations) in the Selling Partner API Developer Guide.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "createDestination",
+        "parameters": [
+          {
+            "description": "The request schema for the `createDestination` operation.",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Response": {
+                "payload": {
+                  "destinationId": "9e7a83ee-7730-11e9-8f9e-2a86e4085a59",
+                  "name": "SQSDestination",
+                  "resource": {
+                    "sqs": {
+                      "arn": "arn:aws:sqs:us-east-2:444455556666:queue1"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {}
+                  },
+                  "response": {
+                    "payload": {
+                      "destinationId": "TEST_CASE_200_DESTINATION_ID",
+                      "name": "SQSDestination",
+                      "resource": {
+                        "sqs": {
+                          "arn": "arn:aws:sqs:us-east-2:444455556666:queue1"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          },
+          "409": {
+            "description": "The resource specified conflicts with the current state.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDestinationResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ],
+        "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+      }
+    },
+    "/notifications/v1/destinations/{destinationId}": {
+      "delete": {
+        "description": "Deletes the destination that you specify. The `deleteDestination` operation is grantless. For more information, refer to [Grantless Operations](https://developer-docs.amazon.com/sp-api/docs/grantless-operations) in the Selling Partner API Developer Guide.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "deleteDestination",
+        "parameters": [
+          {
+            "description": "The identifier for the destination that you want to delete.",
+            "in": "path",
+            "name": "destinationId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Response": {}
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {}
+                  },
+                  "response": {}
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          },
+          "409": {
+            "description": "The resource specified conflicts with the current state.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteDestinationResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ],
+        "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+      },
+      "get": {
+        "description": "Returns information about the destination that you specify. The `getDestination` operation is grantless. For more information, refer to [Grantless Operations](https://developer-docs.amazon.com/sp-api/docs/grantless-operations) in the Selling Partner API Developer Guide.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "getDestination",
+        "parameters": [
+          {
+            "description": "The identifier generated when you created the destination.",
+            "in": "path",
+            "name": "destinationId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Response": {
+                "payload": {
+                  "destinationId": "9e7a83ee-7730-11e9-8f9e-2a86e4085a59",
+                  "name": "SQSDestination",
+                  "resource": {
+                    "sqs": {
+                      "arn": "arn:aws:sqs:us-east-2:444455556666:queue1"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {}
+                  },
+                  "response": {
+                    "payload": {
+                      "destinationId": "TEST_CASE_200_DESTINATION",
+                      "name": "SQSDestination",
+                      "resource": {
+                        "sqs": {
+                          "arn": "arn:aws:sqs:us-east-2:444455556666:queue1"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          },
+          "409": {
+            "description": "The resource specified conflicts with the current state.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetDestinationResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ],
+        "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+      }
+    },
+    "/notifications/v1/subscriptions": {
+      "get": {
+        "description": "Returns information about subscriptions of the specified notification type. You can use this API to retrieve all subscriptions when multiple subscriptions exist for a notification type (for example, when using filter expressions).\n\nThe operation returns all subscriptions for the caller's party.\n\n`payloadVersion` is an optional parameter. When you do not provide `payloadVersion`, the operation returns subscriptions across all payload versions.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "getSubscriptions",
+        "parameters": [
+          {
+            "description": "A list of notification types to retrieve subscriptions for. Currently limited to a single notification type per request.\n\n For more information about notification types, refer to the [Notifications API v1 Use Case Guide](https://developer-docs.amazon.com/sp-api/docs/notifications-api-v1-use-case-guide).",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "name": "notificationTypes",
+            "required": true,
+            "type": "array"
+          },
+          {
+            "description": "The version of the payload object to be used in the notification.",
+            "in": "query",
+            "name": "payloadVersion",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "default": 30,
+            "description": "The maximum number of subscriptions to return per page. Minimum value is 30. Maximum value is 100. Default is 30.",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 30,
+            "name": "pageSize",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "A token to retrieve the next page of results. If this field is not empty in a response, pass its value in the next request to retrieve the next page.",
+            "in": "query",
+            "name": "nextToken",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {
+                      "notificationTypes": {
+                        "value": [
+                          "ANY_OFFER_CHANGED"
+                        ]
+                      }
+                    }
+                  },
+                  "response": {
+                    "payload": {
+                      "subscriptions": [
+                        {
+                          "destinationId": "3acafc7e-121b-1329-8ae8-1571be663aa2",
+                          "payloadVersion": "1.0",
+                          "subscriptionId": "7fcacc7e-727b-11e9-8848-1681be663d3e"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionsResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/notifications/v1/subscriptions/{notificationType}": {
+      "get": {
+        "description": "Returns information about subscription of the specified notification type and payload version. `payloadVersion` is an optional parameter. When you do not provide `payloadVersion`, the operation returns the latest payload version subscription's information. You can use this API to get subscription information when you do not have a subscription identifier.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "getSubscription",
+        "parameters": [
+          {
+            "description": "The type of notification.\n\n For more information about notification types, refer to the [Notifications API v1 Use Case Guide](https://developer-docs.amazon.com/sp-api/docs/notifications-api-v1-use-case-guide).",
+            "in": "path",
+            "name": "notificationType",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "The version of the payload object to be used in the notification.",
+            "in": "query",
+            "name": "payloadVersion",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Response": {
+                "payload": {
+                  "destinationId": "3acafc7e-121b-1329-8ae8-1571be663aa2",
+                  "payloadVersion": "1.0",
+                  "processingDirective": {
+                    "eventFilter": {
+                      "aggregationSettings": {
+                        "aggregationTimePeriod": "FiveMinutes"
+                      },
+                      "eventFilterType": "ANY_OFFER_CHANGED",
+                      "marketplaceIds": [
+                        "ATVPDKIKX0DER",
+                        "A2EUQ1WTGCTBG2"
+                      ]
+                    }
+                  },
+                  "subscriptionId": "7fcacc7e-727b-11e9-8848-1681be663d3e"
+                }
+              }
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {}
+                  },
+                  "response": {
+                    "payload": {
+                      "destinationId": "TEST_CASE_200_DESTINATION_ID",
+                      "payloadVersion": "1.0",
+                      "subscriptionId": "TEST_CASE_200_SUBSCRIPTION_ID"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ],
+        "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+      },
+      "post": {
+        "description": "Creates a subscription for the specified notification type to be delivered to the specified destination. Before you can subscribe, you must first create the destination by calling the `createDestination` operation. If the notification type that you specify supports multiple payload versions, you can use this operation to subscribe to a different payload version if you already have an existing subscription for a different payload version.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "createSubscription",
+        "parameters": [
+          {
+            "description": "The request schema for the `createSubscription` operation.",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionRequest"
+            }
+          },
+          {
+            "description": "The type of notification.\n\n For more information about notification types, refer to the [Notifications API v1 Use Case Guide](https://developer-docs.amazon.com/sp-api/docs/notifications-api-v1-use-case-guide).",
+            "in": "path",
+            "name": "notificationType",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Response": {
+                "payload": {
+                  "destinationId": "3acafc7e-121b-1329-8ae8-1571be663aa2",
+                  "payloadVersion": "1.0",
+                  "subscriptionId": "7fcacc7e-727b-11e9-8848-1681be663d3e"
+                }
+              }
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {}
+                  },
+                  "response": {
+                    "payload": {
+                      "destinationId": "TEST_CASE_200_DESTINATION_ID",
+                      "payloadVersion": "1.0",
+                      "subscriptionId": "TEST_CASE_200_SUBSCRIPTION_ID"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          },
+          "409": {
+            "description": "The resource specified conflicts with the current state.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateSubscriptionResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ],
+        "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+      }
+    },
+    "/notifications/v1/subscriptions/{notificationType}/testNotification": {
+      "post": {
+        "description": "Sends a mock notification of the specified type to your SQS. The `sendTestNotification` API is grantless. For more information, see \"Grantless operations\" in the Selling Partner API Developer Guide.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nFor more information, see \"Usage Plans and Rate Limits\" in the Selling Partner API documentation. This is a sandbox-only operation and must be directed to a sandbox endpoint. Refer to [Selling Partner API sandbox](https://developer-docs.amazon.com/sp-api/docs/the-selling-partner-api-sandbox) for more information.",
+        "operationId": "sendTestNotification",
+        "parameters": [
+          {
+            "description": "The request schema for the `sendTestNotification` operation.",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationRequest"
+            }
+          },
+          {
+            "description": "The type of notification.\n\n For more information about notification types, refer to the [Notifications API v1 Use Case Guide](https://developer-docs.amazon.com/sp-api/docs/notifications-api-v1-use-case-guide).",
+            "in": "path",
+            "name": "notificationType",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Response": {}
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "examples": {
+              "Response": {
+                "errors": [
+                  {
+                    "code": "InvalidInput",
+                    "details": "Invalid Input, recheck that the AppId and DestinationId are valid and DestinationId belongs to the application",
+                    "message": "InvalidInput"
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "409": {
+            "description": "The resource specified conflicts with the current state.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/SendTestNotificationResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ]
+      },
+      "x-amzn-api-sandbox": {
+        "dynamic": {}
+      },
+      "x-amzn-api-sandbox-only": true
+    },
+    "/notifications/v1/subscriptions/{notificationType}/{subscriptionId}": {
+      "delete": {
+        "description": "Deletes the subscription indicated by the subscription identifier and notification type that you specify. The subscription identifier can be for any subscription associated with your application. After you successfully call this operation, notifications will stop being sent for the associated subscription. The `deleteSubscriptionById` operation is grantless. For more information, refer to [Grantless Operations](https://developer-docs.amazon.com/sp-api/docs/grantless-operations) in the Selling Partner API Developer Guide.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "deleteSubscriptionById",
+        "parameters": [
+          {
+            "description": "The identifier for the subscription that you want to delete.",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "The type of notification.\n\n For more information about notification types, refer to the [Notifications API v1 Use Case Guide](https://developer-docs.amazon.com/sp-api/docs/notifications-api-v1-use-case-guide).",
+            "in": "path",
+            "name": "notificationType",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Operation Response": {}
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {}
+                  },
+                  "response": {}
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          },
+          "409": {
+            "description": "The resource specified conflicts with the current state.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/DeleteSubscriptionByIdResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ]
+      },
+      "get": {
+        "description": "Returns information about a subscription for the specified notification type. The `getSubscriptionById` operation is grantless. For more information, refer to [Grantless Operations](https://developer-docs.amazon.com/sp-api/docs/grantless-operations) in the Selling Partner API Developer Guide.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits in the Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
+        "operationId": "getSubscriptionById",
+        "parameters": [
+          {
+            "description": "The identifier for the subscription that you want to get.",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "The type of notification.\n\n For more information about notification types, refer to the [Notifications API v1 Use Case Guide](https://developer-docs.amazon.com/sp-api/docs/notifications-api-v1-use-case-guide).",
+            "in": "path",
+            "name": "notificationType",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "examples": {
+              "Successful Response": {
+                "payload": {
+                  "destinationId": "3acafc7e-121b-1329-8ae8-1571be663aa2",
+                  "payloadVersion": "1.0",
+                  "subscriptionId": "7fcacc7e-727b-11e9-8848-1681be663d3e"
+                }
+              }
+            },
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            },
+            "x-amzn-api-sandbox": {
+              "static": [
+                {
+                  "request": {
+                    "parameters": {}
+                  },
+                  "response": {
+                    "payload": {
+                      "destinationId": "TEST_CASE_200_DESTINATION_ID",
+                      "payloadVersion": "1.0",
+                      "subscriptionId": "TEST_CASE_200_SUBSCRIPTION_ID"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "headers": {
+              "x-amzn-RateLimit-Limit": {
+                "description": "Your rate limit (requests per second) for this operation.",
+                "type": "string"
+              },
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionResponse"
+            }
+          },
+          "409": {
+            "description": "The resource specified conflicts with the current state.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "headers": {
+              "x-amzn-RequestId": {
+                "description": "Unique request reference identifier.",
+                "type": "string"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/GetSubscriptionByIdResponse"
+            }
+          }
+        },
+        "tags": [
+          "notifications"
+        ]
+      }
+    }
+  },
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "https"
+  ],
+  "swagger": "2.0"
+}

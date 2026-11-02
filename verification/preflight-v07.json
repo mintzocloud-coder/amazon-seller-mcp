@@ -1,0 +1,108 @@
+{
+  "scope": "offline_configuration_only",
+  "target": "public",
+  "status": "BLOCKED",
+  "checks": [
+    {
+      "check": "runtime_file",
+      "status": "BLOCKED",
+      "fields": [
+        "RUNTIME_ENV_FILE"
+      ],
+      "message": "Provide a readable JSON object with string keys and values."
+    },
+    {
+      "check": "secret_placement",
+      "status": "PASS",
+      "fields": [],
+      "message": "Runtime JSON must not contain literal secret fields; use Secret Manager bindings."
+    },
+    {
+      "check": "feature_flags",
+      "status": "PASS",
+      "fields": [],
+      "message": "Feature flags require explicit lowercase true or false values."
+    },
+    {
+      "check": "deployment_fields",
+      "status": "BLOCKED",
+      "fields": [
+        "BACKEND_IMAGE",
+        "GCP_PROJECT_ID",
+        "GCP_REGION",
+        "GCP_SERVICE_ACCOUNT",
+        "GCP_SQL_INSTANCE"
+      ],
+      "message": "Required deployment shell fields must be populated."
+    },
+    {
+      "check": "service_urls",
+      "status": "BLOCKED",
+      "fields": [
+        "PUBLIC_BASE_URL"
+      ],
+      "message": "Service URLs must be stable HTTPS origins without credentials, path, query or fragment."
+    },
+    {
+      "check": "authentication",
+      "status": "BLOCKED",
+      "fields": [
+        "OIDC_CLIENT_ID"
+      ],
+      "message": "Authentication fields must match Config and the selected deployment entry point."
+    },
+    {
+      "check": "worker_alignment",
+      "status": "PASS",
+      "fields": [],
+      "message": "Worker runtime fields must match deployment shell fields."
+    },
+    {
+      "check": "token_vault",
+      "status": "PASS",
+      "fields": [],
+      "message": "Select a consistent vault mode; KMS requires a key resource and stable context."
+    },
+    {
+      "check": "secret_references",
+      "status": "BLOCKED",
+      "fields": [
+        "DATABASE_SECRET",
+        "DATABASE_SECRET_VERSION",
+        "OIDC_KEY_SECRET",
+        "OIDC_KEY_SECRET_VERSION",
+        "SP_ID_SECRET",
+        "SP_ID_SECRET_VERSION",
+        "SP_KEY_SECRET",
+        "SP_KEY_SECRET_VERSION",
+        "TOKEN_KEYS_SECRET",
+        "TOKEN_KEYS_SECRET_VERSION"
+      ],
+      "message": "Provide valid Secret Manager names and pinned positive numeric versions, including the database binding."
+    },
+    {
+      "check": "seller_onboarding",
+      "status": "PASS",
+      "fields": [],
+      "message": "Public seller onboarding requires an SP application ID."
+    },
+    {
+      "check": "database_acceptance",
+      "status": "NOT_CHECKED",
+      "fields": [],
+      "message": "Database secret contents, connectivity, migrations and PostgreSQL acceptance were not checked."
+    },
+    {
+      "check": "cloud_access",
+      "status": "NOT_CHECKED",
+      "fields": [],
+      "message": "Secret existence, IAM, Cloud SQL, image availability, task queues and KMS permissions were not checked."
+    },
+    {
+      "check": "live_acceptance",
+      "status": "NOT_CHECKED",
+      "fields": [],
+      "message": "OAuth, Amazon approval, seller consent, callback logging, MCP and worker behavior require separate live acceptance."
+    }
+  ]
+}
