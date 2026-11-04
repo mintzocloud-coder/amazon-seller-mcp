@@ -264,17 +264,6 @@ POLICIES = {('seller_api_aplus_content', 'GET /aplus/2020-11-01/contentDocuments
                                                                                     'title/descriptions and '
                                                                                     'associatedMediaId '
                                                                                     'pairing when supplied.'},
- ('seller_api_catalog_items', 'GET /catalog/v0/categories'): {'read_only': True,
-                                                              'rate': 1.0,
-                                                              'burst': 2,
-                                                              'quota_source': 'docs/references/official_models/catalog-items-api-model/catalogItemsV0.json#listCatalogCategories '
-                                                                              'usage plan',
-                                                              'authority': 'seller',
-                                                              'sensitive_response': False,
-                                                              'response_mode': 'redacted',
-                                                              'notes': 'Returns the parent categories to '
-                                                                       'which an item belongs, based on the '
-                                                                       'specified ASIN or SellerSKU.'},
  ('seller_api_catalog_items', 'GET /catalog/2022-04-01/items'): {'read_only': True,
                                                                  'rate': 2.0,
                                                                  'burst': 2,
@@ -287,6 +276,15 @@ POLICIES = {('seller_api_aplus_content', 'GET /aplus/2020-11-01/contentDocuments
                                                                           'catalog items and item-related '
                                                                           'information. You can search by '
                                                                           'identifier or by keywords.'},
+ ('seller_api_catalog_items', 'GET /catalog/2022-04-01/items/{asin}'): {'read_only': True,
+                                                                        'rate': 2.0,
+                                                                        'burst': 2,
+                                                                        'quota_source': 'docs/references/official_models/catalog-items-api-model/catalogItems_2022-04-01.json#getCatalogItem '
+                                                                                        'usage plan',
+                                                                        'authority': 'seller',
+                                                                        'sensitive_response': False,
+                                                                        'response_mode': 'redacted',
+                                                                        'notes': 'Retrieves details for an item in the Amazon catalog.'},
  ('seller_api_customer_feedback', 'GET /customerFeedback/2024-06-01/items/{asin}/reviews/topics'): {'read_only': True,
                                                                                                     'rate': 0.1,
                                                                                                     'burst': 1,
@@ -741,6 +739,70 @@ POLICIES = {('seller_api_aplus_content', 'GET /aplus/2020-11-01/contentDocuments
                                                                                    'authorization and '
                                                                                    'response minimization '
                                                                                    'are required.'},
+ ('seller_api_orders', 'GET /orders/v0/orders/{orderId}/address'): {'read_only': True,
+                                                                    'rate': 0.5,
+                                                                    'burst': 30,
+                                                                    'quota_source': 'docs/references/official_models/orders-api-model/ordersV0.json#getOrderAddress '
+                                                                                    'usage plan',
+                                                                    'authority': 'seller',
+                                                                    'sensitive_response': True,
+                                                                    'response_mode': 'redacted',
+                                                                    'notes': '329 group B: buyer shipping address. '
+                                                                             'Restricted-data token required per call, '
+                                                                             'no plain-token fallback; response goes only '
+                                                                             'to the authorized company session and is '
+                                                                             'never persisted. Orders v0 retires 27 Mar '
+                                                                             '2027 and no verified 2026 equivalent exists; '
+                                                                             'live use needs the app PII access the app '
+                                                                             'does not yet have, so live calls fail closed '
+                                                                             'until Amazon grants it.'},
+ ('seller_api_orders', 'GET /orders/v0/orders/{orderId}/buyerInfo'): {'read_only': True,
+                                                                      'rate': 0.5,
+                                                                      'burst': 30,
+                                                                      'quota_source': 'docs/references/official_models/orders-api-model/ordersV0.json#getOrderBuyerInfo '
+                                                                                      'usage plan',
+                                                                      'authority': 'seller',
+                                                                      'sensitive_response': True,
+                                                                      'response_mode': 'redacted',
+                                                                      'notes': '329 group B: buyer info. Restricted-data '
+                                                                               'token required per call, no plain-token '
+                                                                               'fallback; response goes only to the '
+                                                                               'authorized company session and is never '
+                                                                               'persisted. Orders v0 retires 27 Mar 2027; '
+                                                                               'live use needs app PII access, so live '
+                                                                               'calls fail closed until Amazon grants it.'},
+ ('seller_api_orders', 'GET /orders/v0/orders/{orderId}/orderItems'): {'read_only': True,
+                                                                       'rate': 0.5,
+                                                                       'burst': 30,
+                                                                       'quota_source': 'docs/references/official_models/orders-api-model/ordersV0.json#getOrderItems '
+                                                                                       'usage plan',
+                                                                       'authority': 'seller',
+                                                                       'sensitive_response': True,
+                                                                       'response_mode': 'redacted',
+                                                                       'notes': '329 group B: order items (no buyer PII in '
+                                                                                'this read itself, but the same restricted '
+                                                                                'family as its buyerInfo sibling, so it '
+                                                                                'rides the same RDT grant rule). Orders v0 '
+                                                                                'retires 27 Mar 2027; live use needs app PII '
+                                                                                'access for the sibling reads.'},
+ ('seller_api_orders', 'GET /orders/v0/orders/{orderId}/orderItems/buyerInfo'): {'read_only': True,
+                                                                                 'rate': 0.5,
+                                                                                 'burst': 30,
+                                                                                 'quota_source': 'docs/references/official_models/orders-api-model/ordersV0.json#getOrderItemsBuyerInfo '
+                                                                                                 'usage plan',
+                                                                                 'authority': 'seller',
+                                                                                 'sensitive_response': True,
+                                                                                 'response_mode': 'redacted',
+                                                                                 'notes': '329 group B: per-item buyer info. '
+                                                                                          'Restricted-data token required '
+                                                                                          'per call, no plain-token '
+                                                                                          'fallback; response goes only to '
+                                                                                          'the authorized company session '
+                                                                                          'and is never persisted. Orders '
+                                                                                          'v0 retires 27 Mar 2027; live use '
+                                                                                          'needs app PII access, so live '
+                                                                                          'calls fail closed until Amazon '
+                                                                                          'grants it.'},
  ('seller_api_orders', 'PATCH /orders/v0/orders/{orderId}/regulatedInfo'): {'read_only': False,
                                                                             'rate': 0.5,
                                                                             'burst': 30,
@@ -830,6 +892,19 @@ POLICIES = {('seller_api_aplus_content', 'GET /aplus/2020-11-01/contentDocuments
                                                                                                     'in the '
                                                                                                     'request '
                                                                                                     'body.'},
+ ('seller_api_product_fees', 'POST /products/fees/v0/items/{Asin}/feesEstimate'): {'read_only': True,
+                                                                                       'rate': 1.0,
+                                                                                       'burst': 2,
+                                                                                       'quota_source': 'docs/references/official_models/product-fees-api-model/productFeesV0.json#getMyFeesEstimateForASIN '
+                                                                                                       'usage plan',
+                                                                                       'authority': 'seller',
+                                                                                       'sensitive_response': False,
+                                                                                       'response_mode': 'redacted',
+                                                                                       'notes': 'Returns the estimated fees '
+                                                                                                'for the item indicated by '
+                                                                                                'the specified ASIN in the '
+                                                                                                'marketplace specified in '
+                                                                                                'the request body.'},
  ('seller_api_product_fees', 'POST /products/fees/v0/feesEstimate'): {'read_only': True,
                                                                       'rate': 0.5,
                                                                       'burst': 1,
@@ -897,6 +972,16 @@ POLICIES = {('seller_api_aplus_content', 'GET /aplus/2020-11-01/contentDocuments
                                                                                            'offers for a '
                                                                                            'batch of items '
                                                                                            'based on ASIN.'},
+ ('seller_api_product_pricing', 'GET /products/pricing/v0/items/{Asin}/offers'): {'read_only': True,
+                                                                                  'rate': 0.5,
+                                                                                  'burst': 1,
+                                                                                  'quota_source': 'docs/references/official_models/product-pricing-api-model/productPricingV0.json#getItemOffers '
+                                                                                                  'usage '
+                                                                                                  'plan',
+                                                                                  'authority': 'seller',
+                                                                                  'sensitive_response': False,
+                                                                                  'response_mode': 'redacted',
+                                                                                  'notes': 'Returns the lowest priced offers for a single item based on ASIN.'},
  ('seller_api_product_pricing', 'POST /batches/products/pricing/v0/listingOffers'): {'read_only': True,
                                                                                      'rate': 0.5,
                                                                                      'burst': 1,
@@ -1352,6 +1437,17 @@ POLICIES = {('seller_api_aplus_content', 'GET /aplus/2020-11-01/contentDocuments
                                                      'response_mode': 'redacted',
                                                      'notes': 'Returns information about a seller account '
                                                               'and its marketplaces.'},
+ ('seller_api_sellers', 'GET /sellers/v1/marketplaceParticipations'): {'read_only': True,
+                                                                       'rate': 0.016,
+                                                                       'burst': 15,
+                                                                       'quota_source': 'docs/references/official_models/sellers-api-model/sellers.json#getMarketplaceParticipations '
+                                                                                       'usage plan',
+                                                                       'authority': 'seller',
+                                                                       'sensitive_response': True,
+                                                                       'response_mode': 'redacted',
+                                                                       'notes': 'Returns a list of marketplaces where the seller can list items '
+                                                                                'and information about the seller\'s participation in those '
+                                                                                'marketplaces.'},
  ('seller_api_vehicles', 'GET /catalog/2024-11-01/automotive/vehicles'): {'read_only': True,
                                                                           'rate': 0.1,
                                                                           'burst': 1,

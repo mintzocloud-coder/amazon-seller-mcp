@@ -193,6 +193,19 @@ class SellerOperationTests(unittest.IsolatedAsyncioTestCase):
         for name in ('GET_FBA_FULFILLMENT_CUSTOMER_RETURNS_DATA', 'GET_SALES_AND_TRAFFIC_REPORT'):
             for region in ('NA', 'EU', 'FE'):
                 entry = _report_type(name, region)
+        # Wave 1 report-type role read (4 Nov 2026): roles from the
+        # official Performance Reports page; any-of semantics, neither
+        # role configured for SEEANS today, so live calls 403 with
+        # cause — but the types must pass the gate, not fail as
+        # unsupported before any download.
+        self.assertEqual(REPORT_TYPES['GET_SELLER_FEEDBACK_DATA']['roles'],
+                         ('Selling Partner Insights', 'Amazon Fulfillment'))
+        self.assertEqual(REPORT_TYPES['GET_V2_SELLER_PERFORMANCE_REPORT']['roles'],
+                         ('Selling Partner Insights',))
+        for name in ('GET_SELLER_FEEDBACK_DATA', 'GET_V2_SELLER_PERFORMANCE_REPORT'):
+            self.assertFalse(REPORT_TYPES[name]['restricted'])
+            for region in ('NA', 'EU', 'FE'):
+                _report_type(name, region)
                 self.assertFalse(entry['restricted'])
                 self.assertEqual(('NA', 'EU', 'FE'), entry['regions'])
 

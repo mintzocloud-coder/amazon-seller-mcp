@@ -8,6 +8,20 @@ from .quota import reserve
 from .errors import Retryable,Rejected
 
 
+# Family operations whose calls must carry a restricted-data token (RDT)
+# obtained per call for the exact resource path. Report documents are the
+# only entry with a plain-token fallback; every orders PII entry fails
+# closed when the grant fails, never retrying with a plain token.
+RDT_REQUIRED_KEYS = frozenset({
+    'GET /reports/2021-06-30/documents/{reportDocumentId}',
+    'GET /orders/v0/orders/{orderId}/regulatedInfo',
+    'GET /orders/v0/orders/{orderId}/address',
+    'GET /orders/v0/orders/{orderId}/buyerInfo',
+    'GET /orders/v0/orders/{orderId}/orderItems',
+    'GET /orders/v0/orders/{orderId}/orderItems/buyerInfo',
+})
+
+
 def validate_patch(payload):
     if not re.fullmatch(r'[A-Z0-9_]{1,100}',payload.get('product_type','')):raise ValueError('Valid product type required')
     patches=payload.get('patches')
@@ -108,6 +122,7 @@ _SB_SD_ROUTES = [
     ('POST', r'/sd/brandSafety/deny', 'sd_create_brand_safety_deny', False),
     ('DELETE', r'/sd/brandSafety/deny', 'sd_delete_brand_safety_deny', False),
     ('GET', r'/v2/reports/[^/]+', 'sd_report_status', True),
+    ('GET', r'/v2/reports/[^/]+/download', 'sd_report_download', True),
     ('GET', r'/sd/targets', 'sd_list_targets', True),
     ('PUT', r'/sd/targets', 'sd_update_targets', False),
     ('POST', r'/sd/targets', 'sd_create_targets', False),
@@ -154,6 +169,96 @@ _SB_SD_ROUTES = [
     ('GET', r'/sd/locations', 'sd_list_locations', True),
     ('POST', r'/sd/locations', 'sd_create_locations', False),
     ('POST', r'/sd/locations/delete', 'sd_delete_locations', False),
+]
+
+
+# SP adapter routes added by Suite batches 2-3. Before this table existed,
+# the gateway only routed a fixed handful of SP paths (campaign/adGroup/
+# keyword/target list + campaign create/update + portfolios + reports), so
+# every newer SP adapter method failed closed with 'Adapter operation not
+# configured' in production even though its unit tests passed against a
+# mock gateway. POST reads (lists, searches, recommendations) are marked
+# read_only, matching the existing /list treatment: a transport failure on
+# them is Retryable, never UncertainWrite.
+_SP_ROUTES = [
+    # Batch 2: SP creates/deletes for policy-pinned ops.
+    ('POST', r'/sp/campaigns/delete', 'sp_delete_campaigns', False),
+    ('POST', r'/sp/adGroups', 'sp_create_ad_groups', False),
+    ('POST', r'/sp/keywords', 'sp_create_keywords', False),
+    ('POST', r'/sp/targets', 'sp_create_targets', False),
+    # S11: productAds.
+    ('POST', r'/sp/productAds', 'sp_create_product_ads', False),
+    ('PUT', r'/sp/productAds', 'sp_update_product_ads', False),
+    ('POST', r'/sp/productAds/list', 'sp_list_product_ads', True),
+    ('POST', r'/sp/productAds/delete', 'sp_delete_product_ads', False),
+    # S12: negative families.
+    ('POST', r'/sp/negativeKeywords', 'sp_create_negative_keywords', False),
+    ('PUT', r'/sp/negativeKeywords', 'sp_update_negative_keywords', False),
+    ('POST', r'/sp/negativeKeywords/list', 'sp_list_negative_keywords', True),
+    ('POST', r'/sp/negativeKeywords/delete', 'sp_delete_negative_keywords', False),
+    ('POST', r'/sp/negativeTargets', 'sp_create_negative_targets', False),
+    ('PUT', r'/sp/negativeTargets', 'sp_update_negative_targets', False),
+    ('POST', r'/sp/negativeTargets/list', 'sp_list_negative_targets', True),
+    ('POST', r'/sp/negativeTargets/delete', 'sp_delete_negative_targets', False),
+    ('POST', r'/sp/campaignNegativeKeywords', 'sp_create_campaign_negative_keywords', False),
+    ('PUT', r'/sp/campaignNegativeKeywords', 'sp_update_campaign_negative_keywords', False),
+    ('POST', r'/sp/campaignNegativeKeywords/list', 'sp_list_campaign_negative_keywords', True),
+    ('POST', r'/sp/campaignNegativeKeywords/delete', 'sp_delete_campaign_negative_keywords', False),
+    ('POST', r'/sp/campaignNegativeTargets', 'sp_create_campaign_negative_targets', False),
+    ('PUT', r'/sp/campaignNegativeTargets', 'sp_update_campaign_negative_targets', False),
+    ('POST', r'/sp/campaignNegativeTargets/list', 'sp_list_campaign_negative_targets', True),
+    ('POST', r'/sp/campaignNegativeTargets/delete', 'sp_delete_campaign_negative_targets', False),
+    # S13: budget rules + associations.
+    ('GET', r'/sp/budgetRules', 'sp_list_budget_rules', True),
+    ('POST', r'/sp/budgetRules', 'sp_create_budget_rules', False),
+    ('PUT', r'/sp/budgetRules', 'sp_update_budget_rules', False),
+    ('GET', r'/sp/budgetRules/[^/]+', 'sp_get_budget_rule', True),
+    ('GET', r'/sp/budgetRules/[^/]+/campaigns', 'sp_list_budget_rule_campaigns', True),
+    ('POST', r'/sp/campaigns/[^/]+/budgetRules', 'sp_associate_budget_rules', False),
+    ('GET', r'/sp/campaigns/[^/]+/budgetRules', 'sp_list_campaign_budget_rules', True),
+    ('DELETE', r'/sp/campaigns/[^/]+/budgetRules/[^/]+', 'sp_disassociate_budget_rule', False),
+    ('POST', r'/sp/budgetRulesAssociation', 'sp_bulk_associate_budget_rules', False),
+    ('POST', r'/sp/budgetRulesAssociation/delete', 'sp_bulk_disassociate_budget_rules', False),
+    # S19: campaign optimization rules.
+    ('POST', r'/sp/rules/campaignOptimization', 'sp_create_campaign_optimization_rule', False),
+    ('PUT', r'/sp/rules/campaignOptimization', 'sp_update_campaign_optimization_rule', False),
+    ('GET', r'/sp/rules/campaignOptimization/[^/]+', 'sp_get_campaign_optimization_rule', True),
+    ('DELETE', r'/sp/rules/campaignOptimization/[^/]+', 'sp_delete_campaign_optimization_rule', False),
+    ('POST', r'/sp/rules/campaignOptimization/eligibility', 'sp_campaign_optimization_eligibility', True),
+    ('POST', r'/sp/rules/campaignOptimization/state', 'sp_campaign_optimization_state', True),
+    # S20: optimisation rules v1.
+    ('POST', r'/sp/rules/optimization', 'sp_create_optimization_rules', False),
+    ('PUT', r'/sp/rules/optimization', 'sp_update_optimization_rules', False),
+    ('POST', r'/sp/rules/optimization/search', 'sp_search_optimization_rules', True),
+    ('POST', r'/sp/campaigns/[^/]+/optimizationRules', 'sp_associate_optimization_rules', False),
+    # S22: recommendations (all reads).
+    ('GET', r'/sp/campaign/recommendations', 'sp_get_campaign_recommendations', True),
+    ('POST', r'/sp/campaign/recommendations', 'sp_fetch_campaign_recommendations', True),
+    ('POST', r'/sp/targets/keywords/recommendations', 'sp_keyword_recommendations', True),
+    ('POST', r'/sp/targets/products/recommendations', 'sp_product_recommendations', True),
+    ('POST', r'/sp/targets/categories/recommendations', 'sp_category_recommendations', True),
+    ('POST', r'/sp/targets/bid/recommendations', 'sp_bid_recommendations', True),
+    ('POST', r'/sp/targetPromotionGroups/recommendations', 'sp_target_promotion_group_recommendations', True),
+    ('POST', r'/sp/targeting/recommendations/keywordGroups', 'sp_keyword_group_recommendations', True),
+    ('GET', r'/sp/negativeTargets/brands/recommendations', 'sp_negative_brand_recommendations', True),
+    ('POST', r'/sp/global/targets/bid/recommendations', 'sp_global_bid_recommendations', True),
+    ('POST', r'/sp/global/targets/keywords/recommendations/list', 'sp_global_keyword_recommendations', True),
+    # S23: targeting discovery + promotion groups.
+    ('GET', r'/sp/targets/categories', 'sp_targetable_categories', True),
+    ('GET', r'/sp/targets/category/[^/]+/refinements', 'sp_category_refinements', True),
+    ('POST', r'/sp/targets/products/count', 'sp_targetable_asin_counts', True),
+    ('POST', r'/sp/negativeTargets/brands/search', 'sp_search_brands', True),
+    ('POST', r'/sp/targetPromotionGroups', 'sp_create_target_promotion_group', False),
+    ('POST', r'/sp/targetPromotionGroups/list', 'sp_list_target_promotion_groups', True),
+    ('POST', r'/sp/targetPromotionGroups/targets', 'sp_create_target_promotion_group_targets', False),
+    ('POST', r'/sp/targetPromotionGroups/targets/list', 'sp_list_target_promotion_group_targets', True),
+    # S24: rule events (POST read).
+    ('POST', r'/sp/v1/events', 'sp_rule_events', True),
+    # S14: budget usage + budget recommendations (POST reads).
+    ('POST', r'/sp/campaigns/budget/usage', 'sp_campaign_budget_usage', True),
+    ('POST', r'/sp/campaigns/budgetRecommendations', 'sp_campaign_budget_recommendations', True),
+    ('POST', r'/sp/campaigns/budgetRules/recommendations', 'sp_budget_rule_recommendations', True),
+    ('POST', r'/sp/campaigns/initialBudgetRecommendation', 'sp_initial_budget_recommendation', True),
 ]
 
 
@@ -252,10 +357,10 @@ class Gateway:
             # the normal seller token, while Amazon rejects the restricted-token
             # attempt for it. RegulatedInfo (PII) never falls back, and a plain-token
             # retry cannot leak restricted content because Amazon denies it.
+            # The four Orders v0 PII reads (329 group B) ride the same no-fallback
+            # rule: a failed RDT grant fails the call, never a plain-token retry.
             document_fallback = provider=='seller' and entry['key']=='GET /reports/2021-06-30/documents/{reportDocumentId}'
-            if provider=='seller' and entry['key'] in {
-                    'GET /reports/2021-06-30/documents/{reportDocumentId}',
-                    'GET /orders/v0/orders/{orderId}/regulatedInfo'}:
+            if provider=='seller' and entry['key'] in RDT_REQUIRED_KEYS:
                 try:
                     grant=await self.request(subject,'seller',region,'POST','/tokens/2021-03-01/restrictedDataToken',
                         body={'restrictedResources':[{'method':'GET','path':prepared.path}]})
@@ -331,6 +436,13 @@ class Gateway:
                     matched=(route_operation,route_read_only);break
             if matched is None:raise ValueError('Adapter operation not configured')
             operation,read_only=matched;rate,burst=1,1
+        elif provider=='ads' and path.startswith('/sp/'):
+            matched=None
+            for route_method,pattern,route_operation,route_read_only in _SP_ROUTES:
+                if method==route_method and re.fullmatch(pattern,path):
+                    matched=(route_operation,route_read_only);break
+            if matched is None:raise ValueError('Adapter operation not configured')
+            operation,read_only=matched;rate,burst=1,1
         else:
             descriptor=None
             if provider=='seller':
@@ -355,6 +467,8 @@ class Gateway:
         if method=='POST' and path.startswith('/products/fees/'):read_only=True
         if method=='PATCH' and kwargs.get('params',{}).get('mode')=='VALIDATION_PREVIEW':read_only=True
         if 'read_only' in kwargs:raise ValueError('Read-only classification is backend-owned')
+        if kwargs.get('capture_redirect') and not (method=='GET' and re.fullmatch(r'/v2/reports/[^/]+/download',path)):
+            raise ValueError('Redirect capture is backend-owned for SD report download only')
         kwargs['read_only']=read_only
         prefix=f'{provider}:{region}:{operation}'
         wait=reserve(self.store.engine,[(prefix+':account:'+connection['external_id'],rate,burst),(prefix+':application',rate,burst)])
@@ -503,6 +617,38 @@ class Gateway:
                             wire.extend(chunk)
         except (TimeoutError,httpx.TransportError):raise Rejected('ads_report_download_unavailable') from None
         return decode_report(bytes(wire))
+
+    async def ads_sd_report_rows(self,subject,region,profile_id,report_id):
+        """Backend-only bounded SD v2 report; provenance comes from scoped Ads retrieval.
+
+        Mirrors ads_report_rows for the deprecated v2 flow: the SD
+        download contract's 30-second S3 location is fetched
+        unauthenticated, redirects off, byte-capped, and decoded with
+        decode_sd_report (GZIP_JSON or plain JSON, both bounded). A
+        stale contract fails closed here — the caller must create a new
+        report request rather than re-fetching an expired path.
+        """
+        from .ads_sd_ops import decode_sd_report
+        contract=await self.sd.report_download_contract(subject,region,profile_id,report_id)
+        if not contract.is_fresh():raise Rejected('sd_report_download_expired')
+        wire=bytearray()
+        try:
+            async with asyncio.timeout(45):
+                async with httpx.AsyncClient(timeout=30,trust_env=False,follow_redirects=False,transport=self.transport) as client:
+                    async with client.stream('GET',contract.location,headers={'Accept-Encoding':'identity'}) as response:
+                        if response.status_code!=200 or response.headers.get('content-encoding','identity')!='identity':raise Rejected('sd_report_download_failed')
+                        async for chunk in response.aiter_raw():
+                            if len(wire)+len(chunk)>contract.max_compressed_bytes:raise Rejected('sd_report_download_too_large')
+                            wire.extend(chunk)
+        except (TimeoutError,httpx.TransportError):raise Rejected('sd_report_download_unavailable') from None
+        try:return decode_sd_report(bytes(wire))
+        except ValueError:raise Rejected('sd_report_decode_failed') from None
+
+    async def ads_sd_report_download(self,subject,region,profile_id,report_id,offset=0,limit=1000):
+        if type(offset)is not int or not 0<=offset<=100000 or type(limit)is not int or not 1<=limit<=5000:raise ValueError('Bounded report window required')
+        rows=await self.ads_sd_report_rows(subject,region,profile_id,report_id)
+        page=rows[offset:offset+limit]
+        return {'report_id':report_id,'rows':page,'total_rows':len(rows),'next_offset':offset+len(page) if offset+len(page)<len(rows) else None}
 
     async def ads_report_download(self,subject,region,profile_id,report_id,offset=0,limit=1000):
         if type(offset)is not int or not 0<=offset<=100000 or type(limit)is not int or not 1<=limit<=5000:raise ValueError('Bounded report window required')

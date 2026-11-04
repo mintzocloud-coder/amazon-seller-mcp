@@ -194,7 +194,7 @@ class Amazon:
     async def call(self, provider, region, refresh, method, path, *, params=None, body=None,
                    profile=None, before_send=None, media_type=None, accept_type=None,
                    read_only=False, restricted_token=None, request_headers=None,
-                   grantless_scope=None, return_metadata=False):
+                   grantless_scope=None, return_metadata=False, capture_redirect=False):
         if provider not in self.creds or region not in SELLER:
             raise ValueError('Unknown provider/region')
         if not isinstance(path, str) or not path.startswith('/') or path.startswith('//') or '://' in path:
@@ -263,6 +263,15 @@ class Amazon:
                 raise Retryable('amazon_read_server_error')
             raise UncertainWrite('amazon_write_server_error')
         if 300 <= status < 400 or status < 200:
+            if capture_redirect and safe_read and status in (301, 302, 303, 307, 308):
+                # Redirect CAPTURE, never redirect following: the client was
+                # created with follow_redirects=False, and the Location value
+                # is returned raw for a worker-only contract to validate.
+                # No auth header, cookie or credential ever travels with it.
+                location = response_headers.get('location', '')
+                if isinstance(location, str) and location:
+                    return {'status_code': status, 'location': location}
+                raise Retryable('amazon_read_redirect_without_location')
             if safe_read:
                 raise Retryable('amazon_read_redirect_or_invalid_status')
             raise UncertainWrite('amazon_write_redirect_or_invalid_status')

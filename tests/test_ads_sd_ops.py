@@ -1,9 +1,11 @@
 """Sponsored Display adapter tests; transport fixtures never contact Amazon."""
+import json
 import unittest
 from types import SimpleNamespace
 
 from seller_backend.ads_ops import AdsOps, AdsLimits
-from seller_backend.ads_sd_ops import SponsoredDisplayOps
+from seller_backend.ads_sd_ops import (SponsoredDisplayOps, SdReportDownloadContract,
+                                       decode_sd_report, validate_sd_download_location)
 from seller_backend.errors import Rejected, UncertainWrite
 
 
@@ -35,14 +37,15 @@ class Gateway:
 
 
 class SdTests(unittest.IsolatedAsyncioTestCase):
-    def make(self, responses=()):
+    def make(self, responses=(), download_hosts=()):
         self.store = Store()
         self.gateway = Gateway(responses)
         mapping = {'123': {'company': 'company-a', 'region': 'NA', 'currency': 'USD'}}
         config = SimpleNamespace(ads_enabled=True, ads_id='ads-client', ads_secret='<redacted>')
         sp = AdsOps(self.store, self.gateway, config,
                     allowed_profiles=lambda subject, region: mapping,
-                    limits=AdsLimits(max_daily_budget=100, max_bid=3))
+                    limits=AdsLimits(max_daily_budget=100, max_bid=3),
+                    download_hosts=download_hosts)
         return SponsoredDisplayOps(sp)
 
     async def test_auth_gate_blocks_unmapped_profile_before_send(self):
@@ -123,11 +126,14 @@ class SdTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.gateway.calls[0][3:5], ('POST', '/sd/adGroups/7/optimizationRules'))
         self.assertEqual(self.gateway.calls[0][5]['body'], {'optimizationRuleIds': ['r1']})
 
-    async def test_report_status_strips_urls_and_download_is_unwired(self):
+    async def test_report_status_strips_urls_and_download_is_contract_only(self):
         sd = self.make([{'reportId': 'abc', 'status': 'COMPLETED', 'downloadUrl': 'https://example.invalid/x'}])
         result = await sd.report_status('alice', 'NA', '123', 'abc')
         self.assertEqual(result, {'reportId': 'abc', 'status': 'COMPLETED'})
         self.assertEqual(self.gateway.calls[0][3:5], ('GET', '/v2/reports/abc'))
+        # Download exists only as a worker-only contract, never as a download
+        # method returning bytes or a URL to a caller.
+        self.assertTrue(hasattr(sd, 'report_download_contract'))
         self.assertFalse(hasattr(sd, 'report_download'))
         self.assertFalse(hasattr(sd, 'download_report'))
 
@@ -140,9 +146,105 @@ class SdTests(unittest.IsolatedAsyncioTestCase):
         await sd.forecasts('alice', 'NA', '123', {'campaign': {'startDate': '20260101'}})
         self.assertEqual(self.gateway.calls[1][5]['media_type'], 'application/vnd.sdforecasts.v3.1+json')
 
+    async def test_audience_expression_passes_through_targets_unchanged(self):
+        """Suite batch 3 D15: no SD audiences-taxonomy endpoint exists.
+
+        The pinned SD model has no /sd/audiences path; audience targeting
+        is an expression vocabulary inside SD targets (tactic T00030:
+        views/purchases/audience(audienceSameAs=...)). The adapter passes
+        such expressions through unchanged — provider-validated — and
+        targets_recommendations (v3.5) is the wired audience-
+        recommendation surface. Nothing here invents a taxonomy path.
+        """
+        sd = self.make([[{'code': '200', 'targetId': 10}]])
+        expression = [{'type': 'audience', 'value': [{'type': 'audienceSameAs', 'value': ['12345']}]}]
+        result = await sd.create_targets('alice', 'NA', '123',
+                                         [{'adGroupId': 10, 'expressionType': 'MANUAL',
+                                           'expression': expression, 'state': 'paused', 'bid': 1.0}])
+        call = self.gateway.calls[0]
+        self.assertEqual(call[3:5], ('POST', '/sd/targets'))
+        self.assertEqual(call[5]['body'][0]['expression'], expression)
+        self.assertEqual(result['results'][0]['status'], 'submitted')
+        self.assertEqual(result['results'][0]['entity_id'], 10)
+
     async def test_sp_routes_unchanged(self):
         sd = self.make([{'campaigns': [{'campaignId': '10'}], 'nextToken': None}])
         await sd._sp.list_campaigns('alice', 'NA', '123', campaign_ids=['10'])
         call = self.gateway.calls[0]
         self.assertEqual(call[3:5], ('POST', '/sp/campaigns/list'))
         self.assertEqual(call[5]['media_type'], 'application/vnd.spCampaign.v3+json')
+
+
+class SdDownloadContractTests(SdTests):
+    S3_HOST = 'amazon-advertising-reports-us-east-1.s3.amazonaws.com'
+    S3_URL = 'https://amazon-advertising-reports-us-east-1.s3.amazonaws.com/reports/abc.json.gz?X-Amz-Signature=abc'
+
+    async def test_contract_captures_307_location_without_exposing_it(self):
+        sd = self.make([{'status_code': 307, 'location': self.S3_URL}],
+                       download_hosts=[self.S3_HOST])
+        contract = await sd.report_download_contract('alice', 'NA', '123', 'abc')
+        self.assertIsInstance(contract, SdReportDownloadContract)
+        self.assertEqual(contract.location, self.S3_URL)
+        self.assertEqual((contract.expires_at - contract.issued_at).total_seconds(), 30)
+        self.assertFalse(contract.follow_redirects)
+        self.assertFalse(contract.send_authorization)
+        self.assertTrue(contract.is_fresh())
+        # The bearer location never appears in the contract repr.
+        self.assertNotIn('s3.amazonaws.com', repr(contract))
+        call = self.gateway.calls[0]
+        self.assertEqual(call[3:5], ('GET', '/v2/reports/abc/download'))
+        self.assertTrue(call[5]['capture_redirect'])
+
+    async def test_contract_rejects_non_307_and_bad_locations(self):
+        cases = [
+            ({'status_code': 200, 'location': self.S3_URL}, [self.S3_HOST]),
+            ({'status_code': 307}, [self.S3_HOST]),
+            ({'status_code': 307, 'location': 'https://example.invalid/x'}, [self.S3_HOST]),
+            ({'status_code': 307, 'location': self.S3_URL}, []),
+            ({'status_code': 307, 'location': 'https://d111111abcdef8.cloudfront.net/x'},
+             ['d111111abcdef8.cloudfront.net']),
+            ({'status_code': 307, 'location': self.S3_URL.replace('https', 'http')}, [self.S3_HOST]),
+            ({'status_code': 307, 'location': self.S3_URL + '#frag'}, [self.S3_HOST]),
+            ({'status_code': 307, 'location': self.S3_URL.replace('s3.amazonaws.com',
+                                                                  'user@s3.amazonaws.com')},
+             [self.S3_HOST]),
+        ]
+        for response, hosts in cases:
+            sd = self.make([response], download_hosts=hosts)
+            with self.assertRaises(Rejected):
+                await sd.report_download_contract('alice', 'NA', '123', 'abc')
+
+    async def test_location_validator_rejects_malformed_values(self):
+        hosts = frozenset([self.S3_HOST])
+        for bad in ['', 'https://' + self.S3_HOST + '/a b', 'https://' + self.S3_HOST + '/a\\b',
+                    'https://' + self.S3_HOST + ':443/x', 'https://' + self.S3_HOST,
+                    'x' * 16385]:
+            with self.assertRaises(Rejected):
+                validate_sd_download_location(bad, hosts)
+        self.assertEqual(validate_sd_download_location(self.S3_URL, hosts), self.S3_URL)
+
+
+class SdDecodeTests(unittest.TestCase):
+    """Suite D14 remainder: SD v2 report decoding (gateway fetch input).
+
+    The pinned SD model states no v2 file encoding, so both sponsored-
+    ads encodings are accepted under the same caps; anything else fails
+    closed. Pure function tests — no gateway, no Amazon.
+    """
+
+    def test_gzip_and_plain_json_decode(self):
+        import gzip as gzip_module
+        rows = [{'campaignId': '10', 'impressions': 5}]
+        gzipped = gzip_module.compress(json.dumps(rows).encode())
+        self.assertEqual(decode_sd_report(gzipped), rows)
+        self.assertEqual(decode_sd_report(json.dumps(rows).encode()), rows)
+
+    def test_decode_rejects_non_rows_and_nonfinite(self):
+        with self.assertRaises(ValueError):
+            decode_sd_report(json.dumps({'not': 'a list'}).encode())
+        with self.assertRaises(ValueError):
+            decode_sd_report(b'[NaN]')
+        with self.assertRaises(ValueError):
+            decode_sd_report(b'not json at all')
+        with self.assertRaises(ValueError):
+            decode_sd_report(b'', max_bytes=10)

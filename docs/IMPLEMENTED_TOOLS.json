@@ -1,6 +1,6 @@
 {
  "version": "0.8.0",
- "count": 112,
+ "count": 119,
  "tools": [
   {
    "name": "list_finance_transactions",
@@ -94,7 +94,7 @@
   },
   {
    "name": "analyze_seller_report",
-   "description": "Download and analyze a ready report. For sales/traffic reports, section 'by_asin' returns per-ASIN rows (Detail Page Sales and Traffic, By Parent Item, By Child Item); section 'by_date' (default) returns daily totals. Also analyzes FBA returns, or settlement (a multi-marketplace settlement file is filtered to the requested marketplace's rows). No pasted data; no refund inference.",
+   "description": "Download and analyze a ready report. For sales/traffic reports, section 'by_asin' returns per-ASIN rows (Detail Page Sales and Traffic, By Parent Item, By Child Item); section 'by_date' (default) returns daily totals. Also analyzes FBA returns, MFN (seller-fulfilled) return requests, FBA reimbursements (by approval date), monthly storage fees (by month of charge, window enforced at month grain), removal orders (by request date), or settlement (a multi-marketplace settlement file is filtered to the requested marketplace's rows). AFN inventory and inventory planning are snapshots, not periods: they carry no request window and no per-SKU output, only aggregates. No pasted data; no refund inference.",
    "inputSchema": {
     "properties": {
      "region": {
@@ -1443,8 +1443,8 @@
     "properties": {
      "operation": {
       "enum": [
-       "GET /catalog/v0/categories",
-       "GET /catalog/2022-04-01/items"
+       "GET /catalog/2022-04-01/items",
+       "GET /catalog/2022-04-01/items/{asin}"
       ],
       "title": "Operation",
       "type": "string"
@@ -2410,7 +2410,13 @@
        "PUT /inbound/fba/2024-03-20/items/compliance",
        "POST /inbound/fba/2024-03-20/items/labels",
        "GET /inbound/fba/2024-03-20/items/prepDetails",
-       "POST /inbound/fba/2024-03-20/items/prepDetails"
+       "POST /inbound/fba/2024-03-20/items/prepDetails",
+       "GET /inbound/fba/2024-03-20/inboundPlans",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/items",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}",
+       "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/items",
+       "GET /inbound/fba/2024-03-20/operations/{operationId}"
       ],
       "title": "Operation",
       "type": "string"
@@ -2503,7 +2509,11 @@
        "POST /fulfillment/outbound/2026-07-04/offers",
        "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/cancel",
        "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}",
-       "POST /fulfillment/outbound/2026-07-04/orders"
+       "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/status",
+       "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/packages/{packageId}",
+       "POST /fulfillment/outbound/2026-07-04/orders",
+       "GET /fulfillment/outbound/2026-07-04/orders",
+       "GET /fulfillment/outbound/2026-07-04/orders/{orderId}"
       ],
       "title": "Operation",
       "type": "string"
@@ -3254,7 +3264,8 @@
      "operation": {
       "enum": [
        "POST /products/fees/v0/listings/{SellerSKU}/feesEstimate",
-       "POST /products/fees/v0/feesEstimate"
+       "POST /products/fees/v0/feesEstimate",
+       "POST /products/fees/v0/items/{Asin}/feesEstimate"
       ],
       "title": "Operation",
       "type": "string"
@@ -3346,6 +3357,7 @@
        "GET /products/pricing/v0/price",
        "GET /products/pricing/v0/competitivePrice",
        "GET /products/pricing/v0/listings/{SellerSKU}/offers",
+       "GET /products/pricing/v0/items/{Asin}/offers",
        "POST /batches/products/pricing/v0/itemOffers",
        "POST /batches/products/pricing/v0/listingOffers",
        "POST /batches/products/pricing/2022-05-01/offer/featuredOfferExpectedPrice",
@@ -3993,7 +4005,10 @@
    "inputSchema": {
     "properties": {
      "operation": {
-      "const": "GET /sellers/v1/account",
+      "enum": [
+       "GET /sellers/v1/account",
+       "GET /sellers/v1/marketplaceParticipations"
+      ],
       "title": "Operation",
       "type": "string"
      },
@@ -6164,6 +6179,396 @@
      "company"
     ],
     "title": "admin_attention_jobsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "research_amazon_category",
+   "description": "Sample-based category snapshot from official APIs only: demand proxy (sales ranks), competition and pricing distributions, sample rows, and explicit UNAVAILABLE entries for category trends, counts and ad spend. Sample only, never a category census; product_type is context, not a search filter.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "category": {
+      "title": "Category",
+      "type": "string"
+     },
+     "product_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Product Type"
+     },
+     "item_type_keyword": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Item Type Keyword"
+     },
+     "date_range": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Date Range"
+     },
+     "fulfillment_model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Fulfillment Model"
+     },
+     "sample_size": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sample Size"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "category"
+    ],
+    "title": "research_amazon_categoryArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "analyze_category_demand",
+   "description": "Demand analysis from verified data only: sales-rank proxy plus browse-node buyer-preference topics when feedback is available. Search volume, popular keywords, seasonality and category growth return UNAVAILABLE unless Brand Analytics reports are verified for this account; they are never estimated.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "category": {
+      "title": "Category",
+      "type": "string"
+     },
+     "item_type_keyword": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Item Type Keyword"
+     },
+     "date_range": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Date Range"
+     },
+     "sample_size": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sample Size"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "category"
+    ],
+    "title": "analyze_category_demandArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "analyze_category_competition",
+   "description": "Sample-based competition analysis: per-ASIN offer counts, seller counts, prices, sales ranks, brand concentration and review signals. Category-wide seller/brand/ASIN counts return UNAVAILABLE; the sample is labelled, never presented as a census.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "category": {
+      "title": "Category",
+      "type": "string"
+     },
+     "item_type_keyword": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Item Type Keyword"
+     },
+     "sample_size": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sample Size"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "category"
+    ],
+    "title": "analyze_category_competitionArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "analyze_category_returns",
+   "description": "Return analysis split into category-wide browse-node return topics/trends and product-specific observations (UNAVAILABLE in Phase 2: no official per-ASIN return rate exists). Topics are reasons mentioned, never a return ratio; no ratio is computed.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "category": {
+      "title": "Category",
+      "type": "string"
+     },
+     "item_type_keyword": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Item Type Keyword"
+     },
+     "sample_size": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sample Size"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "category"
+    ],
+    "title": "analyze_category_returnsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "research_amazon_keywords",
+   "description": "Keyword evidence from official APIs only: first-page catalog match counts (NOT search volume), top matched ASINs and per-keyword competition proxies. Exact search volumes return UNAVAILABLE unless Brand Analytics reports are verified for this account; volumes are never invented.",
+   "inputSchema": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "marketplace_id": {
+      "title": "Marketplace Id",
+      "type": "string"
+     },
+     "keywords": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+     }
+    },
+    "required": [
+     "region",
+     "marketplace_id",
+     "keywords"
+    ],
+    "title": "research_amazon_keywordsArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "seller_api_fba_inventory",
+   "description": "Execute a pinned seller api fba inventory operation. Use mode=describe first for exact path_parameters/query/body/request_headers schemas and operation restrictions. One page per read. Writes require a stable request_id and run as durable jobs; acceptance is not verified completion. Use mode=readback with original operation and job_id for independent evidence. For Ads provide the bound profile_id. Payload fields are limited to the pinned operation schema; describe lists the required fields and restrictions.",
+   "inputSchema": {
+    "properties": {
+     "operation": {
+      "const": "GET /fba/inventory/v1/summaries",
+      "title": "Operation",
+      "type": "string"
+     },
+     "region": {
+      "enum": [
+       "NA",
+       "EU",
+       "FE"
+      ],
+      "title": "Region",
+      "type": "string"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Profile Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Request Id"
+     },
+     "mode": {
+      "default": "execute",
+      "enum": [
+       "execute",
+       "describe",
+       "readback"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Job Id"
+     }
+    },
+    "required": [
+     "operation",
+     "region"
+    ],
+    "title": "seller_api_fba_inventoryArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "import_category_insights",
+   "description": "Import user-supplied Category Insights data (PDF, CSV or XLSX) into provenance-labelled datasets with multi-source comparison. Each source: {source_type: 'pdf'|'csv'|'xlsx', content: base64 for pdf/xlsx or raw text for csv, source_name, sheet_name (xlsx only), context_overrides (pdf only: category/marketplace/product_type/item_type)}. Imported numbers are NEVER live Amazon data: every value carries a confidence label (exact, display_rounded, extraction_split, threshold, ambiguous_series, labels_only, no_data, unparseable), rounded display magnitudes are never exact counts, and datasets are returned \u2014 not stored \u2014 for caller-side use and Phase 5 scoring inputs.",
+   "inputSchema": {
+    "properties": {
+     "sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "sources"
+    ],
+    "title": "import_category_insightsArguments",
     "type": "object"
    }
   }

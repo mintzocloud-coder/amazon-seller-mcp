@@ -69,7 +69,7 @@ class FamilyIntegrationTests(unittest.TestCase):
 
     def test_all_family_interfaces_have_fixed_operation_enum(self):
         self.assertEqual(set(groups()), set(self.tools))
-        self.assertEqual(46, len(self.tools))
+        self.assertEqual(47, len(self.tools))
         for group, fn in self.tools.items():
             self.assertEqual(set(operations(group)), set(fn.__annotations__['operation'].__args__))
         self.assertFalse(self.calls)

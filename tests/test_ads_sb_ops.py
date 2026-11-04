@@ -184,3 +184,92 @@ class SbTests(unittest.IsolatedAsyncioTestCase):
         call = self.gateway.calls[0]
         self.assertEqual(call[3:5], ('POST', '/sp/campaigns/list'))
         self.assertEqual(call[5]['media_type'], 'application/vnd.spCampaign.v3+json')
+
+
+class ConsentToTranslateTests(unittest.IsolatedAsyncioTestCase):
+    """Suite §3.1 (B7): consentToTranslate is boolean-validated on every SB creative path."""
+
+    def make(self, responses=()):
+        self.store = Store()
+        self.gateway = Gateway(responses)
+        mapping = {'123': {'company': 'company-a', 'region': 'NA', 'currency': 'USD'}}
+        config = SimpleNamespace(ads_enabled=True, ads_id='ads-client', ads_secret='<redacted>')
+        sp = AdsOps(self.store, self.gateway, config,
+                    allowed_profiles=lambda subject, region: mapping,
+                    limits=AdsLimits(max_daily_budget=100, max_bid=3))
+        return SponsoredBrandsOps(sp)
+
+    async def test_consent_true_passes_through_on_ad_create(self):
+        sb = self.make([{'ads': {'success': [{'index': 0, 'adId': '5'}], 'error': []}}])
+        await sb.create_brand_video_ads('alice', 'NA', '123', [
+            {'adGroupId': '2', 'name': 'Vid', 'state': 'PAUSED',
+             'creative': {'headline': 'Hi', 'consentToTranslate': True},
+             'landingPage': {'page': 'y'}}])
+        body = self.gateway.calls[0][5]['body']['ads'][0]
+        self.assertIs(body['creative']['consentToTranslate'], True)
+
+    async def test_consent_non_bool_rejected_before_send(self):
+        sb = self.make()
+        with self.assertRaises(ValueError):
+            await sb.create_brand_video_ads('alice', 'NA', '123', [
+                {'adGroupId': '2', 'name': 'Vid', 'state': 'PAUSED',
+                 'creative': {'headline': 'Hi', 'consentToTranslate': 'yes'},
+                 'landingPage': {'page': 'y'}}])
+        self.assertEqual(self.gateway.calls, [])
+
+    async def test_consent_validated_on_creative_update_and_version(self):
+        sb = self.make([{'creatives': {'success': [{'index': 0, 'adId': '5'}], 'error': []}},
+                        {'adId': '5', 'creativeVersion': '2'}])
+        await sb.update_auto_collection_creatives('alice', 'NA', '123', [
+            {'adId': '5', 'creative': {'headline': 'Hi', 'consentToTranslate': False}}])
+        self.assertIs(self.gateway.calls[0][5]['body']['ads'][0]['creative']['consentToTranslate'], False)
+        await sb.create_brand_video_creative('alice', 'NA', '123', '5',
+                                             {'headline': 'Hi', 'consentToTranslate': True})
+        self.assertIs(self.gateway.calls[1][5]['body']['creative']['consentToTranslate'], True)
+        sb2 = self.make()
+        with self.assertRaises(ValueError):
+            await sb2.update_auto_collection_creatives('alice', 'NA', '123', [
+                {'adId': '5', 'creative': {'consentToTranslate': 1}}])
+        # make() rebinds self.gateway to sb2's gateway, so this is sb2's call log.
+        self.assertEqual(self.gateway.calls, [])
+
+
+class SbVideoOnlyTests(SbTests):
+    """Suite B6: SB video-only campaign/ad shape, pinned in the v4 schema.
+
+    Video-only = campaign goal BRAND_IMPRESSION_SHARE + costType VCPM
+    with a 'video' variant ad, whose CreateVideoAd schema carries no
+    products field at all. Adapter-only, mock gateway.
+    """
+
+    async def test_video_variant_ad_carries_no_products_field(self):
+        # CreateVideoAd's required set is adGroupId/creative/name/state;
+        # the schema has no products field, so a 0-product video ad is
+        # the variant's normal shape, not a special case.
+        sb = self.make([{'ads': {'success': [{'index': 0, 'adId': '5'}], 'error': []}}])
+        await sb.create_video_ads('alice', 'NA', '123', [
+            {'adGroupId': '2', 'name': 'Vid', 'state': 'PAUSED',
+             'creative': {'video': {'assetId': 'v1'}}}])
+        body = self.gateway.calls[0][5]['body']['ads'][0]
+        self.assertEqual(self.gateway.calls[0][3:5], ('POST', '/sb/v4/ads/video'))
+        self.assertNotIn('products', body)
+        self.assertNotIn('landingPage', body)
+
+    async def test_video_only_goal_and_vcpm_pass_and_enums_checked(self):
+        sb = self.make([{'campaigns': {'success': [{'index': 0, 'campaignId': '77'}], 'error': []}}])
+        await sb.create_campaigns('alice', 'NA', '123',
+                                  [{'name': 'Video only', 'state': 'PAUSED', 'budget': 5, 'budgetType': 'DAILY',
+                                    'goal': 'BRAND_IMPRESSION_SHARE', 'costType': 'VCPM'}])
+        body = self.gateway.calls[0][5]['body']['campaigns'][0]
+        self.assertEqual(body['goal'], 'BRAND_IMPRESSION_SHARE')
+        self.assertEqual(body['costType'], 'VCPM')
+        sb2 = self.make()
+        with self.assertRaises(ValueError):
+            await sb2.create_campaigns('alice', 'NA', '123',
+                                       [{'name': 'Bad', 'state': 'PAUSED', 'budget': 5, 'budgetType': 'DAILY',
+                                         'goal': 'GROW_EVERYTHING'}])
+        with self.assertRaises(ValueError):
+            await sb2.create_campaigns('alice', 'NA', '123',
+                                       [{'name': 'Bad', 'state': 'PAUSED', 'budget': 5, 'budgetType': 'DAILY',
+                                         'costType': 'CPM'}])
+        self.assertEqual(self.gateway.calls, [])

@@ -202,6 +202,31 @@ class FamilyOperations:
             report_token_ok = isinstance(report_token, str) and bool(report_token)
             if not (report_types_ok or report_token_ok):
                 raise Rejected('getreports_requires_reporttypes_or_nexttoken')
+        if entry['group'] == 'seller_api_fulfillment_outbound' and entry['key'] in (
+                'PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/status',
+                'PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/packages/{packageId}'):
+            # 329 group A: the pinned 2026-07-04 model states both status
+            # enums in prose only (OrderStatus, ShipmentPackageStatus),
+            # with no JSON-schema enum for contract validation to enforce,
+            # so a bogus status would sail through prepare and die as a
+            # provider 400. Enforce the pinned value sets locally, before
+            # any Amazon call. deliveryTime/tracking shapes stay
+            # provider-validated beyond these local type checks.
+            body = payload.get('body')
+            if not isinstance(body, dict):
+                raise Rejected('outbound_write_requires_body')
+            if entry['key'].endswith('/status'):
+                if body.get('status') not in {'PROCESSING', 'COMPLETE', 'COMPLETE_PARTIAL',
+                                              'CANCELLED', 'UNFULFILLABLE', 'INVALID'}:
+                    raise Rejected('outbound_status_invalid')
+            else:
+                if body.get('status') not in {'PROCESSING', 'IN_TRANSIT', 'DELAYED',
+                                              'OUT_FOR_DELIVERY', 'DELIVERED', 'UNDELIVERABLE', 'EXPIRED'}:
+                    raise Rejected('outbound_package_status_invalid')
+                if 'deliveryTime' in body and not isinstance(body['deliveryTime'], str):
+                    raise Rejected('outbound_package_delivery_time_invalid')
+                if 'tracking' in body and not isinstance(body['tracking'], dict):
+                    raise Rejected('outbound_package_tracking_invalid')
         if policy.get('conditional_classifier') == 'bounded_inventory_batch':
             from .inventory_family import inventory_items
             policy['read_only'] = not any(item['update'] for item in inventory_items(payload.get('body')))
