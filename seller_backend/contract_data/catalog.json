@@ -211,7 +211,7 @@
       "source_sha256": "0e580208bf9814a83e49210e505daa55ce98a3a7e99eb9586a07114e2c03a77c"
     },
     "seller-bcd13aec4d0b8c052e28f30bcd3424ed7c91ae28788e3e0709cee3edc22056ab": {
-      "sha256": "af5caae0b81427e5bddb9c11129662dc80bd67be64cbca0326f4e61e0d31cdfa",
+      "sha256": "50b20200cb828ac5f9dc4f9f1a7709981a167d617942cca524b39cd81facc690",
       "source": "docs/references/official_models/aplus-content-api-model/aplusContent_2020-11-01.json",
       "source_sha256": "f72b6173d030b642c487dc29f31f466885502f91c1f623626ad8f639a1eb9e95"
     },

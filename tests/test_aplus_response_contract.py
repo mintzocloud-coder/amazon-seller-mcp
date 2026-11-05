@@ -255,5 +255,72 @@ class ListContentDocumentAsinRelationsResponseTests(unittest.TestCase):
             self._validate({})
 
 
+class SearchContentPublishRecordsResponseTests(unittest.TestCase):
+    """Check 78 (5 Nov 2026): searchContentPublishRecords failed with
+    family_response_contract_mismatch at publishRecordList.0.contentSubType
+    (validator minLength) -- Amazon returned 200 with contentSubType as an
+    EMPTY STRING. The model's own description says not every document type
+    has a subtype, so minLength 1 contradicts the model itself. Fix: drop
+    minLength from ContentSubType in the runtime A+ document and mark the
+    PublishRecord.contentSubType property x-nullable (null tolerated too).
+    """
+
+    _RECORD = {
+        "marketplaceId": "ATVPDKIKX0DER",
+        "locale": "en-US",
+        "asin": "B012345678",
+        "contentType": "EBC",
+        "contentReferenceKey": "test-key",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        entry = contract_catalog.get(
+            "seller_api_aplus_content",
+            "GET /aplus/2020-11-01/contentPublishRecords",
+        )
+        cls.contract = contract_catalog.contract(entry)
+
+    def _validate(self, payload):
+        self.contract.validate_response(
+            payload, status=200, content_type="application/json"
+        )
+
+    def test_empty_string_subtype_passes(self):
+        self._validate(
+            {"publishRecordList": [dict(self._RECORD, contentSubType="")]}
+        )
+
+    def test_null_subtype_passes(self):
+        self._validate(
+            {"publishRecordList": [dict(self._RECORD, contentSubType=None)]}
+        )
+
+    def test_real_subtype_passes(self):
+        self._validate(
+            {
+                "publishRecordList": [
+                    dict(self._RECORD, contentSubType="BRAND_STORY")
+                ]
+            }
+        )
+
+    def test_missing_asin_still_rejected(self):
+        record = dict(self._RECORD)
+        del record["asin"]
+        with self.assertRaises(ContractError):
+            self._validate({"publishRecordList": [record]})
+
+    def test_numeric_subtype_still_rejected(self):
+        with self.assertRaises(ContractError):
+            self._validate(
+                {"publishRecordList": [dict(self._RECORD, contentSubType=42)]}
+            )
+
+    def test_missing_publish_record_list_still_rejected(self):
+        with self.assertRaises(ContractError):
+            self._validate({})
+
+
 if __name__ == "__main__":
     unittest.main()
