@@ -41,6 +41,35 @@ class OrdersPiiTests(unittest.TestCase):
                 self.assertEqual(entry['model'], 'models/orders-api-model/ordersV0.json')
                 self.assertEqual(entry['provider'], 'seller')
 
+    def test_deprecated_pii_operations_build_only_with_explicit_opt_in(self):
+        # 5 Nov 2026 live probe: getOrderAddress failed at contract build
+        # ("Deprecated operation is outside rollout") because the pinned v0
+        # model marks these four reads deprecated — yet the 2026-01-01
+        # model has no PII equivalent, so the block made the deliberate
+        # group B wiring uncallable. The catalog opt-in restores it.
+        from seller_backend.contracts import ContractError, OperationContract
+        for key in PII_KEYS:
+            with self.subTest(key=key):
+                entry = contract_catalog.get('seller_api_orders', key)
+                self.assertIs(entry.get('allow_deprecated'), True)
+                contract = contract_catalog.contract(entry)
+                self.assertEqual(contract.method, 'GET')
+                self.assertEqual(contract.path, key[4:])
+                document = contract_catalog._document(entry['document_id'])
+                with self.assertRaises(ContractError):
+                    OperationContract(document, 'GET', key[4:])
+
+    def test_allow_deprecated_flag_is_narrow(self):
+        import json
+        from pathlib import Path
+        catalog = json.loads((Path(__file__).resolve().parents[1]
+                              / 'seller_backend/contract_data/catalog.json').read_text())
+        flagged = [(e['group'], e['key']) for e in catalog['entries']
+                   if e.get('allow_deprecated')]
+        self.assertEqual(len(flagged), 4)
+        for key in PII_KEYS:
+            self.assertIn(('seller_api_orders', key), flagged)
+
 
 if __name__ == '__main__':
     unittest.main()

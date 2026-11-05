@@ -99,7 +99,7 @@ class PreparedRequest:
 class OperationContract:
     """Validate one exact method/path selected by a backend-owned catalog."""
 
-    def __init__(self, document, method, path):
+    def __init__(self, document, method, path, allow_deprecated=False):
         if not isinstance(document, dict) or not (document.get('swagger') == '2.0' or str(document.get('openapi', '')).startswith('3.0.')):
             raise ContractError('Supported Swagger 2 or OpenAPI 3.0 contract required')
         self.document = _normalize(deepcopy(document))
@@ -112,7 +112,12 @@ class OperationContract:
             self.operation = route[method.lower()]
         except KeyError:
             raise ContractError('Operation absent from pinned contract') from None
-        if self.operation.get('deprecated'):
+        # A model-level `deprecated` flag blocks the operation by default.
+        # Catalog-selected operations may opt in explicitly with
+        # `allow_deprecated` — used only where the operation is deliberately
+        # registered and no newer replacement exists (329 group B: the four
+        # Orders v0 PII reads, whose 2026-01-01 model has no equivalent).
+        if self.operation.get('deprecated') and not allow_deprecated:
             raise ContractError('Deprecated operation is outside rollout')
         self.parameters = {}
         for item in route.get('parameters', []) + self.operation.get('parameters', []):
