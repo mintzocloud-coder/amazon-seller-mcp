@@ -190,5 +190,70 @@ class GetContentDocumentShallowResponseTests(unittest.TestCase):
             self._validate(payload)
 
 
+class ListContentDocumentAsinRelationsResponseTests(unittest.TestCase):
+    """Check 77 (5 Nov 2026): listContentDocumentAsinRelations failed
+    with family_response_contract_mismatch at asinMetadataSet.0.badgeSet
+    (validator type) -- Amazon returned 200 with badgeSet null (this
+    probe omits includedDataSet, so no metadata is returned). Same
+    pattern as Check 76: Amazon sends explicit nulls for unset fields.
+    Fix: all five optional AsinMetadata properties are x-nullable in
+    the runtime A+ document; the required `asin` stays strict.
+    """
+
+    _ASIN = "B012345678"  # synthetic 10-char ASIN shape
+
+    @classmethod
+    def setUpClass(cls):
+        entry = contract_catalog.get(
+            "seller_api_aplus_content",
+            "GET /aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins",
+        )
+        cls.contract = contract_catalog.contract(entry)
+
+    def _validate(self, payload):
+        self.contract.validate_response(
+            payload, status=200, content_type="application/json"
+        )
+
+    def test_null_badge_set_passes(self):
+        self._validate(
+            {"asinMetadataSet": [{"asin": self._ASIN, "badgeSet": None}]}
+        )
+
+    def test_all_optional_fields_null_pass(self):
+        self._validate(
+            {
+                "asinMetadataSet": [
+                    {
+                        "asin": self._ASIN,
+                        "badgeSet": None,
+                        "parent": None,
+                        "title": None,
+                        "imageUrl": None,
+                        "contentReferenceKeySet": None,
+                    }
+                ]
+            }
+        )
+
+    def test_null_asin_still_rejected(self):
+        with self.assertRaises(ContractError):
+            self._validate({"asinMetadataSet": [{"asin": None}]})
+
+    def test_wrong_type_badge_set_still_rejected(self):
+        with self.assertRaises(ContractError):
+            self._validate(
+                {
+                    "asinMetadataSet": [
+                        {"asin": self._ASIN, "badgeSet": "not-an-object"}
+                    ]
+                }
+            )
+
+    def test_missing_asin_metadata_set_still_rejected(self):
+        with self.assertRaises(ContractError):
+            self._validate({})
+
+
 if __name__ == "__main__":
     unittest.main()
