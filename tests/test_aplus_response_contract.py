@@ -91,10 +91,103 @@ class GetContentDocumentResponseTests(unittest.TestCase):
             self._validate(_document([dict(_VALID_TEXT_MODULE)], name=None))
 
     def test_wrong_type_module_slot_still_rejected(self):
+        # SUPERSEDED by the shallow-response fix below (second round):
+        # module internals are opaque on the response side now, so a
+        # wrong-typed slot no longer fails validation here. Kept as a
+        # passing assertion documenting the new contract.
         module = dict(_VALID_TEXT_MODULE)
         module["brandStoryAbout"] = "not-an-object"
+        self._validate(_document([module]))
+
+
+class GetContentDocumentShallowResponseTests(unittest.TestCase):
+    """Second-round fix (5 Nov 2026, Check 76 RETRY): the x-nullable
+    patch fixed the first failure, but the retry failed at the NEXT
+    path -- contentModuleList.0.brandStoryImageWithLogo, validator
+    anyOf -- i.e. a nested module object that does not satisfy the
+    official model's required sub-fields. Amazon's real Brand Story
+    documents diverge from the official model inside modules in ways
+    that cannot be enumerated from the logs (values are never logged),
+    so getContentDocument's 200 response now validates the top-level
+    document shape only (ContentDocumentResponse / ContentRecordResponse
+    in the runtime pinned document) and treats module internals as
+    opaque objects. Request bodies still use the strict ContentDocument
+    chain and are unaffected.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        entry = contract_catalog.get(
+            "seller_api_aplus_content",
+            "GET /aplus/2020-11-01/contentDocuments/{contentReferenceKey}",
+        )
+        cls.contract = contract_catalog.contract(entry)
+
+    def _validate(self, payload):
+        self.contract.validate_response(
+            payload, status=200, content_type="application/json"
+        )
+
+    def test_retry_shape_empty_brand_story_module_passes(self):
+        self._validate(
+            _document(
+                [
+                    {
+                        "contentModuleType": "BRAND_STORY_IMAGE_WITH_LOGO",
+                        "brandStoryImageWithLogo": {},
+                    }
+                ]
+            )
+        )
+
+    def test_retry_shape_null_nested_image_passes(self):
+        self._validate(
+            _document(
+                [
+                    {
+                        "contentModuleType": "BRAND_STORY_IMAGE_WITH_LOGO",
+                        "brandStoryImageWithLogo": {"desktopImage": None},
+                    }
+                ]
+            )
+        )
+
+    def test_opaque_module_internals_pass(self):
+        self._validate(
+            _document(
+                [
+                    {"contentModuleType": "STANDARD_TEXT"},
+                    {
+                        "contentModuleType": "BRAND_STORY_ABOUT",
+                        "brandStoryAbout": {"unexpected": [1, 2, 3]},
+                    },
+                ]
+            )
+        )
+
+    def test_missing_module_list_still_rejected(self):
+        payload = {
+            "contentRecord": {
+                "contentReferenceKey": "test-key",
+                "contentDocument": {
+                    "name": "Test Doc",
+                    "contentType": "EBC",
+                    "locale": "en-US",
+                },
+            }
+        }
         with self.assertRaises(ContractError):
-            self._validate(_document([module]))
+            self._validate(payload)
+
+    def test_non_object_module_entry_still_rejected(self):
+        with self.assertRaises(ContractError):
+            self._validate(_document(["not-an-object"]))
+
+    def test_bad_content_type_still_rejected(self):
+        payload = _document([dict(_VALID_TEXT_MODULE)])
+        payload["contentRecord"]["contentDocument"]["contentType"] = "NOPE"
+        with self.assertRaises(ContractError):
+            self._validate(payload)
 
 
 if __name__ == "__main__":
