@@ -14,7 +14,7 @@ def register_finance_tools(safe_tool, subject, gateway):
 
     @safe_tool()
     async def list_finance_transactions(payload: dict) -> dict:
-        """Read one page of seller transactions; original currencies remain separate. Payload requires region ('NA', 'EU' or 'FE') and posted_after (ISO 8601, at most 180 days before posted_before); or a related_identifier_name ('FINANCIAL_EVENT_GROUP_ID' or 'ORDER_ID') with its related_identifier_value instead of dates."""
+        """Read one page of seller transactions; original currencies remain separate. Payload requires region ('NA', 'EU' or 'FE') and posted_after (ISO 8601, at most 180 days before posted_before); or a related_identifier_name ('FINANCIAL_EVENT_GROUP_ID' or 'ORDER_ID') with its related_identifier_value instead of dates. Optional: posted_before, marketplace_id, transaction_status, next_token. There is no max_results_per_page parameter: the provider returns a fixed page; page with next_token."""
         return await finance.list_transactions(subject(), payload)
 
     @safe_tool()
@@ -29,12 +29,12 @@ def register_finance_tools(safe_tool, subject, gateway):
 
     @safe_tool()
     async def list_financial_events_by_group(payload: dict) -> dict:
-        """Read legacy financial events for one group under this seller's credentials."""
+        """Read legacy financial events for one group under this seller's credentials. Payload requires region ('NA', 'EU' or 'FE') and event_group_id ('financial_event_group_id' and 'group_id' are accepted aliases). Optional: posted_after/posted_before (ISO 8601), max_results_per_page, next_token."""
         return await finance.list_financial_events_by_group(subject(), payload)
 
     @safe_tool()
     async def list_financial_events_by_order(payload: dict) -> dict:
-        """Read legacy financial events for one order under this seller's credentials."""
+        """Read legacy financial events for one order under this seller's credentials. Payload requires region ('NA', 'EU' or 'FE') and order_id (3-7-7 format). Optional: max_results_per_page, next_token."""
         return await finance.list_financial_events_by_order(subject(), payload)
 
     @safe_tool()

@@ -132,7 +132,7 @@ POLICIES = {('seller_api_aplus_content', 'GET /aplus/2020-11-01/contentDocuments
                                                                                                                                      '/aplus/2020-11-01/contentDocuments/{contentReferenceKey}/asins',
                                                                                                                     'path_bindings': {'contentReferenceKey': 'path.contentReferenceKey'},
                                                                                                                     'query_bindings': {'marketplaceId': 'query.marketplaceId'}},
-                                                                                                       'notes': 'Replaces '
+                                                                                                       'notes': 'HIGH-SEVERITY change-control: Replaces '
                                                                                                                 'the '
                                                                                                                 'complete '
                                                                                                                 'ASIN '
