@@ -314,13 +314,18 @@ class Gateway:
         if policy != expected_policy:raise ValueError('Family policy mismatch')
         if prepared != expected:raise ValueError('Family request mismatch')
         connection=await self.families.authorize(subject,payload,entry,policy)
+        # Grantless authorize returns a GrantlessAuthority dataclass, not a
+        # connection dict: it exposes external_id as a property, so
+        # connection['external_id'] raises TypeError here and every grantless
+        # family call fails before any Amazon request. Normalize once.
+        external_id = connection['external_id'] if isinstance(connection, dict) else connection.external_id
         provider=entry['provider'];region=payload['region'];c=self.config
         from .grantless_family import is_grantless, fence as grantless_fence
         grantless=is_grantless(policy)
-        refresh='' if grantless else self.store.token(subject,provider,region,seller_id=connection['external_id'])
+        refresh='' if grantless else self.store.token(subject,provider,region,seller_id=external_id)
         prefix=f"{provider}:{region}:family:{entry['operation']}"
-        buckets=([(prefix+':application:'+connection['external_id'],policy['rate'],policy['burst'])]
-                 if grantless else [(prefix+':account:'+connection['external_id'],policy['rate'],policy['burst']),
+        buckets=([(prefix+':application:'+external_id,policy['rate'],policy['burst'])]
+                 if grantless else [(prefix+':account:'+external_id,policy['rate'],policy['burst']),
                                     (prefix+':application',policy['rate'],policy['burst'])])
         wait=reserve(self.store.engine,buckets)
         if wait>0:raise Retryable('local_quota',delay=wait)
