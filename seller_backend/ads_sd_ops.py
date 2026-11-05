@@ -19,15 +19,28 @@ pinned SD schemas state no universal bid/budget floor, so provider
 marketplace limits govern. Local bounds are spec batch sizes and string
 lengths only.
 
-Deliberately UNWIRED: GET /v2/reports/{reportId}/download. It returns a
-signed download URL, a bearer secret; the pinned policy itself says signed
-redirect URLs must never be exposed or followed through authenticated
-transport, and no worker-only download contract (like the SP report
-contract) exists for SD. The status endpoint is wired with URL keys stripped.
+Report download is WORKER-ONLY: GET /v2/reports/{reportId}/download
+returns a 307 redirect whose Location is an AWS S3 path expiring after 30
+seconds (pinned SD model). report_download_contract captures that Location
+without following it and validates it against the operator-configured
+download host allowlist; the location is a bearer secret and is never
+returned in an MCP result or log. The status endpoint is wired with URL
+keys stripped. The worker fetch (gateway.ads_sd_report_rows) streams the
+contract location unauthenticated, redirects off, byte-capped, and
+decodes with decode_sd_report. SD report creation via the deprecated v2
+POST /sd/{recordType}/report is deliberately NOT wired (deprecated
+endpoint; the project's rule bars deprecated APIs without a documented
+compatibility requirement) — the v2 status/contract/fetch pieces remain
+for v2 reportIds obtained outside this tree, while new SD reporting
+goes through Reporting v3 (create_report kinds sd_campaigns/sd_ad_groups/
+sd_targets in ads_ops).
 """
 import json
+import math
 import re
-from datetime import datetime
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit
 
 from .errors import Rejected, UncertainWrite
 
@@ -130,6 +143,86 @@ def _strip_urls(data):
     return {key: value for key, value in data.items() if 'url' not in key.lower()}
 
 
+# Pinned SD model: the download redirect Location is an AWS S3 path, not a
+# CloudFront distribution, so the S3 branch of the AdsOps host pattern is
+# required here even when the operator allowlist also holds CloudFront hosts.
+_SD_S3_HOST = r'(?:[a-z0-9][a-z0-9.-]{0,61}\.)?s3(?:[.-](?:[a-z]{2}(?:-gov)?-[a-z]+-\d|external-1))?\.amazonaws\.com'
+
+
+@dataclass(frozen=True)
+class SdReportDownloadContract:
+    # Signed locations are bearer <redacted> and intentionally absent from repr/status.
+    location: str = field(repr=False)
+    issued_at: datetime
+    expires_at: datetime
+    max_compressed_bytes: int = 10_000_000
+    max_uncompressed_bytes: int = 50_000_000
+    follow_redirects: bool = False
+    send_authorization: bool = False
+
+    def is_fresh(self, now=None):
+        """True only while the 30-second S3 path is still usable."""
+        now = now or datetime.now(timezone.utc)
+        return now < self.expires_at
+
+
+def validate_sd_download_location(location, download_hosts):
+    """Validate an SD download redirect Location. Raises Rejected, never a URL.
+
+    Mirrors the SP report contract's URL rules, plus the SD-specific S3-only
+    host requirement from the pinned model. The caller (worker) must still
+    fetch within the 30-second expiry; validation alone does not extend it.
+    """
+    if (not isinstance(location, str) or not location or len(location) > 16384
+            or any(ord(char) < 33 or ord(char) == 127 for char in location) or '\\' in location):
+        raise Rejected('invalid_sd_report_location')
+    try:
+        parts = urlsplit(location)
+        valid = (parts.scheme == 'https' and parts.hostname in download_hosts
+                 and re.fullmatch(_SD_S3_HOST, parts.hostname) is not None
+                 and not parts.username and not parts.password and parts.port is None
+                 and parts.netloc == parts.hostname and not parts.fragment and bool(parts.path))
+    except (ValueError, TypeError, AttributeError):
+        valid = False
+    if not valid:
+        raise Rejected('invalid_sd_report_location')
+    return location
+
+
+def decode_sd_report(payload, *, max_bytes=10_000_000, max_uncompressed_bytes=50_000_000, max_rows=100000):
+    """Decode bounded SD v2 report bytes into a list of row dicts.
+
+    The pinned SD model does not state the v2 file encoding, so both
+    sponsored-ads report encodings are accepted, nothing else: GZIP_JSON
+    (via the shared decode_report) or plain JSON. Either way the result
+    must be a list of dict rows within the caps, with finite floats;
+    anything else fails closed. The worker fetch (gateway) enforces the
+    same byte cap on the wire before this runs.
+    """
+    if not isinstance(payload, bytes) or not payload or len(payload) > max_bytes:
+        raise ValueError('SD report size exceeded')
+    try:
+        from .ads_ops import decode_report
+        return decode_report(payload, max_compressed_bytes=max_bytes,
+                             max_uncompressed_bytes=max_uncompressed_bytes, max_rows=max_rows)
+    except ValueError:
+        pass
+    def reject_constant(value):
+        raise ValueError('Nonfinite SD report value')
+    def finite_float(value):
+        parsed = float(value)
+        if not math.isfinite(parsed):
+            raise ValueError('Nonfinite SD report value')
+        return parsed
+    try:
+        data = json.loads(payload, parse_constant=reject_constant, parse_float=finite_float)
+    except (UnicodeError, RecursionError, ValueError) as exc:
+        raise ValueError('Invalid SD report payload') from exc
+    if not isinstance(data, list) or len(data) > max_rows or any(not isinstance(row, dict) for row in data):
+        raise ValueError('Bounded SD report row array required')
+    return data
+
+
 class SponsoredDisplayOps:
     """SD adapter. Constructed with the shared AdsOps instance (gateway.sd)."""
 
@@ -137,10 +230,12 @@ class SponsoredDisplayOps:
         self._sp = sp
 
     async def _request(self, subject, region, profile_id, method, path, *, body=None,
-                       media_type=None, accept_type=None, params=None, before_send=None):
+                       media_type=None, accept_type=None, params=None, before_send=None,
+                       capture_redirect=False):
         return await self._sp._request(subject, region, profile_id, method, path, body=body,
                                        media_type=media_type, accept_type=accept_type,
-                                       params=params, before_send=before_send)
+                                       params=params, before_send=before_send,
+                                       capture_redirect=capture_redirect)
 
     # -- shared parsing -------------------------------------------------------------
     def _array_outcomes(self, data, id_key, items):
@@ -592,11 +687,35 @@ class SponsoredDisplayOps:
         return await self._get_list(subject, region, profile_id,
                                     '/sd/brandSafety/' + _sd_str_id(request_id) + '/results', 'results', params)
 
-    # -- reports (status only; download deliberately unwired) ----------------------------------
+    # -- reports (status + worker-only download contract) ----------------------------------
     async def report_status(self, subject, region, profile_id, report_id):
         data = await self._request(subject, region, profile_id, 'GET', '/v2/reports/' + _sd_str_id(report_id),
                                    media_type=JSON_MEDIA)
         return _strip_urls(_object(data))
+
+    async def report_download_contract(self, subject, region, profile_id, report_id):
+        """Worker-only contract. Never expose the location in an MCP result or log.
+
+        Pinned SD model: GET /v2/reports/{reportId}/download answers 307
+        with a Location header holding an AWS S3 path that expires after 30
+        seconds. The transport captures the redirect instead of following it
+        (follow_redirects=False, no auth/cookies on the later worker fetch);
+        if the path expires before the worker downloads, a new report request
+        must be created — the contract is never refreshed or re-fetched here.
+        Consumer MUST stream with the byte caps, no auth/cookies, redirects
+        off, trust_env=False and a bounded timeout, and decode with bounded
+        expansion (see the SP worker consumer in gateway.ads_report_rows).
+        Exact allowed S3 hosts are operator configuration, never tool arguments.
+        """
+        data = await self._request(subject, region, profile_id, 'GET',
+                                   '/v2/reports/' + _sd_str_id(report_id) + '/download',
+                                   media_type=JSON_MEDIA, capture_redirect=True)
+        if not isinstance(data, dict) or data.get('status_code') != 307:
+            raise Rejected('invalid_sd_report_download_response')
+        location = validate_sd_download_location(data.get('location'), self._sp.download_hosts)
+        issued_at = datetime.now(timezone.utc)
+        return SdReportDownloadContract(location=location, issued_at=issued_at,
+                                        expires_at=issued_at + timedelta(seconds=30))
 
     # -- recommendations -----------------------------------------------------------------------
     async def targets_recommendations(self, subject, region, profile_id, request):

@@ -49,4 +49,5 @@ def contract(entry):
     selected = get(entry.get('group'), entry.get('key'))
     if entry != selected:
         raise ContractError('Catalog entry mismatch')
-    return OperationContract(_document(selected['document_id']), selected['method'], selected['path'])
+    return OperationContract(_document(selected['document_id']), selected['method'], selected['path'],
+                             allow_deprecated=bool(selected.get('allow_deprecated')))

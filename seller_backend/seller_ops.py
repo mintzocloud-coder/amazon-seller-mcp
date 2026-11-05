@@ -27,6 +27,13 @@ OPERATIONS = (
     ('getCatalogItem', 'GET', r'/catalog/2022-04-01/items/[A-Z0-9]{10}', 2, 2),
     ('getItemOffers', 'GET', r'/products/pricing/v0/items/[A-Z0-9]{10}/offers', .5, 1),
     ('getMyFeesEstimateForASIN', 'POST', r'/products/fees/v0/items/[A-Z0-9]{10}/feesEstimate', 1, 2),
+    # Customer Feedback API v2024-06-01. Conservative local quota from the
+    # family policy table (no pinned usage plan published): 0.1/s, burst 1.
+    ('getItemBrowseNode', 'GET', r'/customerFeedback/2024-06-01/items/[A-Z0-9]{10}/browseNode', .1, 1),
+    ('getBrowseNodeReviewTopics', 'GET', r'/customerFeedback/2024-06-01/browseNodes/[^/?#]+/reviews/topics', .1, 1),
+    ('getBrowseNodeReviewTrends', 'GET', r'/customerFeedback/2024-06-01/browseNodes/[^/?#]+/reviews/trends', .1, 1),
+    ('getBrowseNodeReturnTopics', 'GET', r'/customerFeedback/2024-06-01/browseNodes/[^/?#]+/returns/topics', .1, 1),
+    ('getBrowseNodeReturnTrends', 'GET', r'/customerFeedback/2024-06-01/browseNodes/[^/?#]+/returns/trends', .1, 1),
     ('getReports', 'GET', r'/reports/2021-06-30/reports', .0222, 10),
     ('getReport', 'GET', r'/reports/2021-06-30/reports/[^/?#]+', 2, 15),
     ('getReportDocument', 'GET', r'/reports/2021-06-30/documents/[^/?#]+', .0167, 15),
@@ -62,12 +69,66 @@ REPORT_TYPES['GET_MERCHANTS_LISTINGS_FYP_REPORT'] = {
 # before any download — the analyzer existed but could never run.
 REPORT_TYPES['GET_FBA_FULFILLMENT_CUSTOMER_RETURNS_DATA'] = {
     'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
+# MFN returns (Wave 1, 4 Nov 2026): roles mirror the FBA returns entry —
+# not separately verified against the Role Mappings page; the gate
+# admits the type and the provider arbitrates eligibility, as with the
+# performance report types below. The analyzer never mixes this file
+# with FBA returns: FBA rows are received items, MFN rows are requests.
+REPORT_TYPES['GET_FLAT_FILE_RETURNS_DATA_BY_RETURN_DATE'] = {
+    'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
 REPORT_TYPES['GET_SALES_AND_TRAFFIC_REPORT'] = {
     'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
 REPORT_TYPES['GET_V2_SETTLEMENT_REPORT_DATA_FLAT_FILE_V2'] = {
     'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
 REPORT_TYPES['GET_V2_SETTLEMENT_REPORT_DATA_FLAT_FILE'] = {
     'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
+# Performance reports (Wave 1 report-type role read, 4 Nov 2026): roles
+# sourced from the official Performance Reports page
+# (developer-docs.amazon/sp-api/docs/report-type-values-performance),
+# which lists FEEDBACK under Selling Partner Insights + Amazon
+# Fulfillment and V2 under Selling Partner Insights, each with
+# Availability: Sellers and no region restriction. Roles are any-of
+# (per the Role Mappings page: at least one listed role grants access);
+# neither role is configured for SEEANS today, so live calls will 403
+# with cause until a role lands — the gate admits the types, the
+# provider arbitrates eligibility, exactly like the Customer Feedback
+# methods above. Regions note: the gap doc's older "US-store-only per
+# release notes" line for V2 is superseded here — the current official
+# page states no region restriction, and the regions tuple gates
+# gateway regions (NA/EU/FE), not marketplaces. V1 (XML, same Selling
+# Partner Insights role, now confirmed on the same page) is deliberately
+# not added: the Wave 1 item names V2 + FEEDBACK only.
+REPORT_TYPES['GET_SELLER_FEEDBACK_DATA'] = {
+    'restricted': False, 'roles': ('Selling Partner Insights', 'Amazon Fulfillment'), 'regions': ('NA', 'EU', 'FE')}
+REPORT_TYPES['GET_V2_SELLER_PERFORMANCE_REPORT'] = {
+    'restricted': False, 'roles': ('Selling Partner Insights',), 'regions': ('NA', 'EU', 'FE')}
+# FBA detail reports (Wave 1, 4 Nov 2026): roles mirror the FBA returns
+# entry — not separately verified against the Role Mappings page; the
+# gate admits the types and the provider arbitrates eligibility, as
+# with the MFN returns entry above. Storage-fee and removal-detail
+# report types are NOT admitted here: their analyzers were not built
+# (no verified file-header source), so admitting them would only let
+# a download through with no analysis behind it.
+REPORT_TYPES['GET_AFN_INVENTORY_DATA'] = {
+    'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
+REPORT_TYPES['GET_FBA_INVENTORY_PLANNING_DATA'] = {
+    'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
+REPORT_TYPES['GET_FBA_REIMBURSEMENTS_DATA'] = {
+    'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
+REPORT_TYPES['GET_FBA_STORAGE_FEE_CHARGES_DATA'] = {
+    'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
+REPORT_TYPES['GET_FBA_FULFILLMENT_REMOVAL_ORDER_DETAIL_DATA'] = {
+    'restricted': False, 'roles': _LISTING_ROLES, 'regions': ('NA', 'EU', 'FE')}
+# Storage + removal (Wave 1 completion, 4 Nov 2026): official roles
+# per the FBA report-type page are Pricing + Amazon Fulfillment for
+# both types; Pricing is the SEEANS-configured role inside
+# _LISTING_ROLES, so the gate set is consistent with it, and the
+# provider still arbitrates. Planning correction from the same page:
+# its official role is Amazon Fulfillment ONLY — SEEANS does not have
+# it configured, so planning live calls will 403 with cause until the
+# SPP role lands (the gate entry above stays, as the gate admits and
+# the provider arbitrates; the live expectation is now stated here,
+# not hidden).
 for _name, _role, _regions in (
     ('GET_FLAT_FILE_ACTIONABLE_ORDER_DATA_SHIPPING', 'Direct to Consumer Shipping (Restricted)', ('NA', 'EU', 'FE')),
     ('GET_ORDER_REPORT_DATA_SHIPPING', 'Direct to Consumer Shipping (Restricted)', ('NA', 'EU', 'FE')),
@@ -305,6 +366,48 @@ class SellerOperations:
                    'Identifier': _text(payload['identifier'], 'identifier', 100), 'PriceToEstimateFees': price}
         await self._market(subject, payload)
         return await self._request(subject, payload, 'POST', '/products/fees/v0/items/' + asin + '/feesEstimate', body={'FeesEstimateRequest': request})
+
+    # -- Customer Feedback API v2024-06-01 (read-only) -------------------------
+    # Response shapes follow docs/references/official_models/
+    # customer-feedback-api-model/customerFeedback_2024-06-01.json.
+    # marketplaceIds is passed so gateway seller resolution stays
+    # single-marketplace; eligibility/roles are NOT asserted here and are
+    # settled by the provider response (403 surfaces as Rejected upstream,
+    # where category tools turn it into an unavailable-with-cause section).
+
+    async def get_item_browse_node(self, subject, payload):
+        _fields(payload, {'asin'}, {'asin'})
+        asin = _text(payload['asin'], 'asin', 10, r'[A-Z0-9]{10}')
+        await self._market(subject, payload)
+        result = await self._request(subject, payload, 'GET',
+                                     '/customerFeedback/2024-06-01/items/' + asin + '/browseNode',
+                                     params={'marketplaceIds': payload['marketplace_id']})
+        if not isinstance(result, dict):
+            raise Rejected('invalid_feedback_response')
+        body = result.get('payload', result)
+        if not isinstance(body, dict) or not isinstance(body.get('browseNodeId'), str):
+            raise Rejected('invalid_feedback_response')
+        return result
+
+    async def _browse_node_feedback(self, subject, payload, section):
+        _fields(payload, {'browse_node_id'}, {'browse_node_id'})
+        node = _text(payload['browse_node_id'], 'browse_node_id', 100)
+        await self._market(subject, payload)
+        return await self._request(subject, payload, 'GET',
+                                   '/customerFeedback/2024-06-01/browseNodes/' + quote(node, safe='') + '/' + section,
+                                   params={'marketplaceIds': payload['marketplace_id']})
+
+    async def get_browse_node_review_topics(self, subject, payload):
+        return await self._browse_node_feedback(subject, payload, 'reviews/topics')
+
+    async def get_browse_node_review_trends(self, subject, payload):
+        return await self._browse_node_feedback(subject, payload, 'reviews/trends')
+
+    async def get_browse_node_return_topics(self, subject, payload):
+        return await self._browse_node_feedback(subject, payload, 'returns/topics')
+
+    async def get_browse_node_return_trends(self, subject, payload):
+        return await self._browse_node_feedback(subject, payload, 'returns/trends')
 
     async def list_reports(self, subject, payload):
         _fields(payload, {'report_types', 'statuses', 'page_size', 'created_since', 'created_until', 'next_token'})

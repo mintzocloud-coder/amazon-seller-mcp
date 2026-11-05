@@ -227,6 +227,8 @@ def build_app(config,store,verifier=None,transport=None,auth_provider=None):
     register_family_tools(safe_tool,subject,store,gateway)
     from .research_tools import register_research_tools
     register_research_tools(mcp,gateway,subject,safe_tool)
+    from .category_tools import register_category_tools
+    register_category_tools(mcp,gateway,subject,safe_tool)
 
     @safe_tool()
     def account_setup_status() -> dict:

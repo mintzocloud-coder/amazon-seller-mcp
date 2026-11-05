@@ -410,8 +410,8 @@
       "operations": 2,
       "status": "not_implemented",
       "operation_keys": [
-        "GET /catalog/v0/categories",
-        "GET /catalog/2022-04-01/items"
+        "GET /catalog/2022-04-01/items",
+        "GET /catalog/2022-04-01/items/{asin}"
       ],
       "requirements": [
         "company/profile/region authorization",
@@ -608,7 +608,7 @@
     },
     {
       "name": "seller_api_fulfillment_inbound",
-      "operations": 39,
+      "operations": 45,
       "status": "not_implemented",
       "operation_keys": [
         "POST /inbound/fba/2024-03-20/inboundPlans",
@@ -649,7 +649,13 @@
         "PUT /inbound/fba/2024-03-20/items/compliance",
         "POST /inbound/fba/2024-03-20/items/labels",
         "GET /inbound/fba/2024-03-20/items/prepDetails",
-        "POST /inbound/fba/2024-03-20/items/prepDetails"
+        "POST /inbound/fba/2024-03-20/items/prepDetails",
+        "GET /inbound/fba/2024-03-20/inboundPlans",
+        "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}",
+        "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/items",
+        "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}",
+        "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/items",
+        "GET /inbound/fba/2024-03-20/operations/{operationId}"
       ],
       "requirements": [
         "company/profile/region authorization",
@@ -662,14 +668,18 @@
     },
     {
       "name": "seller_api_fulfillment_outbound",
-      "operations": 5,
+      "operations": 9,
       "status": "not_implemented",
       "operation_keys": [
         "POST /fulfillment/outbound/2026-07-04/previews",
         "POST /fulfillment/outbound/2026-07-04/offers",
         "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/cancel",
         "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}",
-        "POST /fulfillment/outbound/2026-07-04/orders"
+        "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/status",
+        "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/packages/{packageId}",
+        "POST /fulfillment/outbound/2026-07-04/orders",
+        "GET /fulfillment/outbound/2026-07-04/orders",
+        "GET /fulfillment/outbound/2026-07-04/orders/{orderId}"
       ],
       "requirements": [
         "company/profile/region authorization",
@@ -763,7 +773,7 @@
     },
     {
       "name": "seller_api_messaging",
-      "operations": 11,
+      "operations": 13,
       "status": "not_implemented",
       "operation_keys": [
         "GET /messaging/v1/orders/{amazonOrderId}",
@@ -776,7 +786,9 @@
         "GET /messaging/v1/orders/{amazonOrderId}/attributes",
         "POST /messaging/v1/orders/{amazonOrderId}/messages/digitalAccessKey",
         "POST /messaging/v1/orders/{amazonOrderId}/messages/unexpectedProblem",
-        "POST /messaging/v1/orders/{amazonOrderId}/messages/invoice"
+        "POST /messaging/v1/orders/{amazonOrderId}/messages/invoice",
+        "POST /messaging/v1/orders/{amazonOrderId}/messages/amazonMotors",
+        "POST /messaging/v1/orders/{amazonOrderId}/messages/negativeFeedbackRemoval"
       ],
       "requirements": [
         "company/profile/region authorization",
@@ -813,7 +825,7 @@
     },
     {
       "name": "seller_api_orders",
-      "operations": 6,
+      "operations": 10,
       "status": "not_implemented",
       "operation_keys": [
         "POST /orders/v0/orders/{orderId}/shipment",
@@ -821,7 +833,11 @@
         "PATCH /orders/v0/orders/{orderId}/regulatedInfo",
         "POST /orders/v0/orders/{orderId}/shipmentConfirmation",
         "GET /orders/2026-01-01/orders",
-        "GET /orders/2026-01-01/orders/{orderId}"
+        "GET /orders/2026-01-01/orders/{orderId}",
+        "GET /orders/v0/orders/{orderId}/address",
+        "GET /orders/v0/orders/{orderId}/buyerInfo",
+        "GET /orders/v0/orders/{orderId}/orderItems",
+        "GET /orders/v0/orders/{orderId}/orderItems/buyerInfo"
       ],
       "requirements": [
         "company/profile/region authorization",
@@ -834,11 +850,12 @@
     },
     {
       "name": "seller_api_product_fees",
-      "operations": 2,
+      "operations": 3,
       "status": "not_implemented",
       "operation_keys": [
         "POST /products/fees/v0/listings/{SellerSKU}/feesEstimate",
-        "POST /products/fees/v0/feesEstimate"
+        "POST /products/fees/v0/feesEstimate",
+        "POST /products/fees/v0/items/{Asin}/feesEstimate"
       ],
       "requirements": [
         "company/profile/region authorization",
@@ -851,12 +868,13 @@
     },
     {
       "name": "seller_api_product_pricing",
-      "operations": 7,
+      "operations": 8,
       "status": "not_implemented",
       "operation_keys": [
         "GET /products/pricing/v0/price",
         "GET /products/pricing/v0/competitivePrice",
         "GET /products/pricing/v0/listings/{SellerSKU}/offers",
+        "GET /products/pricing/v0/items/{Asin}/offers",
         "POST /batches/products/pricing/v0/itemOffers",
         "POST /batches/products/pricing/v0/listingOffers",
         "POST /batches/products/pricing/2022-05-01/offer/featuredOfferExpectedPrice",
@@ -993,10 +1011,11 @@
     },
     {
       "name": "seller_api_sellers",
-      "operations": 1,
+      "operations": 2,
       "status": "not_implemented",
       "operation_keys": [
-        "GET /sellers/v1/account"
+        "GET /sellers/v1/account",
+        "GET /sellers/v1/marketplaceParticipations"
       ],
       "requirements": [
         "company/profile/region authorization",
@@ -1195,6 +1214,22 @@
       "status": "not_implemented",
       "operation_keys": [
         "GET /catalog/2024-11-01/automotive/vehicles"
+      ],
+      "requirements": [
+        "company/profile/region authorization",
+        "exact pinned schema validation and bounded pagination",
+        "account/application rate control",
+        "write idempotency, lease guards and operation-specific readback",
+        "no token/secret exposure",
+        "no real messages or financial actions during implementation"
+      ]
+    },
+    {
+      "name": "seller_api_fba_inventory",
+      "operations": 1,
+      "status": "not_implemented",
+      "operation_keys": [
+        "GET /fba/inventory/v1/summaries"
       ],
       "requirements": [
         "company/profile/region authorization",
@@ -5090,6 +5125,20 @@
       "operation": "getAccount",
       "method": "GET",
       "path": "/sellers/v1/account",
+      "model": "models/sellers-api-model/sellers.json",
+      "implementation_status": "pending",
+      "rollout_exclusion": null,
+      "target_tool": "seller_api_sellers",
+      "internal_only": false,
+      "needs_implementation": true,
+      "needs_contract_semantic_review": true,
+      "live_verified": false
+    },
+    {
+      "provider": "SP-API",
+      "operation": "getMarketplaceParticipations",
+      "method": "GET",
+      "path": "/sellers/v1/marketplaceParticipations",
       "model": "models/sellers-api-model/sellers.json",
       "implementation_status": "pending",
       "rollout_exclusion": null,
@@ -9016,6 +9065,34 @@
       "target_tool": "ads_api_sponsored_display",
       "needs_implementation": true,
       "internal_only": false,
+      "needs_contract_semantic_review": true,
+      "live_verified": false
+    },
+    {
+      "provider": "SP-API",
+      "operation": "createAmazonMotors",
+      "method": "POST",
+      "path": "/messaging/v1/orders/{amazonOrderId}/messages/amazonMotors",
+      "model": "models/messaging-api-model/messaging_mirror_v1_fragment.json",
+      "implementation_status": "implemented",
+      "rollout_exclusion": null,
+      "target_tool": "seller_api_messaging",
+      "internal_only": false,
+      "needs_implementation": true,
+      "needs_contract_semantic_review": true,
+      "live_verified": false
+    },
+    {
+      "provider": "SP-API",
+      "operation": "createNegativeFeedbackRemoval",
+      "method": "POST",
+      "path": "/messaging/v1/orders/{amazonOrderId}/messages/negativeFeedbackRemoval",
+      "model": "models/messaging-api-model/messaging_mirror_v1_fragment.json",
+      "implementation_status": "implemented",
+      "rollout_exclusion": null,
+      "target_tool": "seller_api_messaging",
+      "internal_only": false,
+      "needs_implementation": true,
       "needs_contract_semantic_review": true,
       "live_verified": false
     }

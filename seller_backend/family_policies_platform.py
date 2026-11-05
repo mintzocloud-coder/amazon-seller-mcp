@@ -1336,6 +1336,102 @@ POLICIES = {('seller_api_application_integrations', 'POST /appIntegrations/2024-
                                                                                                    'the '
                                                                                                    'buyer an '
                                                                                                    'invoice'},
+ ('seller_api_messaging', 'POST /messaging/v1/orders/{amazonOrderId}/messages/amazonMotors'): {'read_only': False,
+                                                                                              'rate': 1.0,
+                                                                                              'burst': 5,
+                                                                                              'quota_source': 'docs/references/official_models/messaging-api-model/messaging_mirror_v1_fragment.json#createAmazonMotors '
+                                                                                                                              'usage plan (mirror-sourced, NOT official)',
+                                                                                              'authority': 'seller',
+                                                                                              'sensitive_response': True,
+                                                                                              'response_mode': 'redacted',
+                                                                                              'constraints': ['Require '
+                                                                                                                              'explicit '
+                                                                                                                              'requested '
+                                                                                                                              'action '
+                                                                                                                              'and '
+                                                                                                                              'durable '
+                                                                                                                              'idempotency; '
+                                                                                                                              'never '
+                                                                                                                              'replay '
+                                                                                                                              'an '
+                                                                                                                              'uncertain '
+                                                                                                                              'write.',
+                                                                                                                              'Provider '
+                                                                                                                              'acceptance '
+                                                                                                                              'or '
+                                                                                                                              'a '
+                                                                                                                              'receipt '
+                                                                                                                              'is '
+                                                                                                                              'not '
+                                                                                                                              'proof '
+                                                                                                                              'of '
+                                                                                                                              'completed '
+                                                                                                                              'business '
+                                                                                                                              'effect.',
+                                                                                                                              'Live '
+                                                                                                                              'use '
+                                                                                                                              'needs '
+                                                                                                                              'the '
+                                                                                                                              'Buyer '
+                                                                                                                              'Communication '
+                                                                                                                              'role '
+                                                                                                                              'and '
+                                                                                                                              'a '
+                                                                                                                              'real '
+                                                                                                                              'buyer '
+                                                                                                                              'case; '
+                                                                                                                              'never '
+                                                                                                                              'probe-send.'],
+                                                                                              'communication': True,
+                                                                                              'notes': 'MIRROR-SOURCED (absent from the current official v1 model): sends an Amazon Motors message to a buyer, optionally with attachments. Path and attachments body shape from SDKs generated from an earlier v1 revision. Live call is the arbiter; a 404/400 means the operation does not exist in the current API.'},
+ ('seller_api_messaging', 'POST /messaging/v1/orders/{amazonOrderId}/messages/negativeFeedbackRemoval'): {'read_only': False,
+                                                                                                          'rate': 1.0,
+                                                                                                          'burst': 5,
+                                                                                                          'quota_source': 'docs/references/official_models/messaging-api-model/messaging_mirror_v1_fragment.json#createNegativeFeedbackRemoval '
+                                                                                                                                          'usage plan (mirror-sourced, NOT official)',
+                                                                                                          'authority': 'seller',
+                                                                                                          'sensitive_response': True,
+                                                                                                          'response_mode': 'redacted',
+                                                                                                          'constraints': ['Require '
+                                                                                                                                          'explicit '
+                                                                                                                                          'requested '
+                                                                                                                                          'action '
+                                                                                                                                          'and '
+                                                                                                                                          'durable '
+                                                                                                                                          'idempotency; '
+                                                                                                                                          'never '
+                                                                                                                                          'replay '
+                                                                                                                                          'an '
+                                                                                                                                          'uncertain '
+                                                                                                                                          'write.',
+                                                                                                                                          'Provider '
+                                                                                                                                          'acceptance '
+                                                                                                                                          'or '
+                                                                                                                                          'a '
+                                                                                                                                          'receipt '
+                                                                                                                                          'is '
+                                                                                                                                          'not '
+                                                                                                                                          'proof '
+                                                                                                                                          'of '
+                                                                                                                                          'completed '
+                                                                                                                                          'business '
+                                                                                                                                          'effect.',
+                                                                                                                                          'Live '
+                                                                                                                                          'use '
+                                                                                                                                          'needs '
+                                                                                                                                          'the '
+                                                                                                                                          'Buyer '
+                                                                                                                                          'Communication '
+                                                                                                                                          'role '
+                                                                                                                                          'and '
+                                                                                                                                          'a '
+                                                                                                                                          'real '
+                                                                                                                                          'buyer '
+                                                                                                                                          'case; '
+                                                                                                                                          'never '
+                                                                                                                                          'probe-send.'],
+                                                                                                          'communication': True,
+                                                                                                          'notes': 'MIRROR-SOURCED (absent from the current official v1 model): sends a message to a buyer requesting removal of negative feedback. Path and bodyless shape from SDKs generated from an earlier v1 revision. Live call is the arbiter; a 404/400 means the operation does not exist in the current API.'},
  ('seller_api_notifications', 'GET /notifications/v1/subscriptions'): {'read_only': True,
                                                                        'rate': 1.0,
                                                                        'burst': 5,

@@ -10,8 +10,8 @@ def test_fulfillment_plan_has_explicit_complete_policy_coverage():
     groups = {group for group, _ in POLICIES}
     expected = {(g['name'], key) for g in plan['groups'] if g['name'] in groups for key in g['operation_keys']}
     assert set(POLICIES) == expected
-    assert len(groups) == 11
-    assert len(POLICIES) == 127
+    assert len(groups) == 12
+    assert len(POLICIES) == 138
     for policy in POLICIES.values():
         assert isinstance(policy['read_only'], bool)
         assert policy['authority'] == 'seller'

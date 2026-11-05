@@ -69,7 +69,7 @@ class FamilyIntegrationTests(unittest.TestCase):
 
     def test_all_family_interfaces_have_fixed_operation_enum(self):
         self.assertEqual(set(groups()), set(self.tools))
-        self.assertEqual(46, len(self.tools))
+        self.assertEqual(47, len(self.tools))
         for group, fn in self.tools.items():
             self.assertEqual(set(operations(group)), set(fn.__annotations__['operation'].__args__))
         self.assertFalse(self.calls)
@@ -184,3 +184,51 @@ class FamilyIntegrationTests(unittest.TestCase):
                 operation='GET /orders/v0/orders/{orderId}/regulatedInfo', region='NA',
                 payload={'path_parameters': {'orderId': '111-1111111-1111111'}})
         self.assertFalse([r for r in self.calls if 'regulatedInfo' in r.url.path])
+
+
+class GrantlessFamilyRequestTests(unittest.TestCase):
+    """Regression: grantless family calls failed with TypeError before any
+    Amazon request (5 Nov 2026 live check 53). authorize() returns a
+    GrantlessAuthority dataclass for grantless policies, but
+    Gateway.family_request subscripted it as a connection dict
+    (connection['external_id']) when building quota buckets. The call must
+    reach Amazon and return validated data."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.store = Store('sqlite:///' + str(Path(tmp.name) / 'grantless-req.db'),
+                           Fernet.generate_key())
+        self.addCleanup(self.store.engine.dispose)
+        self.store.initialize()
+        self.store.provision('op', 'c', admin=True)
+        self.calls = []
+        self.config = Config(base_url='http://localhost', issuer='https://issuer.example',
+            audience='http://localhost/mcp', jwks_url='https://issuer.example/jwks',
+            seller_id='client', seller_secret='secret')
+        self.gateway = Gateway(self.store, self.config, httpx.MockTransport(self.transport))
+        self.tools = {}
+        def register():
+            def save(fn):
+                self.tools[fn.__name__] = fn
+                return fn
+            return save
+        register_family_tools(register, lambda: 'op', self.store, self.gateway)
+
+    def transport(self, request):
+        self.calls.append(request)
+        if request.url.path == '/auth/o2/token':
+            return httpx.Response(200, json={'access_token': 'access-a', 'expires_in': 3600})
+        if request.url.path == '/notifications/v1/destinations':
+            return httpx.Response(200, json={'payload': []})
+        raise AssertionError('Unexpected outbound request: ' + str(request.url))
+
+    def test_grantless_get_destinations_reaches_amazon(self):
+        out = asyncio.run(self.tools['seller_api_notifications'](
+            operation='GET /notifications/v1/destinations', region='NA',
+            payload={'query': {}}))
+        self.assertEqual({'payload': []}, out['data'])
+        self.assertEqual(
+            ['https://api.amazon.com/auth/o2/token',
+             'https://sellingpartnerapi-na.amazon.com/notifications/v1/destinations'],
+            [str(r.url) for r in self.calls])
