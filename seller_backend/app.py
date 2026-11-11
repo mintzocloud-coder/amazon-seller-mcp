@@ -320,13 +320,15 @@ def build_app(config,store,verifier=None,transport=None,auth_provider=None):
 
     @safe_tool()
     def automation_status() -> dict:
-        """Show automation switch and real worker liveness from the scheduler heartbeat."""
-        from sqlalchemy import select
-        from .store import companies
-        with store.engine.connect() as db:
-            row=db.execute(select(companies).where(companies.c.id==store.identity(subject())['company'])).mappings().one()
+        """Read company rule/cost configuration and all-history reconciliation counts.
+        Worker liveness and the automation switch do not prove business coverage
+        or production readiness. Accepted submissions still require verification.
+        """
+        from .automation_status import automation_overview
+        overview=automation_overview(store,subject())
         status,age=worker_execution_status(store.last_heartbeat('worker'),time.time())
-        return {'enabled':row['enabled'],'policy_version':row['policy_version'],'execution_status':status,'worker_last_seen_seconds_ago':age}
+        return {**overview,'execution_status':status,'worker_last_seen_seconds_ago':age,
+                'worker_liveness_scope':'global_scheduler'}
 
     @safe_tool()
     def set_automation(enabled: bool) -> dict:
