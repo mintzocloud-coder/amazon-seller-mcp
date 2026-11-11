@@ -100,8 +100,12 @@ class ResearchIntegrationTests(unittest.TestCase):
                          'score_product_launch_opportunity'):
                 self.assertIn(name, live)
             self.assertEqual(live, documented)
-            self.assertEqual(len(live), 119)
-            self.assertEqual(registry["count"], 119)
+            self.assertEqual(len(live), 120)
+            self.assertEqual(registry["count"], 120)
+            report_tool = next(t for t in r.json()['result']['tools'] if t['name'] == 'verify_report_job')
+            self.assertEqual(set(report_tool['inputSchema']['properties']), {'job_id'})
+            self.assertTrue(report_tool['annotations']['readOnlyHint'])
+            self.assertFalse(report_tool['annotations']['destructiveHint'])
 
     def test_opportunity_through_real_gateway(self):
         with self._client() as client:

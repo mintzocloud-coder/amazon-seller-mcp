@@ -159,7 +159,7 @@ def build_app(config,store,verifier=None,transport=None,auth_provider=None):
     if auth_provider is not None:
         for route in auth_provider.routes():mcp.custom_route(route.path,methods=list(route.methods))(route.endpoint)
 
-    def safe_tool():
+    def safe_tool(*, annotations=None):
         def register(fn):
             if asyncio.iscoroutinefunction(fn):
                 @functools.wraps(fn)
@@ -171,7 +171,7 @@ def build_app(config,store,verifier=None,transport=None,auth_provider=None):
                 def wrapped(*args,**kwargs):
                     try:return fn(*args,**kwargs)
                     except Exception as exc:raise safe_error(exc,fn.__name__) from None
-            return mcp.tool()(wrapped)
+            return mcp.tool(annotations=annotations)(wrapped)
         return register
 
     def safe_error(exc,tool=None):
@@ -221,6 +221,8 @@ def build_app(config,store,verifier=None,transport=None,auth_provider=None):
     register_fulfillment_tools(safe_tool,subject,gateway)
     register_maintenance_tools(safe_tool,subject,store,gateway)
     register_onboarding_tools(safe_tool,subject,store)
+    from .report_verification import register_report_verification_tool
+    register_report_verification_tool(safe_tool,subject,store,gateway)
     from .budget_tools import register_budget_tools
     register_budget_tools(safe_tool,subject,store,gateway)
     from .family_tools import register_family_tools
