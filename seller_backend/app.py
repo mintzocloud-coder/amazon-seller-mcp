@@ -25,6 +25,7 @@ from .gateway import Gateway,validate_patch
 from .worker import Worker,fingerprint
 from .policies import Policies,PriceRule
 from .security import install_safe_logging,SecurityMiddleware
+from .errors import ProviderRejected,UnsupportedReportType
 
 
 @dataclass(frozen=True)
@@ -90,14 +91,14 @@ def _validate_report_request(report_type, region):
     from .seller_ops import REPORT_TYPES as DOWNLOAD_TYPES
     from .report_analytics import REPORT_TYPES as ANALYSIS_TYPES
     if not isinstance(report_type, str) or not isinstance(region, str):
-        raise ValueError('Unknown report type for region')
+        raise UnsupportedReportType('Unknown report type for region')
     if report_type in DOWNLOAD_TYPES:
         if region not in DOWNLOAD_TYPES[report_type]['regions']:
-            raise ValueError('Unknown report type for region')
+            raise UnsupportedReportType('Unknown report type for region')
         return
     if report_type in ANALYSIS_TYPES and region in {'NA', 'EU', 'FE'}:
         return
-    raise ValueError('Unknown report type for region')
+    raise UnsupportedReportType('Unknown report type for region')
 
 
 def _shape_download_result(result):
@@ -177,7 +178,13 @@ def build_app(config,store,verifier=None,transport=None,auth_provider=None):
     def safe_error(exc,tool=None):
         from mcp.server.fastmcp.exceptions import ToolError
         from .errors import Retryable,Rejected,Blocked,UncertainWrite
-        if isinstance(exc,Retryable):message='Temporarily unavailable; retry after '+str(round(exc.delay,2))+' seconds.'
+        if isinstance(exc,ProviderRejected):
+            details=exc.diagnostics
+            message='Amazon rejected the request: HTTP '+str(details['http_status'])+'; classification='+details['provider_error_classification']+'.'
+            if 'amazon_request_id' in details:message+=' Amazon request ID: '+details['amazon_request_id']+'.'
+            message+=' Classification is based on HTTP status; the specific cause is not established.'
+        elif isinstance(exc,UnsupportedReportType):message='Local validation: unsupported_report_type for this region; no report was submitted to Amazon.'
+        elif isinstance(exc,Retryable):message='Temporarily unavailable; retry after '+str(round(exc.delay,2))+' seconds.'
         elif isinstance(exc,PermissionError):message='Access denied for this account.'
         elif isinstance(exc,LookupError):message='Requested account resource is unavailable.'
         elif isinstance(exc,UncertainWrite):message='Remote write outcome is uncertain; check job history before retrying.'
@@ -185,6 +192,8 @@ def build_app(config,store,verifier=None,transport=None,auth_provider=None):
         elif isinstance(exc,ValueError):message='Request validation failed; check the supplied fields and account configuration.'
         else:message='Operation failed safely; consult the administrator and job history.'
         _tool=tool or 'unknown'
+        if isinstance(exc,ProviderRejected):
+            logging.getLogger(__name__).warning('provider_rejection tool=%s http_status=%s classification=%s amazon_request_id=%s',_tool,details['http_status'],details['provider_error_classification'],details.get('amazon_request_id','unavailable'))
         if isinstance(exc,(Retryable,Rejected,Blocked)):
             _code=getattr(exc,'code',None)
             if _code is None and exc.args and isinstance(exc.args[0],str):_code=exc.args[0]

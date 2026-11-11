@@ -276,5 +276,6 @@ class Amazon:
                 raise Retryable('amazon_read_redirect_or_invalid_status')
             raise UncertainWrite('amazon_write_redirect_or_invalid_status')
         if status >= 400:
-            raise Rejected('amazon_http_' + str(status))
+            from .errors import ProviderRejected
+            raise ProviderRejected(status, response_headers.get('x-amzn-requestid'))
         return {'status_code': status, 'data': data, 'content_type': response_content_type} if return_metadata else data
