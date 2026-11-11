@@ -24,7 +24,8 @@ from seller_backend.store import (
     quotas, runtime, states, operation_state, window_events,
 )
 
-CURRENT_VERSIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+# Includes the existing multi-seller (10) and worker-heartbeat (11) migrations.
+CURRENT_VERSIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 POST_V1_TABLES = {"job_runtime", "task_outbox", "price_rules", "job_events",
                  "ads_profile_bindings", "operation_state", "window_events"}
 
