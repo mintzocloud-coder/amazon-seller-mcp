@@ -68,6 +68,20 @@ class FinanceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.g.calls[-1][0][-1], '/finances/v0/orders/123-1234567-1234567/financialEvents')
         self.assertEqual(result['next_token'], 'legacy')
 
+    async def test_by_group_accepts_documented_group_key_aliases(self):
+        # 2026-11-05 (sequential Test 044): the connected caller guessed
+        # 'financial_event_group_id' and 'group_id' because the key was never
+        # documented; both guesses failed validation. Aliases now map to the
+        # canonical 'event_group_id'; conflicting values fail closed.
+        self.g.response = {'payload': {}}
+        for key in ('financial_event_group_id', 'group_id'):
+            await self.ops.list_financial_events_by_group('a', {'region': 'NA', key: 'group-123'})
+            self.assertEqual(self.g.calls[-1][0][-1], '/finances/v0/financialEventGroups/group-123/financialEvents')
+        with self.assertRaises(ValueError):
+            await self.ops.list_financial_events_by_group('a', {'region': 'NA', 'event_group_id': 'group-123', 'group_id': 'other-456'})
+        with self.assertRaises(ValueError):
+            await self.ops.list_financial_events_by_group('a', {'region': 'NA', 'financial_event_group_id': 'aaa', 'group_id': 'bbb'})
+
     async def test_no_cross_currency_aggregation(self):
         rows = [{'totalAmount': {'currencyCode': 'USD', 'currencyAmount': 10}}, {'totalAmount': {'currencyCode': 'EUR', 'currencyAmount': 20}}]
         self.g.response = {'payload': {'transactions': rows}}

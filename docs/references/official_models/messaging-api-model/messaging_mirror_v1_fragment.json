@@ -1,0 +1,233 @@
+{
+  "definitions": {
+    "Attachment": {
+      "description": "An attachment for a buyer message (mirror-sourced from the codegen DTO).",
+      "properties": {
+        "fileName": {
+          "description": "File name of the attachment.",
+          "type": "string"
+        },
+        "uploadDestinationId": {
+          "description": "Identifier of the upload destination for the attachment.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CreateAmazonMotorsRequest": {
+      "description": "The request schema for the createAmazonMotors operation (mirror-sourced from the codegen DTO).",
+      "properties": {
+        "attachments": {
+          "description": "Attachments to include in the message to the buyer. If any text is included in the attachment, the text must be written in the buyer's language of preference, which can be retrieved from the GetAttributes operation.",
+          "items": {
+            "$ref": "#/definitions/Attachment"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "MirrorMessageResponse": {
+      "description": "Loose response schema for mirror-sourced message operations. Fields beyond errors are provider-defined and not asserted.",
+      "properties": {
+        "errors": {
+          "description": "Provider error list, when present. Deliberately loose: the pinned sibling response definition enforces nothing more.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "info": {
+    "description": "PROVENANCE \u2014 READ BEFORE USE. The two operations in this file are ABSENT from the current official Messaging v1 model (messaging.json, 11 paths, all wired). They are reconstructed from independent SDKs generated from an earlier Messaging v1 spec revision: C# abuzuhri/Amazon-SP-API-CSharp (Services/MessagingService.cs: POST /messaging/v1/orders/{amazonOrderId}/messages/negativeFeedbackRemoval with no body; POST /messaging/v1/orders/{amazonOrderId}/messages/amazonMotors with a CreateAmazonMotorsRequest body; Models/Messaging/CreateAmazonMotorsRequest.cs: optional attachments list; Models/Messaging/Attachment.cs: uploadDestinationId + fileName strings) and JS jrl84/amazon-sp-api (messaging_v1.js, same two paths, restore_rate 1). Parameters (amazonOrderId path + marketplaceIds query, required, maxItems 1) and response codes (201/400/403/404/413/415/429/500/503) mirror the pinned sibling message operations. Response schemas are deliberately loose (JSON object, optional errors array) \u2014 the pinned sibling response definition enforces nothing more. LIVE AMAZON CALLS ARE THE ARBITER: if the provider returns 404/400, the operation does not exist in the current API and this fragment must be removed, not defended. Live use is additionally blocked on the Buyer Communication role (not configured for SEEANS) and, for any real buyer contact, on an explicit per-action approval.",
+    "title": "Messaging API v1 \u2014 MIRROR-SOURCED FRAGMENT (NOT an official pinned model)",
+    "version": "v1-mirror"
+  },
+  "paths": {
+    "/messaging/v1/orders/{amazonOrderId}/messages/amazonMotors": {
+      "post": {
+        "description": "Sends an Amazon Motors message to a buyer, optionally with attachments. MIRROR-SOURCED: absent from the current official v1 model; path and attachments body shape from SDKs generated from an earlier v1 revision (CreateAmazonMotorsRequest: optional attachments; Attachment: uploadDestinationId + fileName). Live call is the arbiter.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |",
+        "operationId": "createAmazonMotors",
+        "parameters": [
+          {
+            "description": "An Amazon order identifier. This identifies the order for which a message is sent.",
+            "in": "path",
+            "name": "amazonOrderId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "A marketplace identifier. This identifies the marketplace in which the order was placed. You can only specify one marketplace.",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1,
+            "name": "marketplaceIds",
+            "required": true,
+            "type": "array"
+          },
+          {
+            "description": "This contains the message body for a message.",
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/CreateAmazonMotorsRequest"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "The message was created for the order.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          }
+        },
+        "tags": [
+          "messaging"
+        ]
+      }
+    },
+    "/messaging/v1/orders/{amazonOrderId}/messages/negativeFeedbackRemoval": {
+      "post": {
+        "description": "Sends a message to a buyer requesting removal of negative feedback. MIRROR-SOURCED: absent from the current official v1 model; path and bodyless shape from SDKs generated from an earlier v1 revision. Live call is the arbiter.\n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 1 | 5 |",
+        "operationId": "createNegativeFeedbackRemoval",
+        "parameters": [
+          {
+            "description": "An Amazon order identifier. This identifies the order for which a message is sent.",
+            "in": "path",
+            "name": "amazonOrderId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "A marketplace identifier. This identifies the marketplace in which the order was placed. You can only specify one marketplace.",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1,
+            "name": "marketplaceIds",
+            "required": true,
+            "type": "array"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "The message was created for the order.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "400": {
+            "description": "Request has missing or invalid parameters and cannot be parsed.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "403": {
+            "description": "Indicates that access to the resource is forbidden. Possible reasons include Access Denied, Unauthorized, Expired Token, or Invalid Signature.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "404": {
+            "description": "The resource specified does not exist.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "413": {
+            "description": "The request size exceeded the maximum accepted size.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "415": {
+            "description": "The request payload is in an unsupported format.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "429": {
+            "description": "The frequency of requests was greater than allowed.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "500": {
+            "description": "An unexpected condition occurred that prevented the server from fulfilling the request.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          },
+          "503": {
+            "description": "Temporary overloading or maintenance of the server.",
+            "schema": {
+              "$ref": "#/definitions/MirrorMessageResponse"
+            }
+          }
+        },
+        "tags": [
+          "messaging"
+        ]
+      }
+    }
+  },
+  "swagger": "2.0",
+  "x-mirror-provenance": "abuzuhri/Amazon-SP-API-CSharp + jrl84/amazon-sp-api, generated from an earlier Messaging v1 spec revision; absent from current official messaging.json",
+  "x-mirror-sourced": true
+}

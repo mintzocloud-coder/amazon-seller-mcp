@@ -186,6 +186,19 @@ class FinanceOperations:
         return await self._read(subject, payload, '/finances/v0/financialEvents', params)
 
     async def list_financial_events_by_group(self, subject, payload: dict) -> dict:
+        # 2026-11-05 (sequential Test 044): callers guessed 'financial_event_group_id'
+        # and 'group_id' because the tool schema never documented the key, and both
+        # guesses failed validation. Accept those aliases for the canonical
+        # 'event_group_id'; conflicting values fail closed instead of silently
+        # picking one.
+        payload = dict(payload)
+        supplied = [payload[key] for key in ('event_group_id', 'financial_event_group_id', 'group_id') if key in payload]
+        if any(value != supplied[0] for value in supplied[1:]):
+            raise ValueError('Conflicting finance operation fields')
+        if 'event_group_id' not in payload and supplied:
+            payload['event_group_id'] = supplied[0]
+        for alias in ('financial_event_group_id', 'group_id'):
+            payload.pop(alias, None)
         _fields(payload, {'event_group_id', 'posted_after', 'posted_before', 'max_results_per_page', 'next_token'}, {'event_group_id'})
         group = _text(payload['event_group_id'], 'event group ID', 256, _GROUP)
         _dates(payload)

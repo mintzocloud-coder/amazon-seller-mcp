@@ -14,7 +14,7 @@ def register_finance_tools(safe_tool, subject, gateway):
 
     @safe_tool()
     async def list_finance_transactions(payload: dict) -> dict:
-        """Read one page of seller transactions; original currencies remain separate. Payload requires region ('NA', 'EU' or 'FE') and posted_after (ISO 8601, at most 180 days before posted_before); or a related_identifier_name ('FINANCIAL_EVENT_GROUP_ID' or 'ORDER_ID') with its related_identifier_value instead of dates."""
+        """Read one page of seller transactions; original currencies remain separate. Payload requires region ('NA', 'EU' or 'FE') and posted_after (ISO 8601, at most 180 days before posted_before); or a related_identifier_name ('FINANCIAL_EVENT_GROUP_ID' or 'ORDER_ID') with its related_identifier_value instead of dates. Optional: posted_before, marketplace_id, transaction_status, next_token. There is no max_results_per_page parameter: the provider returns a fixed page; page with next_token."""
         return await finance.list_transactions(subject(), payload)
 
     @safe_tool()
@@ -29,19 +29,19 @@ def register_finance_tools(safe_tool, subject, gateway):
 
     @safe_tool()
     async def list_financial_events_by_group(payload: dict) -> dict:
-        """Read legacy financial events for one group under this seller's credentials."""
+        """Read legacy financial events for one group under this seller's credentials. Payload requires region ('NA', 'EU' or 'FE') and event_group_id ('financial_event_group_id' and 'group_id' are accepted aliases). Optional: posted_after/posted_before (ISO 8601), max_results_per_page, next_token."""
         return await finance.list_financial_events_by_group(subject(), payload)
 
     @safe_tool()
     async def list_financial_events_by_order(payload: dict) -> dict:
-        """Read legacy financial events for one order under this seller's credentials."""
+        """Read legacy financial events for one order under this seller's credentials. Payload requires region ('NA', 'EU' or 'FE') and order_id (3-7-7 format). Optional: max_results_per_page, next_token."""
         return await finance.list_financial_events_by_order(subject(), payload)
 
     @safe_tool()
     async def analyze_seller_report(region: str, marketplace_id: str, report_id: str,
                                     section: Annotated[Literal['by_date', 'by_asin'], Field(
                                         description="Sales/traffic section: 'by_date' (default) returns daily sales, units, sessions and page views; 'by_asin' returns per-ASIN sales, units, sessions and page views for Detail Page Sales and Traffic, By Parent Item and By Child Item. Pass 'by_asin' whenever per-ASIN, Detail Page, By Parent or By Child numbers are asked for. Ignored for FBA returns and settlement reports.")] = 'by_date') -> dict:
-        """Download and analyze a ready report. For sales/traffic reports, section 'by_asin' returns per-ASIN rows (Detail Page Sales and Traffic, By Parent Item, By Child Item); section 'by_date' (default) returns daily totals. Also analyzes FBA returns, or settlement (a multi-marketplace settlement file is filtered to the requested marketplace's rows). No pasted data; no refund inference."""
+        """Download and analyze a ready report. For sales/traffic reports, section 'by_asin' returns per-ASIN rows (Detail Page Sales and Traffic, By Parent Item, By Child Item); section 'by_date' (default) returns daily totals. Also analyzes FBA returns, MFN (seller-fulfilled) return requests, FBA reimbursements (by approval date), monthly storage fees (by month of charge, window enforced at month grain), removal orders (by request date), or settlement (a multi-marketplace settlement file is filtered to the requested marketplace's rows). AFN inventory and inventory planning are snapshots, not periods: they carry no request window and no per-SKU output, only aggregates. No pasted data; no refund inference."""
         if section not in ('by_date', 'by_asin'):
             raise ValueError('Invalid analysis section')
         who = subject()

@@ -160,6 +160,11 @@
       "source": "docs/references/official_models/vehicles-api-model/vehicles_2024-11-01.json",
       "source_sha256": "0782a13ff691823a29372611bfa887b2cfeed9a158475bcbbe266bb14e2b9e35"
     },
+    "seller-8ee744604365caf3d41b8676e1c8cc6dfd05357ffd23e9bf7402ca23071fce1a": {
+      "sha256": "8ee744604365caf3d41b8676e1c8cc6dfd05357ffd23e9bf7402ca23071fce1a",
+      "source": "docs/references/official_models/fba-inventory-api-model/fbaInventory.json",
+      "source_sha256": "d451cf93aaaec042965ae064160c31227ad3fb561aa67fac5a99ec4ecd9d1df6"
+    },
     "seller-930730fe3964c2c48cdc0227d76991e8664f940c20c0cd5e7af5566033c068b1": {
       "sha256": "930730fe3964c2c48cdc0227d76991e8664f940c20c0cd5e7af5566033c068b1",
       "source": "docs/references/official_models/messaging-api-model/messaging.json",
@@ -206,7 +211,7 @@
       "source_sha256": "0e580208bf9814a83e49210e505daa55ce98a3a7e99eb9586a07114e2c03a77c"
     },
     "seller-bcd13aec4d0b8c052e28f30bcd3424ed7c91ae28788e3e0709cee3edc22056ab": {
-      "sha256": "935c93555a38cd10cbbf23f27f69b611295c66b5dd686c4f17fad4da8c8cb13e",
+      "sha256": "50b20200cb828ac5f9dc4f9f1a7709981a167d617942cca524b39cd81facc690",
       "source": "docs/references/official_models/aplus-content-api-model/aplusContent_2020-11-01.json",
       "source_sha256": "f72b6173d030b642c487dc29f31f466885502f91c1f623626ad8f639a1eb9e95"
     },
@@ -269,6 +274,11 @@
       "sha256": "fb39566dc39945f39b03e2ae7bf7dc95f81220938a9c34cf3146a6b0fa469dde",
       "source": "docs/references/official_models/product-fees-api-model/productFeesV0.json",
       "source_sha256": "fa8fe281384bd1d00262a2abdae7b53baf9a8a3d1ef7edc577e0f7f759aa72bd"
+    },
+    "seller-55d6c0ed1cadf0b2be23ad18a95c008c22ab1f0343b997d101cd189bf778ccc1": {
+      "sha256": "55d6c0ed1cadf0b2be23ad18a95c008c22ab1f0343b997d101cd189bf778ccc1",
+      "source": "docs/references/official_models/messaging-api-model/messaging_mirror_v1_fragment.json",
+      "source_sha256": "4a9fd9a6970de865e3c7f4522cb4c689d2aad58f05ffbd8da0c04111ac4b8905"
     }
   },
   "entries": [
@@ -653,16 +663,6 @@
       "provider": "seller"
     },
     {
-      "document_id": "seller-812a13822532ff1afdcc997ef476c0e47e7e65df940aaeec4c01e84b7cb9496b",
-      "group": "seller_api_catalog_items",
-      "key": "GET /catalog/v0/categories",
-      "method": "GET",
-      "model": "models/catalog-items-api-model/catalogItemsV0.json",
-      "operation": "listCatalogCategories",
-      "path": "/catalog/v0/categories",
-      "provider": "seller"
-    },
-    {
       "document_id": "seller-c3b91fc90bfa9f6df2b6f835d3ce9cc1e6c3cf9c38645ff2a6ea503aab9d4bfb",
       "group": "seller_api_catalog_items",
       "key": "GET /catalog/2022-04-01/items",
@@ -670,6 +670,16 @@
       "model": "models/catalog-items-api-model/catalogItems_2022-04-01.json",
       "operation": "searchCatalogItems",
       "path": "/catalog/2022-04-01/items",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-c3b91fc90bfa9f6df2b6f835d3ce9cc1e6c3cf9c38645ff2a6ea503aab9d4bfb",
+      "group": "seller_api_catalog_items",
+      "key": "GET /catalog/2022-04-01/items/{asin}",
+      "method": "GET",
+      "model": "models/catalog-items-api-model/catalogItems_2022-04-01.json",
+      "operation": "getCatalogItem",
+      "path": "/catalog/2022-04-01/items/{asin}",
       "provider": "seller"
     },
     {
@@ -1595,6 +1605,26 @@
     {
       "document_id": "seller-1e5db088aa3680f128c483d290bd39c58029870d387481e149bd8fea50a38c9e",
       "group": "seller_api_fulfillment_outbound",
+      "key": "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/status",
+      "method": "PUT",
+      "model": "models/fulfillment-outbound-api-model/fulfillmentOutbound_2026-07-04.json",
+      "operation": "updateOrderStatus",
+      "path": "/fulfillment/outbound/2026-07-04/orders/{orderId}/status",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-1e5db088aa3680f128c483d290bd39c58029870d387481e149bd8fea50a38c9e",
+      "group": "seller_api_fulfillment_outbound",
+      "key": "PUT /fulfillment/outbound/2026-07-04/orders/{orderId}/packages/{packageId}",
+      "method": "PUT",
+      "model": "models/fulfillment-outbound-api-model/fulfillmentOutbound_2026-07-04.json",
+      "operation": "updatePackage",
+      "path": "/fulfillment/outbound/2026-07-04/orders/{orderId}/packages/{packageId}",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-1e5db088aa3680f128c483d290bd39c58029870d387481e149bd8fea50a38c9e",
+      "group": "seller_api_fulfillment_outbound",
       "key": "POST /fulfillment/outbound/2026-07-04/orders",
       "method": "POST",
       "model": "models/fulfillment-outbound-api-model/fulfillmentOutbound_2026-07-04.json",
@@ -2035,6 +2065,50 @@
     {
       "document_id": "seller-b79b667dbe9d47b130bdfe320ba0c85547552651f896262f2739186c61b1bf1f",
       "group": "seller_api_orders",
+      "key": "GET /orders/v0/orders/{orderId}/address",
+      "method": "GET",
+      "model": "models/orders-api-model/ordersV0.json",
+      "operation": "getOrderAddress",
+      "allow_deprecated": true,
+      "path": "/orders/v0/orders/{orderId}/address",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-b79b667dbe9d47b130bdfe320ba0c85547552651f896262f2739186c61b1bf1f",
+      "group": "seller_api_orders",
+      "key": "GET /orders/v0/orders/{orderId}/buyerInfo",
+      "method": "GET",
+      "model": "models/orders-api-model/ordersV0.json",
+      "operation": "getOrderBuyerInfo",
+      "allow_deprecated": true,
+      "path": "/orders/v0/orders/{orderId}/buyerInfo",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-b79b667dbe9d47b130bdfe320ba0c85547552651f896262f2739186c61b1bf1f",
+      "group": "seller_api_orders",
+      "key": "GET /orders/v0/orders/{orderId}/orderItems",
+      "method": "GET",
+      "model": "models/orders-api-model/ordersV0.json",
+      "operation": "getOrderItems",
+      "allow_deprecated": true,
+      "path": "/orders/v0/orders/{orderId}/orderItems",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-b79b667dbe9d47b130bdfe320ba0c85547552651f896262f2739186c61b1bf1f",
+      "group": "seller_api_orders",
+      "key": "GET /orders/v0/orders/{orderId}/orderItems/buyerInfo",
+      "method": "GET",
+      "model": "models/orders-api-model/ordersV0.json",
+      "operation": "getOrderItemsBuyerInfo",
+      "allow_deprecated": true,
+      "path": "/orders/v0/orders/{orderId}/orderItems/buyerInfo",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-b79b667dbe9d47b130bdfe320ba0c85547552651f896262f2739186c61b1bf1f",
+      "group": "seller_api_orders",
       "key": "PATCH /orders/v0/orders/{orderId}/regulatedInfo",
       "method": "PATCH",
       "model": "models/orders-api-model/ordersV0.json",
@@ -2120,6 +2194,16 @@
       "model": "models/product-pricing-api-model/productPricingV0.json",
       "operation": "getListingOffers",
       "path": "/products/pricing/v0/listings/{SellerSKU}/offers",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-32d2fc4fec727c684e57c21f708ecb79bb842e3a37eeea91c1ce3409affa9187",
+      "group": "seller_api_product_pricing",
+      "key": "GET /products/pricing/v0/items/{Asin}/offers",
+      "method": "GET",
+      "model": "models/product-pricing-api-model/productPricingV0.json",
+      "operation": "getItemOffers",
+      "path": "/products/pricing/v0/items/{Asin}/offers",
       "provider": "seller"
     },
     {
@@ -2470,6 +2554,16 @@
       "model": "models/sellers-api-model/sellers.json",
       "operation": "getAccount",
       "path": "/sellers/v1/account",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-b93ebea0cd62c8b36c67958a36abea36d272853b2d3f7f7b2937962fe16e7377",
+      "group": "seller_api_sellers",
+      "key": "GET /sellers/v1/marketplaceParticipations",
+      "method": "GET",
+      "model": "models/sellers-api-model/sellers.json",
+      "operation": "getMarketplaceParticipations",
+      "path": "/sellers/v1/marketplaceParticipations",
       "provider": "seller"
     },
     {
@@ -5181,6 +5275,126 @@
       "operation": "archiveLocations",
       "path": "/sd/locations/delete",
       "provider": "ads"
+    },
+    {
+      "document_id": "seller-8ee744604365caf3d41b8676e1c8cc6dfd05357ffd23e9bf7402ca23071fce1a",
+      "group": "seller_api_fba_inventory",
+      "key": "GET /fba/inventory/v1/summaries",
+      "method": "GET",
+      "model": "models/fba-inventory-api-model/fbaInventory.json",
+      "operation": "getInventorySummaries",
+      "path": "/fba/inventory/v1/summaries",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-a9555c125494601c989c9e774b1d85571e5a2c817ff49d1580ba0753d83cb857",
+      "group": "seller_api_fulfillment_inbound",
+      "key": "GET /inbound/fba/2024-03-20/inboundPlans",
+      "method": "GET",
+      "model": "models/fulfillment-inbound-api-model/fulfillmentInbound_2024-03-20.json",
+      "operation": "listInboundPlans",
+      "path": "/inbound/fba/2024-03-20/inboundPlans",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-a9555c125494601c989c9e774b1d85571e5a2c817ff49d1580ba0753d83cb857",
+      "group": "seller_api_fulfillment_inbound",
+      "key": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}",
+      "method": "GET",
+      "model": "models/fulfillment-inbound-api-model/fulfillmentInbound_2024-03-20.json",
+      "operation": "getInboundPlan",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-a9555c125494601c989c9e774b1d85571e5a2c817ff49d1580ba0753d83cb857",
+      "group": "seller_api_fulfillment_inbound",
+      "key": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/items",
+      "method": "GET",
+      "model": "models/fulfillment-inbound-api-model/fulfillmentInbound_2024-03-20.json",
+      "operation": "listInboundPlanItems",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/items",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-a9555c125494601c989c9e774b1d85571e5a2c817ff49d1580ba0753d83cb857",
+      "group": "seller_api_fulfillment_inbound",
+      "key": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}",
+      "method": "GET",
+      "model": "models/fulfillment-inbound-api-model/fulfillmentInbound_2024-03-20.json",
+      "operation": "getShipment",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-a9555c125494601c989c9e774b1d85571e5a2c817ff49d1580ba0753d83cb857",
+      "group": "seller_api_fulfillment_inbound",
+      "key": "GET /inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/items",
+      "method": "GET",
+      "model": "models/fulfillment-inbound-api-model/fulfillmentInbound_2024-03-20.json",
+      "operation": "listShipmentItems",
+      "path": "/inbound/fba/2024-03-20/inboundPlans/{inboundPlanId}/shipments/{shipmentId}/items",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-a9555c125494601c989c9e774b1d85571e5a2c817ff49d1580ba0753d83cb857",
+      "group": "seller_api_fulfillment_inbound",
+      "key": "GET /inbound/fba/2024-03-20/operations/{operationId}",
+      "method": "GET",
+      "model": "models/fulfillment-inbound-api-model/fulfillmentInbound_2024-03-20.json",
+      "operation": "getInboundOperationStatus",
+      "path": "/inbound/fba/2024-03-20/operations/{operationId}",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-1e5db088aa3680f128c483d290bd39c58029870d387481e149bd8fea50a38c9e",
+      "group": "seller_api_fulfillment_outbound",
+      "key": "GET /fulfillment/outbound/2026-07-04/orders",
+      "method": "GET",
+      "model": "models/fulfillment-outbound-api-model/fulfillmentOutbound_2026-07-04.json",
+      "operation": "listOrders",
+      "path": "/fulfillment/outbound/2026-07-04/orders",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-1e5db088aa3680f128c483d290bd39c58029870d387481e149bd8fea50a38c9e",
+      "group": "seller_api_fulfillment_outbound",
+      "key": "GET /fulfillment/outbound/2026-07-04/orders/{orderId}",
+      "method": "GET",
+      "model": "models/fulfillment-outbound-api-model/fulfillmentOutbound_2026-07-04.json",
+      "operation": "getOrder",
+      "path": "/fulfillment/outbound/2026-07-04/orders/{orderId}",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-fb39566dc39945f39b03e2ae7bf7dc95f81220938a9c34cf3146a6b0fa469dde",
+      "group": "seller_api_product_fees",
+      "key": "POST /products/fees/v0/items/{Asin}/feesEstimate",
+      "method": "POST",
+      "model": "models/product-fees-api-model/productFeesV0.json",
+      "operation": "getMyFeesEstimateForASIN",
+      "path": "/products/fees/v0/items/{Asin}/feesEstimate",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-55d6c0ed1cadf0b2be23ad18a95c008c22ab1f0343b997d101cd189bf778ccc1",
+      "group": "seller_api_messaging",
+      "key": "POST /messaging/v1/orders/{amazonOrderId}/messages/amazonMotors",
+      "method": "POST",
+      "model": "models/messaging-api-model/messaging_mirror_v1_fragment.json",
+      "operation": "createAmazonMotors",
+      "path": "/messaging/v1/orders/{amazonOrderId}/messages/amazonMotors",
+      "provider": "seller"
+    },
+    {
+      "document_id": "seller-55d6c0ed1cadf0b2be23ad18a95c008c22ab1f0343b997d101cd189bf778ccc1",
+      "group": "seller_api_messaging",
+      "key": "POST /messaging/v1/orders/{amazonOrderId}/messages/negativeFeedbackRemoval",
+      "method": "POST",
+      "model": "models/messaging-api-model/messaging_mirror_v1_fragment.json",
+      "operation": "createNegativeFeedbackRemoval",
+      "path": "/messaging/v1/orders/{amazonOrderId}/messages/negativeFeedbackRemoval",
+      "provider": "seller"
     }
   ],
   "version": 1

@@ -4,7 +4,7 @@ import unittest
 from decimal import localcontext
 from unittest.mock import patch
 
-from seller_backend.report_analytics import analyze_report, SALES_REPORT, RETURNS_REPORT
+from seller_backend.report_analytics import analyze_report, SALES_REPORT, RETURNS_REPORT, MFN_RETURNS_REPORT, FBA_INVENTORY_REPORT, FBA_PLANNING_REPORT, FBA_REIMBURSEMENTS_REPORT, FBA_STORAGE_REPORT, FBA_REMOVAL_REPORT
 
 MARKET = 'ATVPDKIKX0DER'
 CONTEXT = {'region': 'NA', 'marketplace_id': MARKET,
@@ -153,6 +153,72 @@ class ReportAnalyticsTests(unittest.TestCase):
         with patch('seller_backend.report_analytics.MAX_FIELD_CHARS', 15):
             with self.assertRaisesRegex(ValueError, 'field_size_limit'):
                 analyze_report(RETURNS_REPORT, text.replace('DEFECTIVE', 'A' * 16), CONTEXT)
+
+    def test_mfn_returns_requests_reasons_statuses_money_and_no_echo(self):
+        header = ('order-id\torder-date\treturn-request-date\treturn-request-status\tamazon-rma-id\t'
+                  'merchant-rma-id\tlabel-type\tlabel-cost\tcurrency-code\treturn-carrier\ttracking-id\t'
+                  'label-to-be-paid-by\ta-to-z-claim\tis-prime\tasin\tmerchant-sku\titem-name\treturn-quantity\t'
+                  'return-reason\tin-policy\treturn-type\tresolution\tinvoice-number\treturn-delivery-date\t'
+                  'order-amount\torder-quantity\tsafe-t-action-reason\tsafe-t-claim-id\tsafe-t-claim-state\t'
+                  'safe-t-claim-creation-time\tsafe-t-claim-reimbursement-amount\trefunded-amount\tcategory')
+        row1 = ('111-2222222-3333333\t2025-12-20\t2026-01-01\tAUTHORIZED\tRMA-SECRET-1\tM-1\tPREPAID\t5.50\t'
+                'USD\tUPS\tTRACK-SECRET-1\tSELLER\tN\tY\tB0SECRETASIN\tSKU-SECRET\tSecret Widget\t2\t'
+                'No longer needed\tY\tC-Return\tRefund\tINV-1\t2026-01-05\t29.99\t2\t\t\t\t\t\t19.99\tGeneral')
+        row2 = ('111-2222222-3333333\t2025-12-20\t2026-01-01\tCLOSED\tRMA-SECRET-2\tM-2\tPREPAID\t\tUSD\tUPS\t'
+                'TRACK-SECRET-2\tSELLER\tY\tN\tB0SECRETASIN\tSKU-SECRET\tSecret Widget\t1\tDamaged in transit\t'
+                'N\tC-Return\tReplacement\tINV-1\t\t15.00\t1\t\t\t\t\t\t\tGeneral')
+        row3 = ('222-2222222-3333333\t2025-12-21\t2026-01-02\tCLOSED\tRMA-SECRET-3\tM-3\tPREPAID\t2.00\tUSD\t'
+                'FEDEX\tTRACK-SECRET-3\tCUSTOMER\tN\tN\tB0SECRETASIN\tSKU-SECRET\tSecret Widget\t3\t'
+                '=HYPERLINK("evil")\tY\tC-Return\tRefund\tINV-2\t2026-01-06\t9.99\t3\t\t\t\t\t\t10.00\tGeneral')
+        result = analyze_report(MFN_RETURNS_REPORT, header + '\n' + row1 + '\n' + row2 + '\n' + row3 + '\n', CONTEXT)
+        self.assertEqual(result['report_rows'], 3)
+        self.assertEqual(result['return_quantity'], 6)
+        self.assertEqual(result['daily'], [{'date': '2026-01-01', 'report_rows': 2, 'return_quantity': 3},
+                                           {'date': '2026-01-02', 'report_rows': 1, 'return_quantity': 3}])
+        self.assertEqual(result['reasons'], [{'reason': 'Damaged in transit', 'report_rows': 1, 'return_quantity': 1},
+                                             {'reason': 'No longer needed', 'report_rows': 1, 'return_quantity': 2},
+                                             {'reason': 'OTHER_OR_UNRECOGNIZED', 'report_rows': 1, 'return_quantity': 3}])
+        self.assertEqual(result['statuses'], [{'status': 'AUTHORIZED', 'report_rows': 1, 'return_quantity': 2},
+                                              {'status': 'CLOSED', 'report_rows': 2, 'return_quantity': 4}])
+        self.assertEqual(result['resolutions'], [{'resolution': 'Refund', 'report_rows': 2, 'return_quantity': 5},
+                                                 {'resolution': 'Replacement', 'report_rows': 1, 'return_quantity': 1}])
+        self.assertEqual(result['currency'], 'USD')
+        self.assertEqual(result['refund_amount'], '29.99')
+        self.assertEqual(result['refunded_by_currency'], [{'currency': 'USD', 'amount': '29.99', 'rows': 2}])
+        self.assertEqual(result['rows_with_refunded_amount'], 2)
+        self.assertEqual(result['rows_without_refunded_amount'], 1)
+        self.assertEqual(result['label_cost_by_currency'], [{'currency': 'USD', 'amount': '7.50', 'rows': 2}])
+        self.assertEqual(result['a_to_z_claims'], {'y': 1, 'n': 2, 'blank': 0, 'unrecognized': 0})
+        self.assertEqual(result['distinct_orders'], 2)
+        self.assertEqual(result['distinct_amazon_rma_ids'], 3)
+        self.assertIn('return_requests_by_request_date', result['metric_basis'])
+        output = json.dumps(result)
+        for secret in ('111-2222222', 'RMA-SECRET', 'TRACK-SECRET', 'Secret Widget', 'SKU-SECRET', 'B0SECRETASIN'):
+            self.assertNotIn(secret, output)
+
+    def test_mfn_returns_header_normalization_and_strict_failures(self):
+        # Underscored headers normalize to the same columns.
+        header = ('order_id\treturn_request_date\treturn_quantity\treturn_reason\n'
+                  '111-2222222-3333333\t2026-01-01\t1\tNo longer needed\n')
+        result = analyze_report(MFN_RETURNS_REPORT, header, CONTEXT)
+        self.assertEqual(result['report_rows'], 1)
+        base = ('order-id\treturn-request-date\treturn-quantity\treturn-reason\n')
+        good = base + '111-2222222-3333333\t2026-01-01\t1\tNo longer needed\n'
+        for text in (base + '111-2222222-3333333\t2026-01-01\t1\n',
+                     base + '111-2222222-3333333\t2026-01-01\t-1\tNo longer needed\n',
+                     base + '111-2222222-3333333\t2025-12-31\t1\tNo longer needed\n',
+                     'order-id\treturn-request-date\treturn-quantity\n'
+                     '111-2222222-3333333\t2026-01-01\t1\n',
+                     'order-id\torder_id\treturn-request-date\treturn-quantity\treturn-reason\n'
+                     '111-2222222-3333333\tx\t2026-01-01\t1\tNo longer needed\n'):
+            with self.subTest(text=text[:60]), self.assertRaises(ValueError):
+                analyze_report(MFN_RETURNS_REPORT, text, CONTEXT)
+        # A bad money cell is counted and skipped, not fatal.
+        bad_money = (base.replace('return-reason', 'return-reason\trefunded-amount\tcurrency-code')
+                     + '111-2222222-3333333\t2026-01-01\t1\tNo longer needed\tlots\tUSD\n')
+        result = analyze_report(MFN_RETURNS_REPORT, bad_money, CONTEXT)
+        self.assertEqual(result['money_skipped_rows'], {'refunded_amount': 1})
+        self.assertEqual(result['rows_with_refunded_amount'], 0)
 
     def test_bad_context_allowlist_and_nontext(self):
         for report_type, text, context in [('UNKNOWN', '{}', CONTEXT), (SALES_REPORT, b'{}', CONTEXT),
@@ -437,6 +503,200 @@ class SalesByAsinTests(unittest.TestCase):
         result = analyze_sales(asin_payload())
         self.assertNotIn('asin_rows', result)
         self.assertEqual(result['totals_for_observed_rows']['units_ordered'], 5)
+
+
+class FbaDetailAnalyticsTests(unittest.TestCase):
+    SNAPSHOT_CONTEXT = {'region': 'NA', 'marketplace_id': MARKET,
+                        'timezone': 'America/Los_Angeles', 'pagination_complete': True}
+
+    def test_afn_inventory_snapshot_aggregates(self):
+        header = ('seller-sku\tfnsku\tasin\tcondition-type\twarehouse-condition-code\tquantity-available\n')
+        rows = ('SKU-SECRET-1\tFNSKU-SECRET-1\tB0SECRETASIN1\tNew\tSELLABLE\t10\n'
+                'SKU-SECRET-2\tFNSKU-SECRET-2\tB0SECRETASIN2\tUsed\tSELLABLE\t4\n'
+                'SKU-SECRET-3\tFNSKU-SECRET-3\tB0SECRETASIN3\tNew\tUNSELLABLE\t2\n')
+        result = analyze_report(FBA_INVENTORY_REPORT, header + rows, self.SNAPSHOT_CONTEXT)
+        self.assertEqual(result['report_rows'], 3)
+        self.assertEqual(result['quantity_available'], 16)
+        self.assertEqual(result['by_condition_type'],
+                         [{'condition_type': 'New', 'report_rows': 2, 'quantity_available': 12},
+                          {'condition_type': 'Used', 'report_rows': 1, 'quantity_available': 4}])
+        self.assertEqual(result['by_warehouse_condition'],
+                         [{'warehouse_condition_code': 'SELLABLE', 'report_rows': 2, 'quantity_available': 14},
+                          {'warehouse_condition_code': 'UNSELLABLE', 'report_rows': 1, 'quantity_available': 2}])
+        self.assertIsNone(result['coverage']['date_coverage_complete'])
+        self.assertEqual(result['requested_period']['date_basis'], 'snapshot')
+        output = json.dumps(result)
+        for secret in ('SKU-SECRET', 'FNSKU-SECRET', 'B0SECRETASIN'):
+            self.assertNotIn(secret, output)
+
+    def test_afn_inventory_strict_failures(self):
+        base = 'seller-sku\tquantity-available\n'
+        for text in (base + 'SKU-SECRET\t-1\n',
+                     base + 'SKU-SECRET\tlots\n',
+                     'seller-sku\nSKU-SECRET\n'):
+            with self.subTest(text=text[:40]), self.assertRaises(ValueError):
+                analyze_report(FBA_INVENTORY_REPORT, text, self.SNAPSHOT_CONTEXT)
+        # A period report still needs its window: missing dates fail.
+        with self.assertRaises(ValueError):
+            analyze_report(SALES_REPORT, '{}', self.SNAPSHOT_CONTEXT)
+
+    def test_inventory_planning_snapshot_aggregates(self):
+        header = ('snapshot-date\tsku\tfnsku\tasin\tproduct-name\tcondition\tavailable\t'
+                  'pending-removal-quantity\tinv-age-0-to-30-days\tinv-age-365-plus-days\tcurrency\t'
+                  'estimated-storage-cost-next-month\trecommended-removal-quantity\talert\t'
+                  'recommended-action\tmarketplace\tno-sale-last-6-months\treserved-quantity\t'
+                  'unfulfillable-quantity\tyour-price\n')
+        rows = ('2026-01-01\tSKU-SECRET-1\tFNSKU-SECRET-1\tB0SECRETASIN1\tSecret Widget\tNew\t50\t'
+                '0\t40\t5\tUSD\t12.50\t0\tEXCESS\tLOWER_PRICE\tATVPDKIKX0DER\tN\t5\t1\t19.99\n'
+                '2026-01-01\tSKU-SECRET-2\tFNSKU-SECRET-2\tB0SECRETASIN2\tSecret Gadget\tNew\t0\t'
+                '3\t0\t20\tUSD\t8.25\t3\tLOW\tREMOVE\tATVPDKIKX0DER\tY\t0\t2\t9.99\n')
+        result = analyze_report(FBA_PLANNING_REPORT, header + rows, self.SNAPSHOT_CONTEXT)
+        self.assertEqual(result['report_rows'], 2)
+        self.assertEqual(result['snapshot_dates'], ['2026-01-01'])
+        self.assertTrue(result['coverage']['date_coverage_complete'])
+        self.assertEqual(result['sums']['available'], 50)
+        self.assertEqual(result['sums']['inv_age_0_to_30_days'], 40)
+        self.assertEqual(result['sums']['inv_age_365_plus_days'], 25)
+        self.assertEqual(result['sums']['recommended_removal_quantity'], 3)
+        self.assertEqual(result['money_by_currency']['estimated_storage_cost_next_month'],
+                         [{'currency': 'USD', 'amount': '20.75', 'rows': 2}])
+        self.assertEqual(result['by_alert'],
+                         [{'alert': 'EXCESS', 'report_rows': 1}, {'alert': 'LOW', 'report_rows': 1}])
+        self.assertEqual(result['rows_with_no_sale_last_6_months'], 1)
+        self.assertEqual(result['rows_with_recommended_removal'], 1)
+        self.assertEqual(result['rows_with_zero_available'], 1)
+        output = json.dumps(result)
+        for secret in ('SKU-SECRET', 'FNSKU-SECRET', 'B0SECRETASIN', 'Secret Widget', 'Secret Gadget'):
+            self.assertNotIn(secret, output)
+        # Mixed snapshot dates leave coverage unproven, not complete.
+        mixed = header + rows.replace('2026-01-01\tSKU-SECRET-2', '2026-01-02\tSKU-SECRET-2', 1)
+        result = analyze_report(FBA_PLANNING_REPORT, mixed, self.SNAPSHOT_CONTEXT)
+        self.assertIsNone(result['coverage']['date_coverage_complete'])
+        self.assertEqual(result['snapshot_dates'], ['2026-01-01', '2026-01-02'])
+        # Missing snapshot-date column fails.
+        with self.assertRaises(ValueError):
+            analyze_report(FBA_PLANNING_REPORT, 'sku\tavailable\nSKU-SECRET\t5\n', self.SNAPSHOT_CONTEXT)
+
+    def test_fba_reimbursements_by_approval_date(self):
+        header = ('approval-date\treimbursement-id\tcase-id\tamazon-order-id\treason\tsku\tfnsku\tasin\t'
+                  'product-name\tcondition\tcurrency-unit\tamount-per-unit\tamount-total\t'
+                  'quantity-reimbursed-cash\tquantity-reimbursed-inventory\tquantity-reimbursed-total\t'
+                  'original-reimbursement-id\toriginal-reimbursement-type\n')
+        rows = ('2026-01-01\tREIMB-SECRET-1\tCASE-SECRET-1\t111-2222222-3333333\tDamaged\t'
+                'SKU-SECRET-1\tFNSKU-SECRET-1\tB0SECRETASIN1\tSecret Widget\tNew\tUSD\t9.99\t19.98\t'
+                '2\t0\t2\t\t\n'
+                '2026-01-02\tREIMB-SECRET-2\tCASE-SECRET-2\t111-2222222-4444444\tLost\t'
+                'SKU-SECRET-2\tFNSKU-SECRET-2\tB0SECRETASIN2\tSecret Gadget\tNew\tUSD\t5.00\t5.00\t'
+                '0\t1\t1\t\t\n')
+        result = analyze_report(FBA_REIMBURSEMENTS_REPORT, header + rows, CONTEXT)
+        self.assertEqual(result['report_rows'], 2)
+        self.assertEqual(result['amount_total_by_currency'],
+                         [{'currency': 'USD', 'amount': '24.98', 'rows': 2}])
+        self.assertEqual(result['quantities'], {'quantity_reimbursed_cash': 2,
+                                                'quantity_reimbursed_inventory': 1,
+                                                'quantity_reimbursed_total': 3})
+        self.assertEqual(result['by_reason'],
+                         [{'reason': 'Damaged', 'report_rows': 1, 'quantity_reimbursed_total': 2},
+                          {'reason': 'Lost', 'report_rows': 1, 'quantity_reimbursed_total': 1}])
+        self.assertEqual(result['distinct_reimbursement_ids'], 2)
+        output = json.dumps(result)
+        for secret in ('REIMB-SECRET', 'CASE-SECRET', '111-2222222', 'SKU-SECRET', 'B0SECRETASIN'):
+            self.assertNotIn(secret, output)
+        # A row outside the requested window fails, like the returns parsers.
+        outside = header + rows + ('2025-12-31\tREIMB-SECRET-3\tCASE-SECRET-3\t111-2222222-5555555\t'
+                                   'Damaged\tSKU-SECRET-3\tFNSKU-SECRET-3\tB0SECRETASIN3\tSecret Thing\tNew\t'
+                                   'USD\t1.00\t1.00\t1\t0\t1\t\t\n')
+        with self.assertRaises(ValueError):
+            analyze_report(FBA_REIMBURSEMENTS_REPORT, outside, CONTEXT)
+
+    def test_fba_storage_monthly_fees(self):
+        header = ('asin\tfnsku\tproduct_name\tfulfillment_center\tcountry_code\tlongest_side\t'
+                  'median_side\tshortest_side\tmeasurement_units\tweight\tweight_units\titem_volume\t'
+                  'volume_units\tproduct_size_tier\taverage_quantity_on_hand\taverage_quantity_pending_removal\t'
+                  'estimated_total_item_volume\tmonth_of_charge\tstorage_rate\tstorage_utilization_ratio\t'
+                  'storage_utilization_ratio_units\tbase_rate\tutilization_surcharge_rate\tavg_qty_for_sus\t'
+                  'est_vol_for_sus\test_base_msf\test_sus\tcurrency\testimated_monthly_storage_fee\t'
+                  'dangerous_goods_storage_type\teligible_for_inventory_discount\t'
+                  'qualifies_for_inventory_discount\ttotal_incentive_fee_amount\t'
+                  'breakdown_incentive_fee_amount\taverage_quantity_customer_orders\n')
+        rows = ('B0SECRETASIN1\tFNSKU-SECRET-1\tSecret Widget\tFC-SECRET-1\tUS\t10\t8\t2\tinches\t1.5\t'
+                'pounds\t160\tcubic-inches\tSmall standard\t20.5\t1.0\t3280\t2026-01-01\t0.50\t1.0\t'
+                'ratio\t0.40\t0.10\t0\t0\t0\t0\tUSD\t12.50\t\tY\tY\t0\t0\t15.0\n'
+                'B0SECRETASIN2\tFNSKU-SECRET-2\tSecret Gadget\tFC-SECRET-2\tUS\t12\t9\t3\tinches\t2.0\t'
+                'pounds\t324\tcubic-inches\tLarge standard\t10.0\t0\t3240\t2026-01\t0.60\t1.0\t'
+                'ratio\t0.50\t0.10\t0\t0\t0\t0\tUSD\t8.25\t\tN\tN\t1.00\t0.50\t8.0\n')
+        result = analyze_report(FBA_STORAGE_REPORT, header + rows, CONTEXT)
+        self.assertEqual(result['report_rows'], 2)
+        self.assertEqual(result['months'], ['2026-01'])
+        self.assertEqual(result['money_by_currency']['estimated_monthly_storage_fee'],
+                         [{'currency': 'USD', 'amount': '20.75', 'rows': 2}])
+        self.assertEqual(result['money_by_currency']['total_incentive_fee_amount'],
+                         [{'currency': 'USD', 'amount': '1.00', 'rows': 2}])
+        self.assertEqual(result['decimal_sums']['average_quantity_on_hand'],
+                         {'total': '30.5', 'rows': 2})
+        self.assertEqual(result['by_fulfillment_center'],
+                         [{'fulfillment_center': 'FC-SECRET-1', 'report_rows': 1,
+                           'estimated_monthly_storage_fee_by_currency':
+                               [{'currency': 'USD', 'amount': '12.50', 'rows': 1}]},
+                          {'fulfillment_center': 'FC-SECRET-2', 'report_rows': 1,
+                           'estimated_monthly_storage_fee_by_currency':
+                               [{'currency': 'USD', 'amount': '8.25', 'rows': 1}]}])
+        self.assertIsNone(result['coverage']['date_coverage_complete'])
+        output = json.dumps(result)
+        for secret in ('B0SECRETASIN', 'FNSKU-SECRET', 'Secret Widget', 'Secret Gadget'):
+            self.assertNotIn(secret, output)
+        # A row from another month, and a non-month label, both fail.
+        for bad_month in ('2025-12-01', 'Jan-2026'):
+            bad = header + rows.replace('2026-01-01', bad_month, 1)
+            with self.subTest(bad_month=bad_month), self.assertRaises(ValueError):
+                analyze_report(FBA_STORAGE_REPORT, bad, CONTEXT)
+        # The file has no SKU column: a minimal file without one must pass.
+        minimal = ('month_of_charge\testimated_monthly_storage_fee\tcurrency\n'
+                   '2026-01\t5.00\tUSD\n')
+        result = analyze_report(FBA_STORAGE_REPORT, minimal, CONTEXT)
+        self.assertEqual(result['report_rows'], 1)
+        self.assertEqual(result['months'], ['2026-01'])
+
+    def test_fba_removal_order_detail(self):
+        header = ('request-date\torder-id\torder-source\torder-type\tservice-speed\torder-status\t'
+                  'last-updated-date\tsku\tfnsku\tdisposition\trequested-quantity\tcancelled-quantity\t'
+                  'disposed-quantity\tshipped-quantity\tin-process-quantity\tremoval-fee\tcurrency\n')
+        rows = ('2026-01-01\tORDER-SECRET-1\tSELLER\tDisposal\tStandard\tCompleted\t2026-01-02\t'
+                'SKU-SECRET-1\tFNSKU-SECRET-1\tUnsellable\t10\t0\t10\t0\t0\t2.50\tUSD\n'
+                '2026-01-02\tORDER-SECRET-2\tSELLER\tReturn\tStandard\tPending\t2026-01-02\t'
+                'SKU-SECRET-2\tFNSKU-SECRET-2\tSellable\t5\t1\t0\t2\t2\t1.75\tUSD\n')
+        result = analyze_report(FBA_REMOVAL_REPORT, header + rows, CONTEXT)
+        self.assertEqual(result['report_rows'], 2)
+        self.assertEqual(result['quantities'], {'requested_quantity': 15, 'cancelled_quantity': 1,
+                                                'disposed_quantity': 10, 'shipped_quantity': 2,
+                                                'in_process_quantity': 2})
+        self.assertEqual(result['removal_fee_by_currency'],
+                         [{'currency': 'USD', 'amount': '4.25', 'rows': 2}])
+        self.assertEqual(result['by_order_status'],
+                         [{'order_status': 'Completed', 'report_rows': 1,
+                           'requested_quantity': 10, 'shipped_quantity': 0},
+                          {'order_status': 'Pending', 'report_rows': 1,
+                           'requested_quantity': 5, 'shipped_quantity': 2}])
+        self.assertEqual(result['distinct_order_ids'], 2)
+        output = json.dumps(result)
+        for secret in ('ORDER-SECRET', 'SKU-SECRET', 'FNSKU-SECRET'):
+            self.assertNotIn(secret, output)
+        outside = header + rows + ('2025-12-31\tORDER-SECRET-3\tSELLER\tDisposal\tStandard\t'
+                                   'Completed\t2026-01-01\tSKU-SECRET-3\tFNSKU-SECRET-3\tUnsellable\t'
+                                   '1\t0\t1\t0\t0\t0.50\tUSD\n')
+        with self.assertRaises(ValueError):
+            analyze_report(FBA_REMOVAL_REPORT, outside, CONTEXT)
+        with self.assertRaises(ValueError):
+            analyze_report(FBA_REMOVAL_REPORT, 'requested-quantity\n1\n', CONTEXT)
+
+    def test_planning_reserved_quantity_current_header(self):
+        # The current official planning list names the column
+        # 'Total Reserved Quantity', not the older 'reserved-quantity'.
+        header = 'snapshot-date\tsku\tTotal Reserved Quantity\tavailable\n'
+        rows = '2026-01-01\tSKU-SECRET\t7\t50\n'
+        result = analyze_report(FBA_PLANNING_REPORT, header + rows, self.SNAPSHOT_CONTEXT)
+        self.assertEqual(result['sums']['reserved_quantity'], 7)
+        self.assertEqual(result['sums']['available'], 50)
 
 
 if __name__ == '__main__':

@@ -1,8 +1,14 @@
-"""Read-only, exact-route SP-API fulfillment adapters.
+"""Exact-route SP-API fulfillment adapters; reads plus two family-dispatched writes.
 
 Gateway alone selects company credentials and destination. IDs are locators, never
 local authorization. Child reads validate the authenticated parent and marketplace.
-No pagination loop, presigned download, shipping purchase, or mutation is exposed.
+No pagination loop, presigned download, or shipping purchase is exposed.
+Dated note, 4 Nov 2026 (329 group A): operation_descriptor also routes the two
+fulfillment-outbound PUTs (updateOrderStatus, updatePackage) so the family path
+can dispatch them with its lease fence, authorization gate and readback
+observation. No convenience adapter method is added for them — mutations go
+through the family path only, never through this module's read helpers — and
+live use still needs the Amazon Fulfillment role plus per-action approval.
 """
 from __future__ import annotations
 
@@ -26,19 +32,31 @@ OPERATIONS = (
     ('listOrders', OUTBOUND + r'/orders', 2, 30),
     ('getOrder', OUTBOUND + r'/orders/' + _ORDER, 2, 30),
 )
+# 329 group A, family-dispatched only (see module note): the pinned
+# 2026-07-04 model answers both PUTs with 204 and no content, so the
+# family readback (policy readback via getOrder) is observation only.
+# updatePackage here is the fulfillment-outbound operation, never the
+# External Fulfillment updatePackage of the same name.
+WRITE_OPERATIONS = (
+    ('updateOrderStatus', OUTBOUND + r'/orders/' + _ORDER + r'/status', 2, 30),
+    ('updatePackage', OUTBOUND + r'/orders/' + _ORDER + r'/packages/' + _ORDER, 2, 30),
+)
 
 
 def operation_descriptor(method: str, path: str) -> dict | None:
-    """Exact read whitelist and current default quotas; unknown routes fail closed."""
-    if method != 'GET' or not isinstance(path, str):
+    """Exact route whitelist and current default quotas; unknown routes fail closed."""
+    if method not in {'GET', 'PUT'} or not isinstance(path, str):
         return None
     # HTTP clients normalize dot segments before sending. Reject them at the
     # route boundary as well as in the public adapter's identifier validation.
     if any(segment in {'.', '..'} for segment in path.split('/')):
         return None
     for name, pattern, rate, burst in OPERATIONS:
-        if re.fullmatch(pattern, path):
+        if method == 'GET' and re.fullmatch(pattern, path):
             return {'operation': name, 'rate': rate, 'burst': burst, 'read_only': True}
+    for name, pattern, rate, burst in WRITE_OPERATIONS:
+        if method == 'PUT' and re.fullmatch(pattern, path):
+            return {'operation': name, 'rate': rate, 'burst': burst, 'read_only': False}
     return None
 
 

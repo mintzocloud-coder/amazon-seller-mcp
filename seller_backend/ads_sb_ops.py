@@ -92,6 +92,23 @@ def _bounded_dict(value):
     return _bounded_json(value)
 
 
+def _validated_creative(value):
+    """Validate an SB creative dict, including consentToTranslate.
+
+    Pinned SB model (sponsored-brands_4-0_openapi.json): when
+    consentToTranslate is true and the headline and/or video are not in the
+    marketplace's default language, Amazon attempts to translate them to
+    that language; if it cannot translate them, the ad is rejected by
+    moderation. Supported translations are English to German, French,
+    Italian, Spanish, Japanese and Dutch. The field is boolean-only here:
+    any other type is rejected before send, and absence changes nothing.
+    """
+    creative = _bounded_dict(value)
+    if 'consentToTranslate' in creative and type(creative['consentToTranslate']) is not bool:
+        raise ValueError('SB consentToTranslate must be a boolean')
+    return creative
+
+
 def _bounded_list(value, minimum, maximum):
     if not isinstance(value, list) or not minimum <= len(value) <= maximum:
         raise ValueError('SB list of %d to %d items required' % (minimum, maximum))
@@ -277,6 +294,21 @@ class SponsoredBrandsOps:
         for field in ('startDate', 'endDate'):
             if field in item:
                 out[field] = _iso_date(item[field])
+        # B6: video-only campaign shape, pinned in the v4 CreateCampaign
+        # schema. goal BRAND_IMPRESSION_SHARE grows brand impression share
+        # on top-of-search placement; costType VCPM bills per 1000 viewable
+        # impressions; PAGE_VISIT/CPC are the defaults. The video-only ad
+        # itself is the 'video' variant (CreateVideoAd has no products
+        # field at all — 0-product is its normal shape, not an exception).
+        # IE caveat (pinned schema note, NOT locally enforceable — the
+        # adapter's profile mapping carries no country): goal-based
+        # campaigns are unsupported in IE, where goal and costType must
+        # both be omitted or the provider returns
+        # GOAL_BASED_CAMPAIGNS_DISABLED.
+        if 'goal' in item and item['goal'] not in {'BRAND_IMPRESSION_SHARE', 'PAGE_VISIT'}:
+            raise ValueError('SB campaign goal must be BRAND_IMPRESSION_SHARE or PAGE_VISIT')
+        if 'costType' in item and item['costType'] not in {'CPC', 'VCPM', 'FIXED_PRICE'}:
+            raise ValueError('SB campaign costType must be CPC, VCPM or FIXED_PRICE')
         for field in ('portfolioId', 'brandEntityId', 'goal', 'costType', 'targetedPGDealId'):
             if field in item:
                 out[field] = _sb_id(item[field])
@@ -376,7 +408,7 @@ class SponsoredBrandsOps:
         if set(item) - required:
             raise ValueError('Unsupported SB ad fields')
         out = {'adGroupId': _sb_id(item['adGroupId']), 'name': _name(item['name'], 255),
-               'creative': _bounded_dict(item['creative'])}
+               'creative': _validated_creative(item['creative'])}
         if item['state'] not in CREATE_STATES:
             raise ValueError('SB ad states are ENABLED and PAUSED')
         out['state'] = item['state']
@@ -435,7 +467,7 @@ class SponsoredBrandsOps:
         for item in _bounded_list(ads, 1, 10):
             if not isinstance(item, dict) or set(item) != {'adId', 'creative'}:
                 raise ValueError('SB creative update requires adId and creative')
-            items.append({'adId': _sb_id(item['adId']), 'creative': _bounded_dict(item['creative'])})
+            items.append({'adId': _sb_id(item['adId']), 'creative': _validated_creative(item['creative'])})
         data = await self._request(subject, region, profile_id, 'POST', '/sb/ads/creatives/' + variant,
                                    body={'ads': items}, media_type=AD_MEDIA, before_send=before_send)
         return self._bulk_outcomes(data, 'creatives', 'adId', items)
@@ -447,7 +479,7 @@ class SponsoredBrandsOps:
         return await self._update_creatives(subject, region, profile_id, 'manualCollection', ads, before_send)
 
     async def _create_creative_version(self, subject, region, profile_id, variant, ad_id, creative, before_send=None):
-        body = {'adId': _sb_id(ad_id), 'creative': _bounded_dict(creative)}
+        body = {'adId': _sb_id(ad_id), 'creative': _validated_creative(creative)}
         data = await self._request(subject, region, profile_id, 'POST', '/sb/ads/creatives/' + variant,
                                    body=body, media_type=CREATIVE_MEDIA, before_send=before_send)
         data = _object(data)
