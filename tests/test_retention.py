@@ -20,6 +20,7 @@ class RetentionTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.store = Store('sqlite:///' + str(Path(self.tmp.name) / 'retention.db'), Fernet.generate_key())
+        self.addCleanup(self.store.engine.dispose)
         self.store.initialize()
         retention_metadata.create_all(self.store.engine)
         self.store.provision('alice', 'a')
