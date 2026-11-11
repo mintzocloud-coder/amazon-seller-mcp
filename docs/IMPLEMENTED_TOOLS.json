@@ -1,6 +1,6 @@
 {
  "version": "0.8.0",
- "count": 119,
+ "count": 120,
  "tools": [
   {
    "name": "list_finance_transactions",
@@ -6570,6 +6570,30 @@
     ],
     "title": "import_category_insightsArguments",
     "type": "object"
+   }
+  },
+  {
+   "name": "verify_report_job",
+   "description": "Read report metadata for one quarantined Reports create job in this company.\n        GET-only provider inspection: never submits/cancels a report, downloads data,\n        changes job status, or reconciles listing operations. Historical seller identity\n        is unavailable for legacy receipts, so DONE does not verify the original job.\n        ",
+   "inputSchema": {
+    "properties": {
+     "job_id": {
+      "title": "Job Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "job_id"
+    ],
+    "title": "verify_report_jobArguments",
+    "type": "object"
+   },
+   "annotations": {
+    "title": null,
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
    }
   }
  ]
