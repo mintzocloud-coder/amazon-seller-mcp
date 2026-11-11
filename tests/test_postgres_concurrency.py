@@ -263,7 +263,7 @@ class PostgresConcurrencyTests(unittest.TestCase):
                 {column["name"] for column in inspector.get_columns("budget_rules")}))
             self.assertIn(("company", "region", "profile_id"),
                 {tuple(index["column_names"]) for index in inspector.get_unique_constraints("budget_rules")})
-            self.assertEqual(inspector.get_pk_constraint("verified_company_sellers")["constrained_columns"], ["company", "region"])
+            self.assertEqual(inspector.get_pk_constraint("verified_company_sellers")["constrained_columns"], ["company", "region", "seller_id"])
             self.assertIn(("region", "seller_id"),
                 {tuple(index["column_names"]) for index in inspector.get_unique_constraints("verified_company_sellers")})
         result = purge_batch(self.store, policy=RetentionPolicy(job_seconds=86400, oauth_seconds=86400),
