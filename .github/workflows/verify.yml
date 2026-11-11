@@ -38,13 +38,13 @@ jobs:
       - name: Install locked runtime and security tools
         run: |
           python -m pip install --disable-pip-version-check -r requirements.txt
-          python -m pip install --disable-pip-version-check bandit==1.9.4 pip-audit==2.10.1
+          python -m pip install --disable-pip-version-check bandit==1.9.4 pip-audit==2.10.1 pytest==8.4.2
       - name: Compile all backend, test and script sources
         run: python -m compileall -q seller_backend tests scripts
       - name: PostgreSQL concurrency acceptance (no skips allowed)
         run: python scripts/verify_postgres.py
       - name: Full unit and integration suite
-        run: python -m unittest discover -s tests -v
+        run: python -m pytest tests -v
       - name: Source security scan
         run: python -m bandit -r seller_backend scripts -ll -ii
       - name: Dependency vulnerability audit

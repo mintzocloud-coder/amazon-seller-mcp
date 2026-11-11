@@ -24,7 +24,8 @@ from seller_backend.store import (
     quotas, runtime, states, operation_state, window_events,
 )
 
-CURRENT_VERSIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+# Includes the existing multi-seller (10) and worker-heartbeat (11) migrations.
+CURRENT_VERSIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 POST_V1_TABLES = {"job_runtime", "task_outbox", "price_rules", "job_events",
                  "ads_profile_bindings", "operation_state", "window_events"}
 
@@ -262,7 +263,7 @@ class PostgresConcurrencyTests(unittest.TestCase):
                 {column["name"] for column in inspector.get_columns("budget_rules")}))
             self.assertIn(("company", "region", "profile_id"),
                 {tuple(index["column_names"]) for index in inspector.get_unique_constraints("budget_rules")})
-            self.assertEqual(inspector.get_pk_constraint("verified_company_sellers")["constrained_columns"], ["company", "region"])
+            self.assertEqual(inspector.get_pk_constraint("verified_company_sellers")["constrained_columns"], ["company", "region", "seller_id"])
             self.assertIn(("region", "seller_id"),
                 {tuple(index["column_names"]) for index in inspector.get_unique_constraints("verified_company_sellers")})
         result = purge_batch(self.store, policy=RetentionPolicy(job_seconds=86400, oauth_seconds=86400),
