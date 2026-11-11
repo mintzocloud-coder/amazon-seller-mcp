@@ -223,6 +223,8 @@ class Worker:
             ads_definite=True
             status='needs_reconciliation' if job['runtime']['phase']=='reconcile' else 'failed'
             result={'code':str(exc)}
+            from .errors import ProviderRejected
+            if isinstance(exc,ProviderRejected):result['provider_diagnostics']=exc.diagnostics.copy()
         except UncertainWrite as exc: status='needs_reconciliation';result={'code':str(exc)}
         except Exception:
             status='needs_reconciliation' if sent or job['runtime']['phase']=='reconcile' else 'failed';result={'code':'unexpected_execution_error'}
